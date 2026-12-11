@@ -174,7 +174,13 @@ const program: Day[] = [
 					'How do managers shape the allocation of talent inside firms, and with what consequences for productivity and inequality? This workshop will draw on recent empirical research using detailed personnel and task-level data to study how managers match workers to jobs, recognize and promote talent, and reorganize work following technology adoption. The discussion will connect these findings to broader questions about firm organization and economic development.'
 			},
 			{
-				author: { first: 'Sara', last: 'Guidi', institution: 'University of East Anglia' },
+				author: {
+					first: 'Sara',
+					last: 'Guidi',
+					institution: 'University of East Anglia',
+					website: 'https://www.eui.eu/people?id=sara-guidi',
+					photo: 'sara_guidi.jpg'
+				},
 				title: '',
 				abstract: ''
 			}
