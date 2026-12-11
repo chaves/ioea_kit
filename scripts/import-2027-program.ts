@@ -37,7 +37,13 @@ const program: Day[] = [
 		theme: 'Organizational Economics',
 		lectures: [
 			{
-				author: { first: 'Maria', last: 'Guadalupe', institution: 'INSEAD' },
+				author: {
+					first: 'Ricardo',
+					last: 'Alonso',
+					institution: 'London School of Economics',
+					website: 'https://sites.google.com/site/ricardoalonsowebsite',
+					photo: 'ricardo_alonso.jpg'
+				},
 				title: '',
 				abstract: ''
 			},
@@ -197,13 +203,7 @@ const program: Day[] = [
 					'The insurance as governance literature studies how insurers shape behaviour, manage risks and exercise power augmenting or replacing state regulation. Trades between legal entities and the criminal underworld (e.g. kidnap / piracy / art recovery / ransomware) are interesting case studies. By developing expertise and protocols to guide the insured through these tricky transactions, collecting information about criminals’ trustworthiness and punishing breaches of (implicit) contracts insurance provides predictability in these markets. However, this also risks feeding the underlying criminal business models.'
 			},
 			{
-				author: {
-					first: 'Ricardo',
-					last: 'Alonso',
-					institution: 'London School of Economics',
-					website: 'https://sites.google.com/site/ricardoalonsowebsite',
-					photo: 'ricardo_alonso.jpg'
-				},
+				author: { first: 'Maria', last: 'Guadalupe', institution: 'INSEAD' },
 				title: '',
 				abstract: ''
 			}
@@ -279,6 +279,14 @@ async function findOrCreateAuthor(a: Author) {
 	return created.id;
 }
 
+async function editionThemeIds(): Promise<number[]> {
+	const themes = await prisma.e_themes.findMany({
+		where: { date_new: { gte: new Date('2027-01-01'), lt: new Date('2028-01-01') } },
+		select: { id: true }
+	});
+	return themes.map((t) => t.id);
+}
+
 async function upsertTalk(talk: Talk, themeId: number, rang: number) {
 	const authorId = await findOrCreateAuthor(talk.author);
 	const name = `${talk.author.first} ${talk.author.last}`;
@@ -286,16 +294,21 @@ async function upsertTalk(talk: Talk, themeId: number, rang: number) {
 		log(`presentation ${name} #${rang} "${talk.title || '(title to be announced)'}": create`);
 		return;
 	}
-	const existing = await prisma.e_presentation.findFirst({ where: { id_auteur: authorId, id_themes: themeId } });
+	// Look in every 2027 theme, so a talk moved to another slot is moved, not duplicated
+	const existing = await prisma.e_presentation.findFirst({
+		where: { id_auteur: authorId, id_themes: { in: await editionThemeIds() } }
+	});
 	const data = { titre: talk.title, resume: talk.abstract, rang };
 	if (existing) {
 		// Never blank out a title or abstract entered since in the admin
 		const update = {
 			rang,
+			id_themes: themeId,
 			...(talk.title ? { titre: talk.title } : {}),
 			...(talk.abstract ? { resume: talk.abstract } : {})
 		};
-		log(`presentation ${existing.id} ${name}: update`);
+		const moved = existing.id_themes !== themeId ? ` (moved from theme ${existing.id_themes} to ${themeId})` : '';
+		log(`presentation ${existing.id} ${name}: update${moved}`);
 		if (apply) await prisma.e_presentation.update({ where: { id: existing.id }, data: update });
 		return;
 	}
