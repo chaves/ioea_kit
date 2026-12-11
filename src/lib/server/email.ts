@@ -118,7 +118,7 @@ export async function applicationReceiptEmail(applicant: {
 
 				<p>We have successfully received your application for the ${sessionNumber}${sessionOrdinal} session of the Institutional and Organizational Economics Academy ${year}.</p>
 
-				<p>Your application will be reviewed by our selection committee. You will be notified about the outcome ${fullConfig.deadlines.notification}.</p>
+				<p>Your application will be reviewed by our selection committee. You will be notified about the outcome on ${fullConfig.deadlines.notification}.</p>
 
 				<p>If you have any questions, please don't hesitate to contact us at <a href="mailto:${fullConfig.emails.coordination}">${fullConfig.emails.coordination}</a>.</p>
 

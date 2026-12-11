@@ -41,7 +41,7 @@
 					</li>
 					<li>
 						<strong>Notification:</strong> You will be notified about the outcome of your
-						application {config.deadlines.notification}.
+						application on {config.deadlines.notification}.
 					</li>
 				</ul>
 			</div>

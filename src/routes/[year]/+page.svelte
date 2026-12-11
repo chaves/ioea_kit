@@ -259,7 +259,7 @@
 									</svg>
 								</div>
 								<div>
-									<p class="text-sm font-bold uppercase tracking-wider text-text-light mb-1">Closing date for registration</p>
+									<p class="text-sm font-bold uppercase tracking-wider text-text-light mb-1">Closing date for registration and paper upload</p>
 									<p class="text-2xl font-bold text-primary">{deadlines.registration}</p>
 								</div>
 							</div>

@@ -43,13 +43,14 @@ export const config = {
   // Deadlines: free text shown as is. Empty = not announced yet (the pages hide it).
   // Fill them in before setting callIsOpen to true.
   deadlines: {
-    // When applications start being assessed, e.g. "February 15th"
+    // When applications start being assessed, e.g. "February 15th" (none announced for 2027)
     assessment: "",
-    application: "",
-    // Read as "You will be notified ...", e.g. "from Mid-February"
-    notification: "",
-    registration: "",
-    students: "",
+    application: "February 15th, 2027",
+    // A date: the pages read it as "notified on <date>"
+    notification: "March 1st, 2027",
+    // Registration and paper upload
+    registration: "April 30th, 2027",
+    students: "April 30th, 2027",
   },
   // Status options for call applications
   statusOptions: {
