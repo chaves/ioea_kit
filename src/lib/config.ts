@@ -155,6 +155,12 @@ export function isSessionOver(now: Date = new Date()): boolean {
   return now > new Date(`${sessionIsoDate(config.session.endDate)}T23:59:59`);
 }
 
+// Accepted range for a PhD student's expected year of completion in the call form
+export const phdCompletionYears = {
+  min: config.currentYear - 3,
+  max: config.currentYear + 8,
+} as const;
+
 // Where a given edition was held: every session up to 2026 took place in Cargèse.
 export function venueLabel(year: number): string {
   if (year <= 2026) return "Cargèse, Corsica";

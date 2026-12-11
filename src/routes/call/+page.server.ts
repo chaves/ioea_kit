@@ -4,7 +4,7 @@ import { prisma } from '#lib/server/db.js';
 import { writeFile, mkdir } from 'fs/promises';
 import { join } from 'path';
 import { sendEmail, applicationReceiptEmail } from '#lib/server/email.js';
-import { config } from '#lib/config.js';
+import { config, phdCompletionYears } from '#lib/config.js';
 
 const UPLOAD_DIR = `uploads/call/${config.currentYear}`;
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -38,6 +38,11 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 export const actions: Actions = {
 	default: async ({ request }) => {
+		// The load guard only hides the form: refuse posts too once the call is closed
+		if (!config.callIsOpen) {
+			return fail(403, { error: 'The call for applications is closed.' });
+		}
+
 		const data = await request.formData();
 
 		// Extract all form values
@@ -226,9 +231,9 @@ export const actions: Actions = {
 				});
 			}
 			const yearNum = parseInt(phdYearStr, 10);
-			if (isNaN(yearNum) || yearNum < 2024 || yearNum > 2035) {
+			if (isNaN(yearNum) || yearNum < phdCompletionYears.min || yearNum > phdCompletionYears.max) {
 				return fail(400, {
-					error: 'Expected year of completion must be between 2024 and 2035.',
+					error: `Expected year of completion must be between ${phdCompletionYears.min} and ${phdCompletionYears.max}.`,
 					values
 				});
 			}
@@ -271,7 +276,8 @@ export const actions: Actions = {
 		}
 
 		// === Check for duplicate submission ===
-		const currentYear = new Date().getFullYear();
+		// The edition applied to, not the clock: a call opened in December belongs to next year
+		const currentYear = config.currentYear;
 		const existing = await prisma.call_submissions.findFirst({
 			where: {
 				email,

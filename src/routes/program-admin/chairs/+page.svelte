@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { config } from '#lib/config.js';
 
 	interface Chair {
 		id: number;
@@ -116,7 +117,7 @@
 							type="number"
 							id="year"
 							name="year"
-							value={editingChair?.year || new Date().getFullYear()}
+							value={editingChair?.year || config.currentYear}
 							required
 							min="2000"
 							max="2100"

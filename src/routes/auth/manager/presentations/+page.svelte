@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
 	import { marked } from 'marked';
+	import { config } from '#lib/config.js';
 
 	interface Presentation {
 		id: number;
@@ -98,7 +99,7 @@
 		if (!file) return;
 
 		const themeById = new Map(data.themes.map((t) => [t.id, t]));
-		const year = themeYear(themeById.get(p.id_themes)) || new Date().getFullYear();
+		const year = themeYear(themeById.get(p.id_themes)) || config.currentYear;
 		const author = data.authors.find((a) => a.id === p.id_auteur);
 
 		uploading = { ...uploading, [p.id]: true };

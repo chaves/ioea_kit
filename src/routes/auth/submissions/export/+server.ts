@@ -3,14 +3,15 @@ import type { RequestHandler } from './$types';
 import { prisma } from '#lib/server/db.js';
 import { hasAnyRole } from '#lib/server/auth.js';
 import * as XLSX from 'xlsx';
+import { config } from '#lib/config.js';
 
-export const GET: RequestHandler = async ({ locals }) => {
+export const GET: RequestHandler = async ({ locals, url }) => {
 	if (!locals.session || !hasAnyRole(locals.session, ['admin', 'program-admin'])) {
 		throw error(403, 'Access denied');
 	}
 
 	const submissions = await prisma.call_submissions.findMany({
-		where: { cancelled: false },
+		where: { cancelled: false, call_year: Number(url.searchParams.get('year')) || config.currentYear },
 		orderBy: { last_name: 'asc' }
 	});
 

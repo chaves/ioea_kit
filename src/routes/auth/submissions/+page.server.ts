@@ -4,6 +4,7 @@ import { prisma } from '#lib/server/db.js';
 import { hasAnyRole, hasRole } from '#lib/server/auth.js';
 import { unlink } from 'fs/promises';
 import { join } from 'path';
+import { config } from '#lib/config.js';
 
 type Decision = 'pending' | 'accepted' | 'waitlisted' | 'rejected';
 
@@ -22,7 +23,14 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			? normalizedFilter
 			: 'all';
 
+	// One call per edition: show the current one unless another year is asked for
+	const yearRows = await prisma.call_submissions.groupBy({ by: ['call_year'] });
+	const years = [...new Set([config.currentYear, ...yearRows.map((r) => r.call_year)])].sort((a, b) => b - a);
+	const requestedYear = Number(url.searchParams.get('year'));
+	const year = years.includes(requestedYear) ? requestedYear : config.currentYear;
+
 	const submissions = await prisma.call_submissions.findMany({
+		where: { call_year: year },
 		orderBy: { created_at: 'desc' }
 	});
 
@@ -91,6 +99,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		submissions: filtered,
 		stats,
 		filter,
+		year,
+		years,
 		isSuperAdmin: hasRole(locals.session, 'superadmin'),
 	};
 };

@@ -35,6 +35,8 @@
 					rejected: number;
 				};
 				filter: string;
+				year: number;
+				years: number[];
 				isSuperAdmin: boolean;
 			};
 		}
@@ -54,7 +56,11 @@
 	}
 
 	function setFilter(filter: string) {
-		goto(`/auth/submissions?filter=${filter}`);
+		goto(`/auth/submissions?year=${data.year}&filter=${filter}`);
+	}
+
+	function setYear(year: number) {
+		goto(`/auth/submissions?year=${year}&filter=${data.filter}`);
 	}
 
 	function getStatusLabel(status: number | null): string {
@@ -81,8 +87,18 @@
 
 <div class="admin-page">
 	<header class="auth-header">
-		<h1>Submissions <span class="heading-count">({data.stats.total})</span></h1>
-		<a href="/auth/submissions/export" class="export-btn">
+		<h1>Submissions {data.year} <span class="heading-count">({data.stats.total})</span></h1>
+		{#if data.years.length > 1}
+			<label class="year-select">
+				Call
+				<select value={data.year} onchange={(e) => setYear(Number(e.currentTarget.value))}>
+					{#each data.years as y (y)}
+						<option value={y}>{y}</option>
+					{/each}
+				</select>
+			</label>
+		{/if}
+		<a href="/auth/submissions/export?year={data.year}" class="export-btn">
 			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
 				<polyline points="7 10 12 15 17 10"></polyline>
@@ -341,6 +357,21 @@
 
 	.stat-waitlisted .stat-value {
 		color: #d97706;
+	}
+
+	.year-select {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-left: auto;
+		font-weight: 600;
+	}
+
+	.year-select select {
+		padding: 0.4rem 0.6rem;
+		border: 1px solid var(--color-border);
+		border-radius: 6px;
+		font: inherit;
 	}
 
 	.filters {

@@ -4,7 +4,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
-	import { config } from '#lib/config.js';
+	import { config, phdCompletionYears } from '#lib/config.js';
 
 	interface Props {
 		data: {
@@ -337,8 +337,8 @@
 									name="phd_year"
 									class="w-full px-4 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
 									required
-									min="2024"
-									max="2035"
+									min={phdCompletionYears.min}
+									max={phdCompletionYears.max}
 									value={form?.values?.phd_year ?? ''}
 								/>
 							</div>
