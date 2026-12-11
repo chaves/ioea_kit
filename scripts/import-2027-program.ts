@@ -42,7 +42,13 @@ const program: Day[] = [
 				abstract: ''
 			},
 			{
-				author: { first: 'Andrea', last: 'Prat', institution: 'Columbia University' },
+				author: {
+					first: 'Andrea',
+					last: 'Prat',
+					institution: 'Columbia University',
+					website: 'https://www.columbia.edu/~ap3116/',
+					photo: 'andrea_prat.jpg'
+				},
 				title: 'Organizational Capital: Theory and Measurement',
 				abstract:
 					'Why do otherwise similar firms exhibit persistent differences in performance? What role do CEOs play? This lecture explores organizational capital as a slowly evolving intangible asset shaped by corporate leadership. I present a theoretical framework linking organizational capital to management practices and firm dynamics, alongside evidence on how CEOs allocate their time and how their behavior relates to firm performance. I then discuss how employee reviews and language models can be used to measure organizational capital and examine its economic implications.'
@@ -84,7 +90,8 @@ const program: Day[] = [
 					first: 'Oded',
 					last: 'Galor',
 					institution: 'Brown University',
-					website: 'https://odedgalor.com'
+					website: 'https://odedgalor.com',
+					photo: 'oded_galor.jpg'
 				},
 				title: 'Engines of Growth and Seeds of Inequality in the Wealth of Nations',
 				abstract:
@@ -109,7 +116,8 @@ const program: Day[] = [
 					first: 'Alexia',
 					last: 'Delfino',
 					institution: 'Bocconi University',
-					website: 'https://sites.google.com/view/alexiadelfino/home'
+					website: 'https://sites.google.com/view/alexiadelfino/home',
+					photo: 'alexia_delfino.jpg'
 				},
 				title: 'Advances in Field Experiments with and within Organizations',
 				abstract:
@@ -183,7 +191,13 @@ const program: Day[] = [
 					'The insurance as governance literature studies how insurers shape behaviour, manage risks and exercise power augmenting or replacing state regulation. Trades between legal entities and the criminal underworld (e.g. kidnap / piracy / art recovery / ransomware) are interesting case studies. By developing expertise and protocols to guide the insured through these tricky transactions, collecting information about criminals’ trustworthiness and punishing breaches of (implicit) contracts insurance provides predictability in these markets. However, this also risks feeding the underlying criminal business models.'
 			},
 			{
-				author: { first: 'Ricardo', last: 'Alonso', institution: 'London School of Economics' },
+				author: {
+					first: 'Ricardo',
+					last: 'Alonso',
+					institution: 'London School of Economics',
+					website: 'https://sites.google.com/site/ricardoalonsowebsite',
+					photo: 'ricardo_alonso.jpg'
+				},
 				title: '',
 				abstract: ''
 			}
@@ -194,7 +208,8 @@ const program: Day[] = [
 					first: 'Ameet',
 					last: 'Morjaria',
 					institution: 'Imperial College London',
-					website: 'https://sites.google.com/site/ameetmorjaria/ameet-morjaria'
+					website: 'https://sites.google.com/site/ameetmorjaria/ameet-morjaria',
+					photo: 'ameet_morjaria.jpg'
 				},
 				title: 'Governance of Non-Integration – Empirics',
 				abstract:
