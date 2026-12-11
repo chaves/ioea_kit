@@ -116,7 +116,7 @@
 			<h1 class="mb-4 text-4xl leading-tight text-white sm:text-3xl">Institutional and Organizational Economics<br />Academy</h1>
 			<p class="mb-6 text-xl font-medium leading-relaxed opacity-95 sm:text-lg">
 				<strong>The {sessionNumber}{sessionOrdinal} session of the Institutional and Organizational Economics Academy</strong>
-				<strong>{sessionOver ? 'was held' : 'will be held'} in Cargèse (Corsica - France) on {sessionDates}.</strong>
+				<strong>{sessionOver ? 'was held' : 'will be held'} at the {appConfig.venue.name} ({appConfig.venue.country}) on {sessionDates}.</strong>
 			</p>
 			<div class="flex flex-wrap gap-4">
 				<a href="/{currentYear}" class="px-8 py-4 text-lg btn btn-primary">
@@ -171,7 +171,7 @@
 				<p class="mb-6 text-lg leading-relaxed">
 					In more than twenty years of existence, the <strong class="font-semibold text-primary">Institutional and Organizational Economics Academy</strong>
 					has become one of the most prominent events in research on institutions, organizations and contracts.
-					Every spring, internationally recognized scholars and young researchers meet in Cargèse (Corsica)
+					Every year, internationally recognized scholars and young researchers meet
 					for a week of lectures, workshops and seminars.
 				</p>
 				<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 p-0 m-0 list-none">

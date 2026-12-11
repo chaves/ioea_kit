@@ -118,7 +118,7 @@
 						<input type="text" id="arrivalFlight" name="arrivalFlight" class="form-input" placeholder={arrivalFlightPlaceholder} bind:value={arrivalFlight} autocomplete="off" required />
 					</div>
 					<div class="form-group">
-						<label for="arrivalTransfer" class="form-label">Transfer to Cargèse <span class="required-star">*</span></label>
+						<label for="arrivalTransfer" class="form-label">Transfer to the venue <span class="required-star">*</span></label>
 						<select id="arrivalTransfer" name="arrivalTransfer" class="form-input" bind:value={arrivalTransfer} required>
 							<option value="">—</option>
 							{#each Object.entries(data.arrivalTransferOptions) as [k, v]}
@@ -165,7 +165,7 @@
 						<input type="text" id="departureFlight" name="departureFlight" class="form-input" placeholder={departureFlightPlaceholder} bind:value={departureFlight} autocomplete="off" required />
 					</div>
 					<div class="form-group">
-						<label for="departureTransfer" class="form-label">Transfer from Cargèse <span class="required-star">*</span></label>
+						<label for="departureTransfer" class="form-label">Transfer from the venue <span class="required-star">*</span></label>
 						<select id="departureTransfer" name="departureTransfer" class="form-input" bind:value={departureTransfer} required>
 							<option value="">—</option>
 							{#each Object.entries(data.departureTransferOptions) as [k, v]}

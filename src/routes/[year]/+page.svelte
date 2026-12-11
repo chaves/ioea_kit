@@ -27,10 +27,9 @@
 	const year = $derived(data.year);
 	const appConfig = $derived(getConfig());
 
-	// Use session number from config (database) if available, otherwise calculate it
-	const sessionNumber = $derived(
-		appConfig.session.sessionNumber
-	);
+	const sessionNumber = $derived(appConfig.sessionNumber);
+	const venue = $derived(appConfig.venue);
+	const deadlines = $derived(appConfig.deadlines);
 
 	// Calculate ordinal suffix (1st, 2nd, 3rd, 4th, etc.)
 	function getOrdinal(num: number): string {
@@ -56,20 +55,18 @@
 		'@context': 'https://schema.org',
 		'@type': 'Event',
 		'name': `IOEA ${year} - ${sessionNumber}${sessionOrdinal} session`,
-		'description': `The ${sessionNumber}${sessionOrdinal} session of the Institutional and Organizational Economics Academy, ${appConfig.session.dateRange} ${year} in Corsica, France.`,
+		'description': `The ${sessionNumber}${sessionOrdinal} session of the Institutional and Organizational Economics Academy, ${appConfig.session.dateRange} ${year} at the ${venue.name}, ${venue.country}.`,
 		'startDate': sessionIsoDate(appConfig.session.startDate),
 		'endDate': sessionIsoDate(appConfig.session.endDate),
 		'eventStatus': 'https://schema.org/EventScheduled',
 		'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
 		'location': {
 			'@type': 'Place',
-			'name': "Institut d'Études Scientifiques de Cargèse",
+			'name': venue.name,
 			'address': {
 				'@type': 'PostalAddress',
-				'addressLocality': 'Cargèse',
-				'addressRegion': 'Corsica',
-				'postalCode': '20130',
-				'addressCountry': 'FR'
+				'addressLocality': venue.place,
+				'addressCountry': venue.countryCode
 			}
 		},
 		'organizer': {
@@ -82,7 +79,7 @@
 
 <SEO
 	title="IOEA {year} - {sessionNumber}{sessionOrdinal} session"
-	description="IOEA {year}, the {sessionNumber}{sessionOrdinal} session of the Institutional and Organizational Economics Academy, {appConfig.session.dateRange} {year} in Corsica, France."
+	description="IOEA {year}, the {sessionNumber}{sessionOrdinal} session of the Institutional and Organizational Economics Academy, {appConfig.session.dateRange} {year} at the {venue.name}, {venue.country}."
 	ogType="event"
 	jsonLd={eventJsonLd}
 />
@@ -94,7 +91,7 @@
 		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
 			<div class="main-content">
 				<h3 class="mb-8 text-2xl font-semibold leading-relaxed text-primary">
-					{sessionNumber}<sup class="text-[0.7em] align-super">{sessionOrdinal}</sup> session of the Institutional and Organizational Economics Academy {appConfig.session.dateRange} {year} in Corsica (France)
+					{sessionNumber}<sup class="text-[0.7em] align-super">{sessionOrdinal}</sup> session of the Institutional and Organizational Economics Academy {appConfig.session.dateRange} {year} at the {venue.name} ({venue.country})
 				</h3>
 
 				{#if appConfig.callIsOpen}
@@ -119,9 +116,9 @@
 								</svg>
 								Submit Your Application
 							</a>
-							{#if appConfig.deadlines.application}
+							{#if deadlines.assessment && deadlines.application}
 								<p class="mt-6 text-base font-bold text-white uppercase tracking-wide">
-									Applications will be continuously assessed from February 15th until March 15th
+									Applications will be continuously assessed from {deadlines.assessment} until {deadlines.application}
 								</p>
 							{/if}
 						</div>
@@ -130,7 +127,7 @@
 					<div class="p-8 mb-12 bg-bg-alt rounded-xl border-l-8 border-border">
 						{#if sessionOver}
 							<p class="text-xl font-semibold text-text">
-								IOEA {year} took place on {appConfig.session.fullDateRange} in Cargèse.
+								IOEA {year} took place on {appConfig.session.fullDateRange} at the {venue.name}.
 							</p>
 							<p class="mt-3 text-base text-text">
 								The call for applications for the next session will be announced on this website.
@@ -139,6 +136,9 @@
 						{:else}
 							<p class="text-xl font-semibold text-text">
 								The call for applications is currently closed.
+							</p>
+							<p class="mt-3 text-base text-text">
+								<a href="/community/join">Join our mailing list</a> to be notified when it opens.
 							</p>
 						{/if}
 					</div>
@@ -205,9 +205,16 @@
 					<p class="text-base sm:text-[1.05rem] leading-relaxed mb-8 text-text">Attendants will be selected on the basis of their resume, and of a paper or of a presentation of their research program.</p>
 
 					<h4 class="mt-12 mb-6 text-2xl font-bold text-primary border-b-2 border-secondary pb-2">Calendar</h4>
-					<p class="text-lg sm:text-[1.1rem] leading-relaxed mb-4 font-bold text-secondary">
-						Applications will be continuously assessed from February 15th until March 15th.
-					</p>
+					{#if !deadlines.application}
+						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-8 text-text">
+							The calendar of the IOEA {year} call for applications will be announced on this website.
+						</p>
+					{:else}
+					{#if deadlines.assessment}
+						<p class="text-lg sm:text-[1.1rem] leading-relaxed mb-4 font-bold text-secondary">
+							Applications will be continuously assessed from {deadlines.assessment} until {deadlines.application}.
+						</p>
+					{/if}
 					<p class="text-base sm:text-[1.05rem] leading-relaxed mb-8 text-text font-medium">
 						As the number of available positions is limited, early submission of applications is strongly encouraged.
 					</p>
@@ -223,10 +230,11 @@
 							</div>
 							<div>
 								<p class="text-sm font-bold uppercase tracking-wider text-text-light mb-1">Closing date for application</p>
-								<p class="text-2xl font-bold text-primary">{appConfig.deadlines.application}</p>
+								<p class="text-2xl font-bold text-primary">{deadlines.application}</p>
 								<p class="text-sm font-bold text-red-600 mt-1 uppercase">Earlier application is strongly recommended</p>
 							</div>
 						</div>
+						{#if deadlines.notification}
 						<div class="flex gap-6 items-center p-6 rounded-xl border-l-8 bg-bg-alt border-primary-light shadow-sm">
 							<div class="flex flex-shrink-0 justify-center items-center w-14 h-14 rounded-xl bg-primary-light shadow-md">
 								<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -236,10 +244,11 @@
 							</div>
 							<div>
 								<p class="text-sm font-bold uppercase tracking-wider text-text-light mb-1">Notification of acceptance</p>
-								<p class="text-2xl font-bold text-primary">from Mid-February</p>
+								<p class="text-2xl font-bold text-primary">{deadlines.notification}</p>
 							</div>
 						</div>
-						{#if appConfig.deadlines.registration}
+						{/if}
+						{#if deadlines.registration}
 							<div class="flex gap-6 items-center p-6 rounded-xl border-l-8 bg-bg-alt border-primary-light shadow-sm">
 								<div class="flex flex-shrink-0 justify-center items-center w-14 h-14 rounded-xl bg-primary-light shadow-md">
 									<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -251,11 +260,12 @@
 								</div>
 								<div>
 									<p class="text-sm font-bold uppercase tracking-wider text-text-light mb-1">Closing date for registration</p>
-									<p class="text-2xl font-bold text-primary">{appConfig.deadlines.registration}</p>
+									<p class="text-2xl font-bold text-primary">{deadlines.registration}</p>
 								</div>
 							</div>
 						{/if}
 					</div>
+					{/if}
 				{/if}
 			</div>
 

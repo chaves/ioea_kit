@@ -13,7 +13,7 @@
 		// Check if "Past editions" (/archives) should be active for year routes
 		if (href === '/archives') {
 			// Match /archives or /YYYY (4-digit year) or /photos/YYYY
-			// BUT exclude the current year (current year should show "IOEA 2025" as active, not "Past editions")
+			// BUT exclude the current year (current year should show "IOEA <current year>" as active, not "Past editions")
 			const yearMatch = currentPath.match(/^\/(\d{4})(\/|$)/);
 			const photosYearMatch = currentPath.match(/^\/photos\/(\d{4})(\/|$)/);
 			const year = yearMatch ? parseInt(yearMatch[1]) : photosYearMatch ? parseInt(photosYearMatch[1]) : null;
@@ -46,7 +46,7 @@
 		}
 		// Check if it's a year route (starts with /YYYY)
 		if (href.match(/^\/\d{4}$/)) {
-			return menus.ioea2026;
+			return menus.currentEdition;
 		}
 		return null;
 	}

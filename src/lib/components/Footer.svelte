@@ -43,7 +43,7 @@
 					<h4 class="pb-2 mb-4 text-base font-semibold text-white border-b-2 border-secondary">About IOEA</h4>
 					<p class="text-sm leading-relaxed text-white/80">
 						The Institutional and Organizational Economics Academy is a one-week
-						intensive spring school held annually in Cargèse, Corsica.
+						intensive school held annually.
 					</p>
 				</div>
 

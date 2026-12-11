@@ -5,10 +5,11 @@
  */
 export const config = {
   // Basic constants
-  currentYear: 2026,
+  currentYear: 2027,
   archiveFromYear: 2002,
+  // Last edition listed in the archives: move it to the current year once its session is over
   archiveToYear: 2026,
-  sessionNumber: 23, // Current session number (2026 = 23rd session)
+  sessionNumber: 24, // Current session number (2027 = 24th session)
 
   // Bad sessions (cancelled years)
   badSessions: [2013, 2020, 2021] as number[],
@@ -16,13 +17,20 @@ export const config = {
 
   // Session dates
   session: {
-    year: 2026,
-    sessionNumber: 23,
-    startDate: 6,
-    endDate: 10,
-    month: "April",
-    dateRange: "6-10 April",
-    fullDateRange: "6-10 April 2026",
+    year: 2027,
+    startDate: 9,
+    endDate: 12,
+    month: "June",
+    dateRange: "9-12 June",
+    fullDateRange: "9-12 June 2027",
+  },
+
+  // Venue of the current session (editions up to 2026 were held in Cargèse, Corsica)
+  venue: {
+    name: "Study Center Gerzensee",
+    place: "Gerzensee",
+    country: "Switzerland",
+    countryCode: "CH",
   },
 
   // Emails
@@ -32,12 +40,16 @@ export const config = {
     webmaster: "webmaster@ioea.eu",
   },
 
-  // Deadlines
+  // Deadlines: free text shown as is. Empty = not announced yet (the pages hide it).
+  // Fill them in before setting callIsOpen to true.
   deadlines: {
-    application: "March 15th",
-    notification: "from Mid-February",
-    registration: "March 27th",
-    students: "March 27th",
+    // When applications start being assessed, e.g. "February 15th"
+    assessment: "",
+    application: "",
+    // Read as "You will be notified ...", e.g. "from Mid-February"
+    notification: "",
+    registration: "",
+    students: "",
   },
   // Status options for call applications
   statusOptions: {
@@ -52,7 +64,9 @@ export const config = {
     2: "Affiliation and project",
     3: "Upload your files",
   } as Record<number, string>,
-  // Travel options
+  // Travel options for the student travel form.
+  // TODO 2027: these are the Corsican ports/airports of the Cargèse editions; replace them
+  // with the Swiss arrival points before opening the student travel form.
   travel: {
     transport: ["", "Plane", "Boat"],
     locations: {
@@ -83,7 +97,7 @@ export const config = {
     } as Record<number, string>,
   },
   // Students group open
-  studentsGroupOpen: true,
+  studentsGroupOpen: false,
   // Show participants in student dashboard
   showParticipants: true,
   // Call for applications status - controls whether applications are open
@@ -99,27 +113,16 @@ export const config = {
   // Program configuration
   program: {
     // PDF source (optional - if provided, image will be generated from this)
-    pdfName: `IOEAProgramme2026.pdf`,
+    pdfName: `IOEAProgramme2027.pdf`,
     // Image filename (generated from PDF or manually created)
-    imageName: `graphiques/IOEAProgramme2026.webp`,
+    imageName: `graphiques/IOEAProgramme2027.webp`,
   },
-  // Financial information (prices in euros)
+  // Financial information for the current session. Free text shown as is
+  // (e.g. "600 €" or "CHF 600"); empty = not announced yet, shown as "To be announced".
   prices: {
-    travel: {
-      flightMin: 200,
-      flightMax: 400,
-      busTransfer: 60,
-    },
-    accommodation: {
-      roomPerWeek: 340,
-      hotelPerNight: 80,
-    },
-    meals: {
-      weeklyRate: 200,
-    },
-    registration: {
-      fee: 600,
-    },
+    registration: "",
+    accommodation: "",
+    meals: "",
   },
 } as const;
 
@@ -152,11 +155,19 @@ export function isSessionOver(now: Date = new Date()): boolean {
   return now > new Date(`${sessionIsoDate(config.session.endDate)}T23:59:59`);
 }
 
+// Where a given edition was held: every session up to 2026 took place in Cargèse.
+export function venueLabel(year: number): string {
+  if (year <= 2026) return "Cargèse, Corsica";
+  return `the ${config.venue.name}, ${config.venue.country}`;
+}
+
 // Menu configuration
+const Y = config.currentYear;
+
 export const menus = {
   main: [
     { href: "/", label: "Home", title: "Home" },
-    { href: "/2026", label: "IOEA 2026", title: "IOEA 2026" },
+    { href: `/${Y}`, label: `IOEA ${Y}`, title: `IOEA ${Y}` },
     { href: "/news", label: "News", title: "News" },
     { href: "/project", label: "The project", title: "The project" },
     { href: "/community", label: "The community", title: "The community" },
@@ -164,42 +175,42 @@ export const menus = {
     { href: "/videos", label: "Videos", title: "Videos" },
     { href: "/sponsors", label: "Sponsors", title: "Sponsors" },
   ],
-  ioea2026: [
+  currentEdition: [
     {
-      href: "/2026",
+      href: `/${Y}`,
       label: "Call for papers",
-      title: "Call for papers - IOEA 2026",
+      title: `Call for papers - IOEA ${Y}`,
     },
     {
-      href: "/2026/lectures",
+      href: `/${Y}/lectures`,
       label: "Lectures",
-      title: "Lectures - IOEA 2026",
+      title: `Lectures - IOEA ${Y}`,
     },
     {
-      href: "/2026/workshops",
+      href: `/${Y}/workshops`,
       label: "Workshops",
-      title: "Workshops - IOEA 2026",
+      title: `Workshops - IOEA ${Y}`,
     },
     {
-      href: "/2026/seminars",
+      href: `/${Y}/seminars`,
       label: "Seminars",
-      title: "Seminars - IOEA 2026",
+      title: `Seminars - IOEA ${Y}`,
     },
     {
-      href: "/2026/lunch-sessions",
+      href: `/${Y}/lunch-sessions`,
       label: "Lunch Sessions",
-      title: "Lunch Sessions - IOEA 2026",
+      title: `Lunch Sessions - IOEA ${Y}`,
     },
     {
-      href: "/2026/students",
+      href: `/${Y}/students`,
       label: "Participants",
-      title: "Participants - IOEA 2026",
+      title: `Participants - IOEA ${Y}`,
     },
-    { href: "/2026/meetings", label: "Meetings", title: "Meetings" },
+    { href: `/${Y}/meetings`, label: "Meetings", title: "Meetings" },
     {
-      href: "/2026/informations",
+      href: `/${Y}/informations`,
       label: "Practical Info",
-      title: "Practical Informations - IOEA 2026",
+      title: `Practical Informations - IOEA ${Y}`,
     },
   ],
   project: [

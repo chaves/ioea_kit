@@ -4,6 +4,7 @@
 	import SEO from '#lib/components/SEO.svelte';
 	import { page } from '$app/state';
 	import { pdfUrl } from '#lib/utils/files.js';
+	import { venueLabel } from '#lib/config.js';
 	import { marked } from 'marked';
 
 	import type { PageData } from './$types';
@@ -47,7 +48,7 @@
 	}
 	const seoDescription = $derived(
 		plainAbstract(data.presentation.abstract) ||
-			`${typeLabel}${data.presentation.title ? ` "${data.presentation.title}"` : ''} by ${authorName} at the IOEA ${data.year} session in Cargèse, Corsica.`
+			`${typeLabel}${data.presentation.title ? ` "${data.presentation.title}"` : ''} by ${authorName} at the IOEA ${data.year} session in ${venueLabel(data.year)}.`
 	);
 </script>
 

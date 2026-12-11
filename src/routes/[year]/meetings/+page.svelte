@@ -2,6 +2,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
+	import { venueLabel } from '#lib/config.js';
 
 	interface Props {
 		data: {
@@ -14,7 +15,7 @@
 
 <SEO
 	title="Meetings - IOEA {data.year}"
-	description="Meetings and side events held during the IOEA {data.year} session in Cargèse, Corsica."
+	description="Meetings and side events held during the IOEA {data.year} session in {venueLabel(data.year)}."
 />
 
 <PageHeader title="Bilateral and Informal Meetings - IOEA {data.year}" />
