@@ -85,6 +85,16 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
 }
 
 // Application receipt email template
+// Applicant-typed text going into an HTML email
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function applicationReceiptEmail(applicant: {
   firstName: string;
   lastName: string;
@@ -104,7 +114,7 @@ export async function applicationReceiptEmail(applicant: {
 			<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
 				<h2 style="color: #1a365d;">IOEA ${year} - Application Received</h2>
 
-				<p>Dear ${applicant.firstName} ${applicant.lastName},</p>
+				<p>Dear ${escapeHtml(applicant.firstName)} ${escapeHtml(applicant.lastName)},</p>
 
 				<p>We have successfully received your application for the ${sessionNumber}${sessionOrdinal} session of the Institutional and Organizational Economics Academy ${year}.</p>
 
