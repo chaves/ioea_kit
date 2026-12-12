@@ -636,7 +636,9 @@
 								/>
 								<span>
 									I confirm that the information provided is accurate and I agree to the
-									processing of my personal data for the purpose of this application.
+									processing of my personal data for the purpose of this application, as
+									described in the <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>
+									(opens in a new tab, so your form is kept).
 								</span>
 							</label>
 							{@render fieldError('consent')}

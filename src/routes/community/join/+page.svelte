@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { config } from '#lib/config.js';
 	import SEO from '#lib/components/SEO.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 
@@ -119,9 +120,11 @@
 					Privacy Note
 				</h3>
 				<p class="text-base text-text-light leading-relaxed m-0">
-					Your email address will only be used to send you information about IOEA.
-					We will not share your information with third parties. You can unsubscribe
-					at any time by clicking the unsubscribe link in any of our emails.
+					Your name and email address are sent to the IOEA coordination, who keeps the
+					mailing list. They are only used to send you information about IOEA and are
+					never shared with third parties. To unsubscribe at any time, write to
+					<a href="mailto:{config.emails.coordination}">{config.emails.coordination}</a>.
+					See our <a href="/privacy">privacy policy</a>.
 				</p>
 			</div>
 		</article>

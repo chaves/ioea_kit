@@ -27,7 +27,12 @@ function getOrdinal(num: number): string {
 
 // Simple email sending utility
 // Uses nodemailer with SMTP configuration from environment variables
-export async function sendEmail(options: EmailOptions): Promise<boolean> {
+// `mustSucceed`: return false when sending fails (by default a failure is only logged and
+// reported as sent, so that a lost receipt never blocks an application)
+export async function sendEmail(
+  options: EmailOptions,
+  { mustSucceed = false }: { mustSucceed?: boolean } = {},
+): Promise<boolean> {
   // Get from address and name from environment or config
   const fromEmail = process.env.SMTP_FROM_EMAIL || config.emails.general;
   const fromName = process.env.SMTP_FROM_NAME || "IOEA Team";
@@ -80,7 +85,7 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
     console.error("Error sending email:", error);
     // Don't fail the application submission if email fails
     // Log the error but return true so the application is still saved
-    return true;
+    return !mustSucceed;
   }
 }
 
@@ -255,6 +260,31 @@ export function emailChangeVerificationEmail({
 					Institutional and Organizational Economics Academy<br>
 					<a href="https://www.ioea.eu">https://www.ioea.eu</a>
 				</p>
+			</div>
+		`,
+  };
+}
+
+// Mailing list sign-up, sent to the coordination, who keeps the list
+export function newsletterSignupNotificationEmail(subscriber: {
+  email: string;
+  firstName: string;
+  lastName: string;
+}): EmailOptions {
+  const name = [subscriber.firstName, subscriber.lastName].filter(Boolean).join(" ") || "(no name given)";
+  return {
+    to: config.emails.coordination,
+    subject: `IOEA mailing list: new subscriber ${subscriber.email}`,
+    html: `
+			<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+				<p>A new person asked to join the IOEA mailing list on www.ioea.eu:</p>
+				<ul>
+					<li><strong>Name:</strong> ${escapeHtml(name)}</li>
+					<li><strong>Email:</strong> ${escapeHtml(subscriber.email)}</li>
+					<li><strong>Date:</strong> ${new Date().toISOString().slice(0, 10)}</li>
+				</ul>
+				<p>They agreed to receive information about IOEA. Please add them to the mailing list.
+				If they ask to unsubscribe, remove them from the list and delete this email.</p>
 			</div>
 		`,
   };

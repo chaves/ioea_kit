@@ -194,7 +194,7 @@
 						<iframe
 							width="560"
 							height="315"
-							src="https://www.youtube.com/embed/{mainVideoId}?autoplay=1"
+							src="https://www.youtube-nocookie.com/embed/{mainVideoId}?autoplay=1"
 							title="IOEA Presentation"
 							frameborder="0"
 							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -245,7 +245,7 @@
 						<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] bg-black">
 							{#if loadedVideos.has(item.videoId)}
 								<iframe
-									src={`https://www.youtube.com/embed/${item.videoId}?autoplay=1`}
+									src={`https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1`}
 									title={`${item.name} - ${item.institution}`}
 									frameborder="0"
 									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -292,7 +292,7 @@
 					<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] bg-black">
 						{#if loadedVideos.has(vid.id)}
 							<iframe
-								src="https://www.youtube.com/embed/{vid.id}?autoplay=1"
+								src="https://www.youtube-nocookie.com/embed/{vid.id}?autoplay=1"
 								title="IOEA {vid.year} - Participants' impressions"
 								frameborder="0"
 								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

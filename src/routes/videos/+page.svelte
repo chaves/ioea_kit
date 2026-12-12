@@ -44,7 +44,7 @@
 										<div class="relative pb-[56.25%] h-0 overflow-hidden bg-black shadow-inner">
 											{#if loadedVideos.has(video.id)}
 												<iframe
-													src="https://www.youtube.com/embed/{video.id}?autoplay=1"
+													src="https://www.youtube-nocookie.com/embed/{video.id}?autoplay=1"
 													title="{video.name} - {video.institution}"
 													frameborder="0"
 													allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

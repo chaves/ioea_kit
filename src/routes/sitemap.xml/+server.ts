@@ -19,6 +19,7 @@ export async function GET({ url }) {
     "community/alumni",
     "community/awards",
     "community/join",
+    "privacy",
     "community/photos",
     "community/photos/lecturers",
     "archives",

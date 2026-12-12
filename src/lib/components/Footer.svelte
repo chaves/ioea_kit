@@ -96,7 +96,7 @@
 		<div class="container">
 			<p class="m-0">
 				© {new Date().getFullYear()} Institutional and Organizational Economics Academy.
-				All rights reserved.
+				All rights reserved. · <a href="/privacy" class="text-white/60 hover:text-white">Privacy policy</a>
 			</p>
 			<p class="my-2">
 				Website & Extranet developed by Bruno Chaves Ferreira

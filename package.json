@@ -45,6 +45,8 @@
 		]
 	},
 	"dependencies": {
+		"@fontsource/lora": "^5.3.1",
+		"@fontsource/source-sans-3": "^5.3.2",
 		"@lucide/svelte": "^1.65.0",
 		"@prisma/adapter-mariadb": "^7.10.1",
 		"@prisma/client": "^6.19.3",

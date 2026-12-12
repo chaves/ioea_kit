@@ -1,4 +1,13 @@
 <script lang="ts">
+	// Fonts served from ioea.eu, not Google Fonts: no visitor IP sent to Google
+	import '@fontsource/lora/400.css';
+	import '@fontsource/lora/600.css';
+	import '@fontsource/lora/700.css';
+	import '@fontsource/source-sans-3/300.css';
+	import '@fontsource/source-sans-3/400.css';
+	import '@fontsource/source-sans-3/500.css';
+	import '@fontsource/source-sans-3/600.css';
+	import '@fontsource/source-sans-3/700.css';
 	import '../app.css';
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
