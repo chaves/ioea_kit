@@ -27,11 +27,12 @@
 			<p class="updated">Last updated: {lastUpdated}</p>
 
 			<h2>Who is responsible</h2>
-			<!-- TODO: name the legal entity responsible (association, university…) and its postal
-			     address once confirmed with the IOEA director. -->
+			<!-- TODO: controller set to Université Paris Dauphine – PSL pending confirmation by its
+			     Data Protection Officer (DPO); once confirmed, add the DPO's contact address here. -->
 			<p>
-				The IOEA is directed by Professor Eric Brousseau (Université Paris Dauphine – PSL). For
-				any question about your data, or to exercise your rights, write to
+				The data controller is Université Paris Dauphine – PSL, Place du Maréchal de Lattre de
+				Tassigny, 75775 Paris Cedex 16, France. The IOEA is directed by Professor Eric Brousseau.
+				For any question about your data, or to exercise your rights, write to
 				<a href="mailto:{contact}">{contact}</a>.
 			</p>
 
