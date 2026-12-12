@@ -4,6 +4,7 @@ import { prisma } from '#lib/server/db.js';
 import { hasAnyRole } from '#lib/server/auth.js';
 import * as XLSX from 'xlsx';
 import { config } from '#lib/config.js';
+import { GENDER_EXPORT_LABELS } from '#lib/call/validation.js';
 
 export const GET: RequestHandler = async ({ locals, url }) => {
 	if (!locals.session || !hasAnyRole(locals.session, ['admin', 'program-admin'])) {
@@ -49,7 +50,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			'Last Name': s.last_name,
 			'First Name': s.first_name,
 			'Email': s.email,
-			'Gender': s.gender,
+			'Gender': GENDER_EXPORT_LABELS[s.gender] ?? s.gender,
 			'Age': s.age,
 			'Status': statusLabels[s.status] ?? '',
 			'Nationality': countryMap.get(s.nationality) ?? '',

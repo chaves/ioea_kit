@@ -1,6 +1,6 @@
 // Rules of the call application form (/call), shared by the browser and the server:
 // the browser checks everything before sending, the server checks again.
-import { phdCompletionYears } from '#lib/config.js';
+import { config, phdCompletionYears } from '#lib/config.js';
 
 export const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 export const TEXT_MAX = 255; // VARCHAR(255) columns of call_submissions
@@ -14,7 +14,7 @@ export const CALL_FIELDS = [
 	'email',
 	'nationality',
 	'gender',
-	'age',
+	'birth_year',
 	'status',
 	'domain',
 	'diploma',
@@ -32,6 +32,25 @@ export const CALL_FIELDS = [
 ] as const;
 
 export type CallField = (typeof CALL_FIELDS)[number];
+
+// Gender answers; the code is what call_submissions.gender stores
+export const GENDER_OPTIONS: Record<string, string> = {
+	F: 'Female',
+	M: 'Male',
+	O: 'Non-binary / other',
+	N: 'Prefer not to say'
+};
+// Labels used in the admin export
+export const GENDER_EXPORT_LABELS: Record<string, string> = {
+	F: 'Female',
+	M: 'Male',
+	O: 'Non-binary / other',
+	N: 'Not stated'
+};
+
+// Applicants give their year of birth; the age stored is the age in the session's year
+export const birthYears = { min: config.currentYear - 100, max: config.currentYear - 18 };
+export const ageAtSession = (birthYear: number) => config.currentYear - birthYear;
 export type CallErrors = Partial<Record<CallField, string>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -59,11 +78,15 @@ export function validateCallFields(v: Record<string, string>, consent: boolean):
 		e.email = 'Please enter a valid email address (e.g. name@example.com).';
 
 	choice('nationality', 'Please select your nationality.');
-	if (v.gender !== 'F' && v.gender !== 'M') e.gender = 'Please select your gender.';
+	if (!(v.gender in GENDER_OPTIONS)) e.gender = 'Please select an answer (you may prefer not to say).';
 
-	if (!v.age) e.age = 'Age is required.';
-	else if (!INT_RE.test(v.age) || Number(v.age) < 18 || Number(v.age) > 100)
-		e.age = 'Please enter your age in years, between 18 and 100.';
+	if (!v.birth_year) e.birth_year = 'Year of birth is required.';
+	else if (
+		!INT_RE.test(v.birth_year) ||
+		Number(v.birth_year) < birthYears.min ||
+		Number(v.birth_year) > birthYears.max
+	)
+		e.birth_year = `Please enter a year of birth between ${birthYears.min} and ${birthYears.max}.`;
 
 	if (!['1', '2', '3', '4'].includes(v.status ?? '')) e.status = 'Please select your current status.';
 

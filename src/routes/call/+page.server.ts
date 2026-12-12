@@ -7,6 +7,7 @@ import { sendEmail, applicationReceiptEmail } from '#lib/server/email.js';
 import { config } from '#lib/config.js';
 import {
 	CALL_FIELDS,
+	ageAtSession,
 	hasPdfSignature,
 	isPhdStatus,
 	validateCallFields,
@@ -151,7 +152,7 @@ export const actions: Actions = {
 					email: values.email,
 					nationality: Number(values.nationality),
 					gender: values.gender,
-					age: Number(values.age),
+					age: ageAtSession(Number(values.birth_year)),
 					status: Number(values.status),
 					domain: values.domain,
 					diploma: values.diploma,

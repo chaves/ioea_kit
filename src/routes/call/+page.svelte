@@ -8,6 +8,8 @@
 	import { config, phdCompletionYears } from '#lib/config.js';
 	import {
 		CALL_FIELDS,
+		GENDER_OPTIONS,
+		birthYears,
 		SUMMARY_MAX,
 		SUMMARY_MIN,
 		TEXT_MAX,
@@ -344,28 +346,31 @@
 									required
 								>
 									<option value="">Select</option>
-									<option value="F" selected={form?.values?.gender === 'F'}>Female</option>
-									<option value="M" selected={form?.values?.gender === 'M'}>Male</option>
+									{#each Object.entries(GENDER_OPTIONS) as [code, label] (code)}
+										<option value={code} selected={form?.values?.gender === code}>{label}</option>
+									{/each}
 								</select>
 								{@render fieldError('gender')}
 							</div>
 							<div class="mb-4">
-								<label for="age" class="block mb-2 font-medium text-text">Age *</label>
+								<label for="birth_year" class="block mb-2 font-medium text-text">Year of Birth *</label>
 								<input
 									type="number"
-									id="age"
-									name="age"
-									class={fieldClass('age')}
-									aria-invalid={errors.age ? 'true' : undefined}
-									aria-describedby={describedBy('age')}
+									id="birth_year"
+									name="birth_year"
+									class={fieldClass('birth_year')}
+									aria-invalid={errors.birth_year ? 'true' : undefined}
+									aria-describedby={describedBy('birth_year')}
 									required
-									min="18"
-									max="100"
+									min={birthYears.min}
+									max={birthYears.max}
 									step="1"
 									inputmode="numeric"
-									defaultValue={form?.values?.age ?? ''}
+									autocomplete="bday-year"
+									placeholder="e.g. {birthYears.max - 10}"
+									defaultValue={form?.values?.birth_year ?? ''}
 								/>
-								{@render fieldError('age')}
+								{@render fieldError('birth_year')}
 							</div>
 						</div>
 
