@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { sendEmail, newsletterSignupNotificationEmail } from '#lib/server/email.js';
+import { sendConfirmationEmail } from '#lib/server/mailingList.js';
 import { config } from '#lib/config.js';
 import { checkSignup } from '#lib/server/signupGuard.js';
 
@@ -56,12 +56,11 @@ export const actions: Actions = {
 			});
 		}
 
-		// The list is kept by the coordination: each sign-up is sent to them by email.
-		// Nothing is stored on the website.
-		const sent = await sendEmail(newsletterSignupNotificationEmail({ email, firstName, lastName }), {
-			mustSucceed: true
-		});
-		if (!sent) {
+		// Double opt-in: the address joins the Mailjet list only after the person confirms
+		try {
+			await sendConfirmationEmail(email, [firstName, lastName].filter(Boolean).join(' '));
+		} catch (e) {
+			console.error('Mailing list: confirmation email failed', e);
 			return fail(500, {
 				error: `Your subscription could not be recorded. Please try again later or write to ${config.emails.coordination}.`,
 				email,

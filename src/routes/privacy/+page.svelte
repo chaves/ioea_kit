@@ -94,9 +94,11 @@
 			<h3>Mailing list</h3>
 			<p>
 				If you <a href="/community/join">join our mailing list</a>, your name and email address are
-				sent to the IOEA coordination, who keeps the list. They are only used to send you news
-				about the academy (sessions, calls for applications), based on your consent, until you
-				unsubscribe. To unsubscribe, write to <a href="mailto:{contact}">{contact}</a>.
+				added to the mailing list that IOEA shares with the Society for Institutional &amp;
+				Organizational Economics (SIOE), after you confirm your subscription from the email we send
+				you. The list is used only for calls for applications and papers and major announcements, a
+				few emails a year, based on your consent, until you unsubscribe. Every email has an
+				unsubscribe link; you can also write to <a href="mailto:{contact}">{contact}</a>.
 			</p>
 
 			<h3>Accounts of organizers, reviewers and participants</h3>
@@ -127,8 +129,13 @@
 					emails it sends are hosted by alwaysdata (Paris, France).
 				</li>
 				<li>
+					<strong>Mailing list:</strong> the list and its emails are managed with Mailjet (Sinch
+					Mailjet, France), which stores the subscribers' names and email addresses in the European
+					Union.
+				</li>
+				<li>
 					<strong>Coordination mailbox:</strong> the address {contact} is a Gmail account (Google).
-					Emails sent to it, and the mailing list sign-ups, are therefore stored by Google, which
+					Emails sent to it are therefore stored by Google, which
 					may process data outside the European Union under the safeguards of the EU–US Data
 					Privacy Framework.
 				</li>

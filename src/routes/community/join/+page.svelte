@@ -29,9 +29,9 @@
 		<article class="max-w-3xl mx-auto">
 			<h2 class="mb-6 text-primary text-2xl font-bold">Subscribe to Our Mailing List</h2>
 			<p class="text-lg sm:text-xl font-medium text-text mb-10 leading-relaxed">
-				Join our mailing list to stay informed about upcoming IOEA sessions,
-				application deadlines, and community news. We respect your privacy and
-				will only send you relevant updates.
+				Join our mailing list to be told when applications open and about major
+				announcements. The list is shared with the Society for Institutional &amp;
+				Organizational Economics (SIOE): a few emails a year, no more.
 			</p>
 
 			{#if form?.success}
@@ -39,8 +39,8 @@
 					<div class="w-20 h-20 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
 						<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
 					</div>
-					<h3 class="text-green-900 text-2xl font-bold mb-4">Thank you for subscribing!</h3>
-					<p class="text-green-800 text-lg leading-relaxed">You have been successfully added to our mailing list. You will receive updates about upcoming IOEA sessions and community news.</p>
+					<h3 class="text-green-900 text-2xl font-bold mb-4">Check your inbox</h3>
+					<p class="text-green-800 text-lg leading-relaxed">Almost done: we have sent you an email. Please open it and confirm your subscription (check your spam folder if you do not see it within a few minutes).</p>
 				</div>
 			{:else}
 				{#if form?.error}
@@ -108,7 +108,7 @@
 					<div class="mb-10">
 						<label class="flex items-start gap-4 cursor-pointer group">
 							<input type="checkbox" name="consent" required class="mt-1.5 w-5 h-5 accent-primary cursor-pointer" />
-							<span class="text-base text-text-light leading-relaxed group-hover:text-text transition-colors">I agree to receive emails from IOEA about upcoming sessions and community updates.</span>
+							<span class="text-base text-text-light leading-relaxed group-hover:text-text transition-colors">I agree to receive occasional email announcements from IOEA and SIOE (a few times a year), and I know I can unsubscribe at any time.</span>
 						</label>
 					</div>
 
@@ -129,10 +129,10 @@
 					Privacy Note
 				</h3>
 				<p class="text-base text-text-light leading-relaxed m-0">
-					Your name and email address are sent to the IOEA coordination, who keeps the
-					mailing list. They are only used to send you information about IOEA and are
-					never shared with third parties. To unsubscribe at any time, write to
-					<a href="mailto:{config.emails.coordination}">{config.emails.coordination}</a>.
+					Your name and email address are kept in the mailing list shared by IOEA and SIOE,
+					managed with Mailjet. They are only used for these announcements and are never
+					shared with third parties. Every email has an unsubscribe link; you can also write
+					to <a href="mailto:{config.emails.coordination}">{config.emails.coordination}</a>.
 					See our <a href="/privacy">privacy policy</a>.
 				</p>
 			</div>
