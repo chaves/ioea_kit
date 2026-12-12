@@ -1,17 +1,19 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { config } from '#lib/config.js';
+	import { HONEYPOT_FIELD, RENDERED_AT_FIELD } from '#lib/call/signupFields.js';
 	import SEO from '#lib/components/SEO.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 
 	interface Props {
+		data: { renderedAt: number };
 		form?: {
 			success?: boolean;
 			error?: string;
 		};
 	}
 
-	let { form }: Props = $props();
+	let { data, form }: Props = $props();
 	let loading = $state(false);
 </script>
 
@@ -61,6 +63,13 @@
 					}}
 					class="bg-white p-10 max-sm:p-8 rounded-2xl border border-border shadow-xl max-w-[640px] mx-auto"
 				>
+					<!-- Anti-robot: a field people never see, and the time the form was shown -->
+					<div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+						<label for={HONEYPOT_FIELD}>Leave this field empty</label>
+						<input type="text" id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+					</div>
+					<input type="hidden" name={RENDERED_AT_FIELD} value={data.renderedAt} />
+
 					<div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6">
 						<div class="mb-6">
 							<label for="first_name" class="block text-sm font-bold uppercase tracking-wider text-text-light mb-2">First Name</label>

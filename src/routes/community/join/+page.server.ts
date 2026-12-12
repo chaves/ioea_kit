@@ -2,13 +2,16 @@ import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { sendEmail, newsletterSignupNotificationEmail } from '#lib/server/email.js';
 import { config } from '#lib/config.js';
+import { checkSignup } from '#lib/server/signupGuard.js';
 
 export const load: PageServerLoad = async () => {
-	return {};
+	// Time the form was displayed: a robot sends it at once
+	return { renderedAt: Date.now() };
 };
 
 export const actions: Actions = {
-	default: async ({ request }) => {
+	default: async (event) => {
+		const { request } = event;
 		const formData = await request.formData();
 		const email = formData.get('email')?.toString().trim().toLowerCase() ?? '';
 		const firstName = formData.get('first_name')?.toString().trim() ?? '';
@@ -31,6 +34,22 @@ export const actions: Actions = {
 		if (!formData.get('consent')) {
 			return fail(400, {
 				error: 'Please agree to receive information about IOEA',
+				email,
+				firstName,
+				lastName
+			});
+		}
+
+		// Robots get the same answer as people, so they learn nothing; no email is sent
+		const verdict = checkSignup(event, formData, email);
+		if (verdict === 'bot') {
+			console.warn('Mailing list: sign-up ignored (robot check)');
+			return { success: true };
+		}
+		if (verdict === 'too-many') {
+			console.warn('Mailing list: sign-up refused (rate limit)');
+			return fail(429, {
+				error: `Too many sign-ups in a short time. Please try again in an hour, or write to ${config.emails.coordination}.`,
 				email,
 				firstName,
 				lastName
