@@ -2,7 +2,7 @@ import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { sendConfirmationEmail } from '#lib/server/mailingList.js';
 import { config } from '#lib/config.js';
-import { checkSignup } from '#lib/server/signupGuard.js';
+import { checkSignup, releaseSignup } from '#lib/server/signupGuard.js';
 
 export const load: PageServerLoad = async () => {
 	// Time the form was displayed: a robot sends it at once
@@ -41,7 +41,8 @@ export const actions: Actions = {
 		}
 
 		// Robots get the same answer as people, so they learn nothing; no email is sent
-		const verdict = checkSignup(event, formData, email);
+		const now = Date.now();
+		const verdict = checkSignup(event, formData, email, now);
 		if (verdict === 'bot') {
 			console.warn('Mailing list: sign-up ignored (robot check)');
 			return { success: true };
@@ -61,6 +62,7 @@ export const actions: Actions = {
 			await sendConfirmationEmail(email, [firstName, lastName].filter(Boolean).join(' '));
 		} catch (e) {
 			console.error('Mailing list: confirmation email failed', e);
+			releaseSignup(event, email, now);
 			return fail(500, {
 				error: `Your subscription could not be recorded. Please try again later or write to ${config.emails.coordination}.`,
 				email,

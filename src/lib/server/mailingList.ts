@@ -31,15 +31,30 @@ function credentials() {
 	return { key, secret, listId, auth: 'Basic ' + Buffer.from(`${key}:${secret}`).toString('base64') };
 }
 
+// A connection to Mailjet is sometimes reset (seen in production: "fetch failed", ECONNRESET):
+// try again twice. Only network errors are retried, not HTTP errors.
+const ATTEMPTS = 3;
+
 async function mailjet(path: string, body: unknown): Promise<void> {
 	const { auth } = credentials();
-	const res = await fetch(API + path, {
-		method: 'POST',
-		headers: { Authorization: auth, 'Content-Type': 'application/json' },
-		body: JSON.stringify(body),
-		signal: AbortSignal.timeout(15_000)
-	});
-	if (!res.ok) throw new Error(`Mailjet ${path}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+	for (let attempt = 1; ; attempt++) {
+		let res: Response;
+		try {
+			res = await fetch(API + path, {
+				method: 'POST',
+				headers: { Authorization: auth, 'Content-Type': 'application/json' },
+				body: JSON.stringify(body),
+				signal: AbortSignal.timeout(15_000)
+			});
+		} catch (e) {
+			if (attempt >= ATTEMPTS) throw e;
+			console.warn(`Mailjet ${path}: network error, attempt ${attempt} of ${ATTEMPTS}`, e);
+			await new Promise((r) => setTimeout(r, 500 * attempt));
+			continue;
+		}
+		if (!res.ok) throw new Error(`Mailjet ${path}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+		return;
+	}
 }
 
 // --- Signed confirmation links ---

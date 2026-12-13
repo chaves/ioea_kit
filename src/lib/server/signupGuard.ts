@@ -62,3 +62,11 @@ export function checkSignup(event: RequestEvent, form: FormData, email: string, 
 	if (byIp.size > 5000) byIp.clear();
 	return 'ok';
 }
+
+/** Cancels an accepted sign-up whose email could not be sent, so that the person can try again. */
+export function releaseSignup(event: RequestEvent, email: string, acceptedAt: number): void {
+	const ip = clientIp(event);
+	byIp.set(ip, (byIp.get(ip) ?? []).filter((t) => t !== acceptedAt));
+	siteWide = siteWide.filter((t) => t !== acceptedAt);
+	if (byEmail.get(email) === acceptedAt) byEmail.delete(email);
+}
