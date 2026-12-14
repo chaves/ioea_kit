@@ -1,11 +1,16 @@
 import { config, getConfig, staticConfig } from "#lib/config.js";
+import { wrapEmailLayout, htmlToText, escapeHtml as escapeEmailHtml, EMAIL_COLORS, SITE_URL } from "#lib/server/emailLayout.js";
 
 interface EmailOptions {
   to: string;
   subject: string;
   html: string;
+  /** Plain-text part; generated from the HTML when absent (spam filters expect one) */
+  text?: string;
   from?: string;
   cc?: string | string[];
+  /** Replies go to the coordination by default, not to the sending mailbox */
+  replyTo?: string;
 }
 
 // Helper function to get ordinal suffix
@@ -33,7 +38,8 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
   const fromName = process.env.SMTP_FROM_NAME || "IOEA Team";
   const fromAddress = fromName ? `${fromName} <${fromEmail}>` : fromEmail;
 
-  const { to, subject, html, from = fromAddress, cc } = options;
+  const { to, subject, html, from = fromAddress, cc, replyTo = config.emails.coordination } = options;
+  const text = options.text ?? htmlToText(html);
 
   // For development, just log the email
   if (process.env.NODE_ENV === "development" || !process.env.SMTP_HOST) {
@@ -41,8 +47,9 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
     console.log("From:", from);
     console.log("To:", to);
     if (cc) console.log("CC:", cc);
+    console.log("Reply-To:", replyTo);
     console.log("Subject:", subject);
-    console.log("Body:", html);
+    console.log("Text:", text);
     console.log("=============");
     return true;
   }
@@ -70,7 +77,9 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
       from: from,
       to: to,
       cc: cc,
+      replyTo: replyTo,
       subject: subject,
+      text: text,
       html: html,
     });
 
@@ -84,54 +93,93 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
   }
 }
 
-// Application receipt email template
-// Applicant-typed text going into an HTML email
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
+// Application receipt, sent to the applicant (CC webmaster)
 export async function applicationReceiptEmail(applicant: {
   firstName: string;
   lastName: string;
   email: string;
 }): Promise<EmailOptions> {
-  // Get config (static only)
   const fullConfig = getConfig();
   const year = fullConfig.session.year;
-  const sessionNumber = fullConfig.sessionNumber;
-  const sessionOrdinal = getOrdinal(sessionNumber);
+  const session = `${fullConfig.sessionNumber}${getOrdinal(fullConfig.sessionNumber)} session`;
+  const dates = fullConfig.session.fullDateRange.replace("-", "–");
+  const venue = `${fullConfig.venue.name}, ${fullConfig.venue.country}`;
+  const notification = fullConfig.deadlines.notification?.trim();
+  const decision = notification ? `on ${notification}` : "after the application deadline";
+  const contact = fullConfig.emails.coordination;
+  const editionUrl = `${SITE_URL}/${year}`;
+  const firstName = applicant.firstName.trim();
+  const fullName = `${firstName} ${applicant.lastName.trim()}`.trim();
+
+  const subject = `IOEA ${year}: application received – ${fullName}`;
+  const preheader = `Receipt for your application to the IOEA ${year} summer school. Decisions ${decision}.`;
+
+  const text = `Dear ${firstName},
+
+Thank you for applying to IOEA ${year}. This email is your receipt: we have received your application, your CV and your paper.
+
+Applicant: ${fullName}
+Session: ${session} of the Institutional and Organizational Economics Academy
+Dates: ${dates}
+Venue: ${venue}
+Decisions: ${notification || "after the deadline"}
+
+The selection committee will review all applications after the deadline. You will be notified by email ${decision}. There is nothing else to do in the meantime.
+
+Programme and practical information: ${editionUrl}
+
+For any question, reply to this email or write to ${contact}.
+
+Best regards,
+
+The IOEA organizing team
+Institutional and Organizational Economics Academy
+${SITE_URL}
+`;
+
+  const c = EMAIL_COLORS;
+  const P = "margin:0 0 16px;";
+  const LABEL = `padding:6px 16px 6px 0; vertical-align:top; white-space:nowrap; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:${c.muted};`;
+  const VALUE = `padding:6px 0; vertical-align:top; font-size:15px; line-height:1.5; color:${c.text};`;
+  const row = (label: string, value: string) =>
+    `<tr><td style="${LABEL}">${label}</td><td style="${VALUE}">${value}</td></tr>`;
+  const e = escapeEmailHtml;
+
+  const body = `<p style="${P}">Dear ${e(firstName)},</p>
+
+<p style="${P}">Thank you for applying to IOEA ${year}. This email is your receipt: we have received your application, your CV and your paper.</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:8px 0 24px; background:${c.panel}; border-left:3px solid ${c.primary};">
+<tr><td style="padding:14px 20px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+${row("Applicant", `<strong>${e(fullName)}</strong>`)}
+${row("Session", `${e(session)}<br />${e(dates)}`)}
+${row("Venue", e(venue))}
+${row("Decisions", e(notification || "after the deadline"))}
+</table>
+</td></tr>
+</table>
+
+<p style="${P}">The selection committee will review all applications after the deadline. You will be notified by email ${e(decision)}. There is nothing else to do in the meantime.</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px auto 28px;">
+<tr><td style="background:${c.primary}; border-radius:6px;">
+<a href="${editionUrl}" style="display:inline-block; padding:12px 28px; color:#ffffff; text-decoration:none; font-weight:bold; font-family:Helvetica,Arial,sans-serif;">IOEA ${year} programme</a>
+</td></tr>
+</table>
+
+<p style="${P}">For any question, simply reply to this email or write to <a href="mailto:${e(contact)}" style="color:${c.primary};">${e(contact)}</a>.</p>
+
+<p style="margin:24px 0 0;">Best regards,</p>
+<p style="margin:4px 0 0;"><strong>The IOEA organizing team</strong></p>`;
 
   return {
     to: applicant.email,
     cc: fullConfig.emails.webmaster,
-    subject: `IOEA ${year} application receipt`,
-    html: `
-			<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-				<h2 style="color: #1a365d;">IOEA ${year} - Application Received</h2>
-
-				<p>Dear ${escapeHtml(applicant.firstName)} ${escapeHtml(applicant.lastName)},</p>
-
-				<p>We have successfully received your application for the ${sessionNumber}${sessionOrdinal} session of the Institutional and Organizational Economics Academy ${year}.</p>
-
-				<p>Your application will be reviewed by our selection committee. You will be notified about the outcome on ${fullConfig.deadlines.notification}.</p>
-
-				<p>If you have any questions, please don't hesitate to contact us at <a href="mailto:${fullConfig.emails.coordination}">${fullConfig.emails.coordination}</a>.</p>
-
-				<p>Best regards,<br>
-				The IOEA Team</p>
-
-				<hr style="margin-top: 30px; border: none; border-top: 1px solid #e2e8f0;">
-				<p style="font-size: 12px; color: #718096;">
-					Institutional and Organizational Economics Academy<br>
-					<a href="https://www.ioea.eu">https://www.ioea.eu</a>
-				</p>
-			</div>
-		`,
+    replyTo: contact,
+    subject,
+    text,
+    html: wrapEmailLayout(body, preheader),
   };
 }
 
