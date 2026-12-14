@@ -204,7 +204,7 @@ const program: Day[] = [
 			},
 			{
 				author: { first: 'Maria', last: 'Guadalupe', institution: 'INSEAD' },
-				title: '',
+				title: 'Matching, Selection and the Boundaries of the Firm: Where Are the Complementarities in Mergers?',
 				abstract: ''
 			}
 		],
