@@ -110,7 +110,7 @@
 
 <SEO />
 
-<section class="home-hero text-white" style="--hero: url('/images/venue/{currentYear}/{appConfig.venue.heroImage}.webp')">
+<section class="home-hero relative text-white" style="--hero: url('/images/venue/{currentYear}/{appConfig.venue.heroImage}.webp')">
 	<div class="container py-14 sm:py-[4.5rem]">
 		<p class="m-0 mb-3 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-[#cfe8e9]">
 			{sessionNumber}<sup class="text-[0.7em]">{sessionOrdinal}</sup> session · {appConfig.session.dateRange} {currentYear}
@@ -128,6 +128,9 @@
 			<a href="/{currentYear}" class="btn no-underline border-[1.5px] border-solid border-white text-white bg-transparent hover:bg-white hover:text-primary">Discover IOEA {currentYear}</a>
 		</div>
 	</div>
+	{#if appConfig.venue.photoCredit}
+		<p class="absolute right-3 bottom-2 m-0 px-2 py-0.5 rounded bg-black/45 text-[0.8rem] text-white">Photo: {appConfig.venue.photoCredit}</p>
+	{/if}
 </section>
 
 <!-- Latest News: full width right under the hero, like SIOE. The layout follows

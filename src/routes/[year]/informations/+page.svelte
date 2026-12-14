@@ -60,6 +60,9 @@
 							</picture>
 						{/each}
 					</div>
+					{#if config.venue.photoCredit}
+						<p class="mt-2 mb-0 text-sm text-text-light">Photos: {config.venue.photoCredit}</p>
+					{/if}
 				</div>
 
 				<div class="mb-12">

@@ -101,7 +101,7 @@
 />
 
 <section
-	class="edition-hero text-white"
+	class="edition-hero relative text-white"
 	style="--hero: url('{venueImg(venue.heroImage)}.webp')"
 >
 	<div class="container py-14 sm:py-16">
@@ -121,6 +121,9 @@
 			</div>
 		</div>
 	</div>
+	{#if venue.photoCredit}
+		<p class="absolute right-3 bottom-2 m-0 px-2 py-0.5 rounded bg-black/45 text-[0.8rem] text-white">Photo: {venue.photoCredit}</p>
+	{/if}
 </section>
 <EditionNav {year} />
 
@@ -191,10 +194,15 @@
 				</p>
 				<p class="m-0 text-base text-text-light"><strong class="text-text">Director:</strong> Eric Brousseau (University Paris-Dauphine - PSL)</p>
 			</div>
-			<picture>
-				<source srcset="{venueImg(venue.aboutImage)}.webp" type="image/webp" />
-				<img src="{venueImg(venue.aboutImage)}.jpg" alt="The main building of the {venue.name}" loading="lazy" class="block w-full aspect-[4/3] object-cover rounded-lg" />
-			</picture>
+			<figure class="m-0">
+				<picture>
+					<source srcset="{venueImg(venue.aboutImage)}.webp" type="image/webp" />
+					<img src="{venueImg(venue.aboutImage)}.jpg" alt="The main building of the {venue.name}" loading="lazy" class="block w-full aspect-[4/3] object-cover rounded-lg" />
+				</picture>
+				{#if venue.photoCredit}
+					<figcaption class="mt-2 text-sm text-text-light">{venue.name}. Photo: {venue.photoCredit}</figcaption>
+				{/if}
+			</figure>
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2 mt-10">

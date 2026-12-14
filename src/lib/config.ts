@@ -34,6 +34,7 @@ export const config = {
     // Photos of the venue (static/images/venue/<year>/<name>.webp|.jpg), used by the edition overview
     heroImage: "gerzensee-2",
     aboutImage: "gerzensee-1",
+    photoCredit: "Eric Brousseau",
   },
 
   // Emails
