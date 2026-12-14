@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import EditionNav from '#lib/components/EditionNav.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { config } from '#lib/config.js';
@@ -33,28 +34,12 @@
 />
 
 <PageHeader title="Practical information - IOEA {data.year}" />
+<EditionNav year={data.year} />
 
 <section class="section-space">
 	<div class="container">
 		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
 			<div class="main-content">
-				<div class="mb-12">
-					<h2 class="mb-8 text-primary text-2xl font-bold border-b-2 border-secondary pb-2">Contact Information</h2>
-					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
-						<strong class="font-bold">Email</strong> : <a href="mailto:{config.emails.coordination}" class="text-link font-medium">{config.emails.coordination}</a>
-					</p>
-					<p class="leading-relaxed mb-0 text-base sm:text-[1.1rem] text-text">
-						<strong class="font-bold">Postal address</strong> :<br />
-						<span class="block mt-2">
-							Professor Eric Brousseau<br />
-							Université Paris Dauphine<br />
-							Place du Maréchal de Lattre de Tassigny<br />
-							75 775 Paris Cedex 16<br />
-							France
-						</span>
-					</p>
-				</div>
-
 				<div class="mb-12">
 					<h2 class="mb-8 text-primary text-2xl font-bold border-b-2 border-secondary pb-2">Venue</h2>
 					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
@@ -93,9 +78,26 @@
 						<a href="/community/join" class="text-link">Join our mailing list</a> to be notified.
 					</p>
 				</div>
+				<div class="mb-12">
+					<h2 class="mb-8 text-primary text-2xl font-bold border-b-2 border-secondary pb-2">Contact Information</h2>
+					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
+						<strong class="font-bold">Email</strong> : <a href="mailto:{config.emails.coordination}" class="text-link font-medium">{config.emails.coordination}</a>
+					</p>
+					<p class="leading-relaxed mb-0 text-base sm:text-[1.1rem] text-text">
+						<strong class="font-bold">Postal address</strong> :<br />
+						<span class="block mt-2">
+							Professor Eric Brousseau<br />
+							Université Paris Dauphine<br />
+							Place du Maréchal de Lattre de Tassigny<br />
+							75 775 Paris Cedex 16<br />
+							France
+						</span>
+					</p>
+				</div>
+
 			</div>
 
-			<aside class="sticky top-[100px] self-start hidden lg:block">
+			<aside class="sticky top-[200px] self-start hidden lg:block">
 				<Sidebar />
 			</aside>
 		</div>

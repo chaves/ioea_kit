@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { menus, config } from '#lib/config.js';
+	import { editionLinks, type EditionAvailability } from '#lib/edition.js';
 
 	let mobileMenuOpen = $state(false);
 	let activeDropdown = $state<string | null>(null);
+	// Set by Escape: the focus goes back to the menu item without reopening its submenu
+	let closedByEscape: string | null = null;
 
 	function isActive(href: string, exact = false): boolean {
 		const currentPath = page.url.pathname;
@@ -44,9 +47,12 @@
 		if (href.startsWith('/project')) {
 			return menus.project;
 		}
-		// Check if it's a year route (starts with /YYYY)
+		// The current edition: its pages with content, and the application form while the call is open
 		if (href.match(/^\/\d{4}$/)) {
-			return menus.currentEdition;
+			const links = editionLinks(config.currentYear, page.data.edition as EditionAvailability | undefined);
+			return config.callIsOpen
+				? [...links, { href: '/call', label: 'Apply now', title: `Apply to IOEA ${config.currentYear}` }]
+				: links;
 		}
 		return null;
 	}
@@ -82,15 +88,38 @@
 				<nav class="flex-1 flex justify-end hidden md:flex">
 					<ul class="flex gap-0.5 list-none m-0 p-0">
 						{#each menus.main as item}
+							<!-- The item only relays focus, hover and Escape from its links to open or close the submenu -->
+							<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 							<li
 								class="relative"
 								onmouseenter={() => hasSubmenu(item.href) && (activeDropdown = item.href)}
 								onmouseleave={() => hasSubmenu(item.href) && (activeDropdown = null)}
+								onfocusin={() => {
+									if (closedByEscape === item.href) closedByEscape = null;
+									else if (hasSubmenu(item.href)) activeDropdown = item.href;
+								}}
+								onfocusout={(e) => {
+									// Close once the focus leaves this item and its submenu (keyboard users)
+									const next = e.relatedTarget as Node | null;
+									if (!next || !(e.currentTarget as HTMLElement).contains(next)) activeDropdown = null;
+								}}
+								onkeydown={(e) => {
+									if (e.key === 'Escape' && activeDropdown) {
+										activeDropdown = null;
+										const top = (e.currentTarget as HTMLElement).querySelector('a');
+										if (top && document.activeElement !== top) {
+											closedByEscape = item.href;
+											top.focus();
+										}
+									}
+								}}
 							>
 								<a
 									href={item.href}
 									class="flex items-center gap-1.5 px-3.5 py-2.5 font-medium text-[0.9375rem] rounded-md transition-all duration-200 no-underline {isActive(item.href) ? 'bg-primary text-white' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
 									title={item.title}
+									aria-haspopup={hasSubmenu(item.href) ? 'true' : undefined}
+									aria-expanded={hasSubmenu(item.href) ? activeDropdown === item.href : undefined}
 								>
 									{item.label}
 									{#if hasSubmenu(item.href)}

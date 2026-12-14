@@ -2,6 +2,8 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
+	import EditionNav from '#lib/components/EditionNav.svelte';
+	import SpeakerCard from '#lib/components/SpeakerCard.svelte';
 
 	import type { PageData } from './$types';
 
@@ -14,6 +16,7 @@
 />
 
 <PageHeader title="Workshops - IOEA {data.year}" />
+<EditionNav year={data.year} />
 
 <section class="section-space">
 	<div class="container">
@@ -32,52 +35,16 @@
 
 								<div class="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
 									{#each theme.workshops as workshop}
-										<a href="/{data.year}/presentation/{workshop.id}" class="no-underline text-inherit block group">
-											<div class="bg-white rounded-xl border border-border overflow-hidden flex flex-col h-full shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 cursor-pointer group-hover:-translate-y-1 group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] group-hover:border-primary">
-												<div class="flex gap-4 p-5 bg-gradient-to-br from-bg-alt to-white/80 border-b border-border relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:opacity-0 group-hover:after:opacity-100 after:transition-opacity after:duration-300">
-													{#if workshop.author.photo}
-														<img
-															src={`/images/lec/${workshop.author.photo}`}
-															alt="{workshop.author.firstName} {workshop.author.lastName}"
-															class="max-w-[100px] w-18 h-18 rounded-full object-cover border-[3px] border-white shadow-[0_2px_8px_rgba(0,0,0,0.1)] transition-all duration-300 flex-shrink-0 group-hover:scale-105 group-hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
-															onerror={(e) => {
-																const img = e.currentTarget as HTMLImageElement;
-																img.style.display = 'none';
-															}}
-														/>
-													{/if}
-													<div class="flex-1 min-w-0">
-														<h3 class="mb-1 text-[1.1rem] font-semibold">{workshop.author.firstName} {workshop.author.lastName}</h3>
-														{#if workshop.author.institution}
-															<p class="text-text-light text-sm m-0 leading-snug">{workshop.author.institution}</p>
-														{/if}
-													</div>
-												</div>
-												<div class="p-6 flex flex-col gap-4 flex-1">
-													{#if workshop.title}
-														<h4 class="text-primary m-0 text-lg font-bold leading-snug group-hover:text-secondary transition-colors">{workshop.title}</h4>
-													{/if}
-													{#if workshop.abstract}
-														<p class="text-text leading-relaxed m-0 text-base">{@html workshop.abstract}</p>
-													{/if}
-													{#if workshop.link}
-														<button
-															type="button"
-															onclick={(e) => {
-																e.stopPropagation();
-																e.preventDefault();
-																if (workshop.link) {
-																	window.open(workshop.link, '_blank', 'noopener');
-																}
-															}}
-															class="bg-transparent border-0 p-0 text-secondary font-bold text-base mt-auto inline-flex items-center gap-2 transition-all duration-200 no-underline cursor-pointer font-inherit hover:text-secondary-dark hover:gap-3"
-														>
-															View materials →
-														</button>
-													{/if}
-												</div>
-											</div>
-										</a>
+										<SpeakerCard
+											href="/{data.year}/presentation/{workshop.id}"
+											firstName={workshop.author.firstName}
+											lastName={workshop.author.lastName}
+											institution={workshop.author.institution}
+											photo={workshop.author.photo}
+											title={workshop.title}
+											abstract={workshop.abstract}
+											link={workshop.link}
+										/>
 									{/each}
 								</div>
 							</section>
@@ -90,7 +57,7 @@
 				{/if}
 			</div>
 
-			<aside class="sticky top-[100px] self-start hidden lg:block">
+			<aside class="sticky top-[200px] self-start hidden lg:block">
 				<Sidebar />
 			</aside>
 		</div>

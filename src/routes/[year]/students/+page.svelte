@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { page } from '$app/state';
 
@@ -55,6 +56,7 @@
 />
 
 <PageHeader title="Participants - IOEA {data.year}" />
+<EditionNav year={data.year} />
 
 <section class="section-space">
 	<div class="container">

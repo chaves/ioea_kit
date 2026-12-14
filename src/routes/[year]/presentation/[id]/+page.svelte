@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import EditionNav from '#lib/components/EditionNav.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { page } from '$app/state';
@@ -60,6 +61,7 @@
 />
 
 <PageHeader title="{typeLabel} - IOEA {data.year}" />
+<EditionNav year={data.year} current={backUrl} />
 
 <section class="section-space">
 	<div class="container">
@@ -159,7 +161,7 @@
 				</article>
 			</div>
 
-			<aside class="sticky top-[100px] self-start hidden lg:block">
+			<aside class="sticky top-[200px] self-start hidden lg:block">
 				<Sidebar />
 			</aside>
 		</div>

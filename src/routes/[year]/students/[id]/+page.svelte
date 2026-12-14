@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 
 	interface Props {
@@ -42,6 +43,7 @@
 />
 
 <PageHeader title={fullName} />
+<EditionNav year={data.year} />
 
 <section class="section-space">
 	<div class="container">

@@ -40,7 +40,7 @@ export default {
 				info: '#70BABE'
 			},
 			fontFamily: {
-				sans: ['Source Sans 3', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+				sans: ['"Source Sans 3"', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
 				serif: ['Lora', 'Georgia', 'serif']
 			}
 		}

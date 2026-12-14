@@ -3,6 +3,7 @@ import { getPhotoYears, staticConfig, getConfig } from '#lib/config.js';
 import { readdir, access } from 'fs/promises';
 import { join } from 'path';
 import { constants } from 'fs';
+import { editionAvailability } from '#lib/server/edition.js';
 
 async function getRandomPhoto() {
 	const photoYears = getPhotoYears();
@@ -47,12 +48,13 @@ async function checkProgramPDFExists(): Promise<boolean> {
 
 export const load: LayoutServerLoad = async ({ locals }) => {
 	const randomPhoto = await getRandomPhoto();
-	const programPDFExists = await checkProgramPDFExists();
+	const [programPDFExists, edition] = await Promise.all([checkProgramPDFExists(), editionAvailability()]);
 
 	return {
 		session: locals.session,
 		randomPhoto,
-		programPDFExists
+		programPDFExists,
+		edition
 	};
 };
 

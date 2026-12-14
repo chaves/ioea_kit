@@ -182,44 +182,18 @@ export const menus = {
     { href: "/videos", label: "Videos", title: "Videos" },
     { href: "/sponsors", label: "Sponsors", title: "Sponsors" },
   ],
+  // Pages of the current edition, in the header menu and the edition bar.
+  // `requires`: shown only once that part has content (see src/lib/edition.ts).
   currentEdition: [
-    {
-      href: `/${Y}`,
-      label: "Call for papers",
-      title: `Call for papers - IOEA ${Y}`,
-    },
-    {
-      href: `/${Y}/lectures`,
-      label: "Lectures",
-      title: `Lectures - IOEA ${Y}`,
-    },
-    {
-      href: `/${Y}/workshops`,
-      label: "Workshops",
-      title: `Workshops - IOEA ${Y}`,
-    },
-    {
-      href: `/${Y}/seminars`,
-      label: "Seminars",
-      title: `Seminars - IOEA ${Y}`,
-    },
-    {
-      href: `/${Y}/lunch-sessions`,
-      label: "Lunch Sessions",
-      title: `Lunch Sessions - IOEA ${Y}`,
-    },
-    {
-      href: `/${Y}/students`,
-      label: "Participants",
-      title: `Participants - IOEA ${Y}`,
-    },
-    { href: `/${Y}/meetings`, label: "Meetings", title: "Meetings" },
-    {
-      href: `/${Y}/informations`,
-      label: "Practical Info",
-      title: `Practical Informations - IOEA ${Y}`,
-    },
-  ],
+    { href: `/${Y}`, label: "Overview", title: `IOEA ${Y}` },
+    { href: `/${Y}/lectures`, label: "Lectures", title: `Lectures - IOEA ${Y}` },
+    { href: `/${Y}/workshops`, label: "Workshops", title: `Workshops - IOEA ${Y}` },
+    { href: `/${Y}/seminars`, label: "Seminars", title: `Seminars - IOEA ${Y}`, requires: "seminars" },
+    { href: `/${Y}/lunch-sessions`, label: "Lunch sessions", title: `Lunch Sessions - IOEA ${Y}` },
+    { href: `/${Y}/students`, label: "Participants", title: `Participants - IOEA ${Y}`, requires: "participants" },
+    { href: `/${Y}/meetings`, label: "Meetings", title: `Meetings - IOEA ${Y}` },
+    { href: `/${Y}/informations`, label: "Practical info", title: `Practical information - IOEA ${Y}` },
+  ] as Array<{ href: string; label: string; title: string; requires?: "seminars" | "participants" }>,
   project: [
     {
       href: "/project",
