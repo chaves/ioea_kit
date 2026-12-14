@@ -32,14 +32,14 @@
 						(these participations are funded by IOEA).
 					</p>
 
-					<h2 class="text-primary mt-12 mb-8 pb-3 border-b-2 border-secondary text-2xl font-bold">Laureates Since 2007</h2>
+					<h2 class="text-primary mt-12 mb-8 pb-3 border-b border-border text-2xl font-bold">Laureates Since 2007</h2>
 
 					{#each years as year}
 						<div class="mb-12 last:mb-0">
-							<h3 class="bg-primary text-white px-6 py-3 rounded-lg text-xl font-bold mb-6 shadow-sm">{year}</h3>
+							<h3 class="bg-primary text-white px-6 py-3 rounded-lg text-xl font-bold mb-6">{year}</h3>
 							<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 								{#each awardsByYear[year] as award}
-									<div class="bg-white rounded-xl border border-border p-6 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+									<div class="bg-white rounded-lg border border-border p-6 transition-all duration-300">
 										<span class="inline-block bg-secondary/10 text-secondary-dark px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-4 border border-secondary/20">{award.award}</span>
 										<div class="flex flex-col gap-1.5">
 											<strong class="text-primary text-lg font-bold">{award.name}</strong>

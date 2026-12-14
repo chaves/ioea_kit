@@ -39,13 +39,13 @@
 
 					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
 						{#each data.faculty as member}
-							<div class="bg-white rounded-xl overflow-hidden border border-border shadow-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 group">
+							<div class="bg-white rounded-lg overflow-hidden border border-border transition-all duration-300 group">
 								<div class="aspect-square overflow-hidden bg-bg-alt relative">
 									{#if member.photo}
 									<img
 										src={`/images/lec/${member.photo}`}
 										alt="{member.firstName} {member.lastName}"
-										class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+										class="w-full h-full object-cover transition-transform duration-500"
 										onerror={(e) => {
 											const img = e.currentTarget as HTMLImageElement;
 											img.src = '/images/placeholder-person.jpg';
@@ -77,7 +77,7 @@
 					</div>
 
 					{#if data.faculty.length === 0}
-						<div class="text-center py-20 bg-bg-alt rounded-2xl border-2 border-dashed border-border mt-8">
+						<div class="text-center py-20 bg-bg-alt rounded-lg border-2 border-dashed border-border mt-8">
 							<p class="text-text-light text-lg italic m-0">Faculty information will be available soon.</p>
 						</div>
 					{/if}

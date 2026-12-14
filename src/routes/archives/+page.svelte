@@ -40,19 +40,19 @@
 
 					<div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-8">
 						{#each data.yearsWithPhotos as { year, photo }}
-							<div class="bg-white rounded-xl overflow-hidden border border-border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+							<div class="bg-white rounded-lg overflow-hidden border border-border transition-all duration-300 group">
 								<a href={yearHref(year)} class="relative block aspect-[16/10] overflow-hidden bg-bg-alt">
 									<img
 										src={photo ? `/images/photos/${year}/${photo}` : '/images/placeholder-year.jpg'}
 										alt="IOEA {year}"
-										class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+										class="w-full h-full object-cover transition-transform duration-500"
 										onerror={(e) => {
 											const img = e.currentTarget as HTMLImageElement;
 											img.src = '/images/placeholder-year.jpg';
 										}}
 									/>
 									<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-										<span class="text-white font-bold px-6 py-3 border-2 border-white rounded-lg uppercase tracking-wider text-sm shadow-lg">View Edition</span>
+										<span class="text-white font-bold px-6 py-3 border-2 border-white rounded-lg uppercase tracking-wider text-sm">View Edition</span>
 									</div>
 								</a>
 								<div class="p-6 text-center">

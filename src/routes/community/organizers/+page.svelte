@@ -40,9 +40,9 @@
 
 				<!-- Director -->
 				<section class="mb-16">
-					<h2 class="text-primary text-2xl mb-8 pb-3 border-b-2 border-secondary font-bold">Co-Directors</h2>
-						<div class="flex gap-10 bg-white p-10 rounded-2xl border border-border shadow-md hover:shadow-2xl transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center">
-							<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-xl shadow-lg transition-all duration-300 relative group-hover:scale-105 group-hover:shadow-2xl group-hover:ring-4 group-hover:ring-secondary/20">
+					<h2 class="text-primary text-2xl mb-8 pb-3 border-b border-border font-bold">Co-Directors</h2>
+						<div class="flex gap-10 bg-white p-10 rounded-lg border border-border transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center">
+							<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-lg transition-all duration-300 relative group-hover:ring-4 group-hover:ring-secondary/20">
 								<img
 									src="/images/organizers/eric.jpg"
 									alt="Eric Brousseau"
@@ -75,8 +75,8 @@
 					</div>
 
 					<!-- Simon Porcher -->
-					<div class="flex gap-10 bg-white p-10 rounded-2xl border border-border shadow-md hover:shadow-2xl transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center mt-8">
-						<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-xl shadow-lg transition-all duration-300 relative group-hover:scale-105 group-hover:shadow-2xl group-hover:ring-4 group-hover:ring-secondary/20">
+					<div class="flex gap-10 bg-white p-10 rounded-lg border border-border transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center mt-8">
+						<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-lg transition-all duration-300 relative group-hover:ring-4 group-hover:ring-secondary/20">
 							<img
 								src="/images/organizers/simon.jpg"
 								alt="Simon Porcher"
@@ -109,8 +109,8 @@
 					</div>
 
 					<!-- Jens Prüfer -->
-					<div class="flex gap-10 bg-white p-10 rounded-2xl border border-border shadow-md hover:shadow-2xl transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center mt-8">
-						<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-xl shadow-lg transition-all duration-300 relative group-hover:scale-105 group-hover:shadow-2xl group-hover:ring-4 group-hover:ring-secondary/20">
+					<div class="flex gap-10 bg-white p-10 rounded-lg border border-border transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center mt-8">
+						<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-lg transition-all duration-300 relative group-hover:ring-4 group-hover:ring-secondary/20">
 							<img
 								src="/images/organizers/jens.jpg"
 								alt="Jens Prüfer"
@@ -143,8 +143,8 @@
 					</div>
 
 					<!-- Giorgio Zanarone -->
-					<div class="flex gap-10 bg-white p-10 rounded-2xl border border-border shadow-md hover:shadow-2xl transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center mt-8">
-						<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-xl shadow-lg transition-all duration-300 relative group-hover:scale-105 group-hover:shadow-2xl group-hover:ring-4 group-hover:ring-secondary/20">
+					<div class="flex gap-10 bg-white p-10 rounded-lg border border-border transition-all duration-300 group flex-col sm:flex-row sm:text-left text-center sm:items-start items-center mt-8">
+						<div class="flex-shrink-0 w-[180px] h-auto overflow-hidden rounded-lg transition-all duration-300 relative group-hover:ring-4 group-hover:ring-secondary/20">
 							<img
 								src="/images/organizers/giorgio.jpg"
 								alt="Giorgio Zanarone"
@@ -180,7 +180,7 @@
 
 				<!-- Coordinators -->
 				<section class="mb-16">
-					<h2 class="text-primary text-2xl mb-8 pb-3 border-b-2 border-secondary font-bold">IOEA Coordinators</h2>
+					<h2 class="text-primary text-2xl mb-8 pb-3 border-b border-border font-bold">IOEA Coordinators</h2>
 					<p class="text-base sm:text-[1.05rem] leading-relaxed mb-8 text-text">
 						As coordination and communication challenges are crucial for the organization of such an international network
 						and regular set of events, IOEA is also critically depending upon the professionalism and personal involvement
@@ -189,7 +189,7 @@
 					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 mt-10">
 							{#each coordinators as coord}
 								<div class="text-center group">
-									<div class="w-[120px] h-[120px] mx-auto mb-4 bg-white rounded-full overflow-hidden shadow-md transition-all duration-300 border-4 border-white group-hover:border-secondary/30 group-hover:scale-110 group-hover:shadow-xl">
+									<div class="w-[120px] h-[120px] mx-auto mb-4 bg-white rounded-full overflow-hidden transition-all duration-300 border-4 border-white group-hover:border-secondary/30">
 										<img
 											src={coord.photo}
 											alt={coord.name}
@@ -210,7 +210,7 @@
 
 				<!-- Seminar Chairs -->
 				<section class="mb-12">
-					<h2 class="text-primary text-2xl mb-8 pb-3 border-b-2 border-secondary font-bold">Seminar Chairs</h2>
+					<h2 class="text-primary text-2xl mb-8 pb-3 border-b border-border font-bold">Seminar Chairs</h2>
 					<div class="text-base sm:text-[1.05rem] leading-relaxed text-text space-y-4 mb-10">
 						<p>
 							Seminars chairs play a key role in the organization and the proper functioning of IOEA.
@@ -233,7 +233,7 @@
 						<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mt-10">
 							{#each data.chairs as chair}
 								<div class="text-center group">
-									<div class="aspect-square overflow-hidden bg-bg-alt rounded-xl mb-3 shadow-sm border-2 border-transparent transition-all duration-300 group-hover:border-secondary group-hover:shadow-lg group-hover:-translate-y-1">
+									<div class="aspect-square overflow-hidden bg-bg-alt rounded-lg mb-3 border-2 border-transparent transition-all duration-300 group-hover:border-secondary">
 											{#if chair.photo}
 												<img
 													src={`/images/semchairs/${chair.photo}`}
@@ -262,7 +262,7 @@
 							{/each}
 						</div>
 					{:else}
-						<p class="text-center py-16 bg-bg-alt rounded-2xl text-text-light text-lg italic border-2 border-dashed border-border">Seminar chairs information is not available at this time.</p>
+						<p class="text-center py-16 bg-bg-alt rounded-lg text-text-light text-lg italic border-2 border-dashed border-border">Seminar chairs information is not available at this time.</p>
 					{/if}
 				</section>
 			</div>

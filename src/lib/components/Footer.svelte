@@ -7,7 +7,7 @@
 
 <footer class="mt-16">
 	<!-- Sponsors Strip -->
-	<div class="py-8 text-center bg-bg-alt">
+	<div class="py-8 text-center border-t border-border">
 		<div class="container">
 			<h3 class="mb-6 text-base font-semibold tracking-wider uppercase text-text-light">Our Sponsors</h3>
 			<div class="flex flex-wrap gap-12 justify-center items-center">
@@ -40,7 +40,7 @@
 			<div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-8">
 				<!-- About -->
 				<div>
-					<h4 class="pb-2 mb-4 text-base font-semibold text-white border-b-2 border-secondary">About IOEA</h4>
+					<h4 class="mb-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.09em] text-white/80">About IOEA</h4>
 					<p class="text-sm leading-relaxed text-white/80">
 						The Institutional and Organizational Economics Academy is a one-week
 						intensive school held annually.
@@ -49,7 +49,7 @@
 
 				<!-- Quick Links -->
 				<div>
-					<h4 class="pb-2 mb-4 text-base font-semibold text-white border-b-2 border-secondary">Quick Links</h4>
+					<h4 class="mb-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.09em] text-white/80">Quick Links</h4>
 					<ul class="p-0 m-0 list-none">
 						<li class="mb-2"><a href="/{config.currentYear}" class="text-sm no-underline transition-colors duration-200 text-white/80 hover:text-white">IOEA {config.currentYear}</a></li>
 						{#if config.callIsOpen}
@@ -62,7 +62,7 @@
 
 				<!-- Contact -->
 				<div>
-					<h4 class="pb-2 mb-4 text-base font-semibold text-white border-b-2 border-secondary">Contact</h4>
+					<h4 class="mb-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.09em] text-white/80">Contact</h4>
 					<ul class="p-0 m-0 list-none">
 						<li class="mb-2">
 							<a href="mailto:{config.emails.coordination}" class="text-sm no-underline transition-colors duration-200 text-white/80 hover:text-white">
@@ -77,7 +77,7 @@
 
 				<!-- Social -->
 				<div>
-					<h4 class="pb-2 mb-4 text-base font-semibold text-white border-b-2 border-secondary">Follow Us</h4>
+					<h4 class="mb-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.09em] text-white/80">Follow Us</h4>
 					<div class="flex gap-4">
 						<a href="https://www.youtube.com/channel/UCI8J34RXhW1Tq7yGTgXlHcQ" target="_blank" rel="noopener" class="inline-flex gap-2 items-center px-4 h-10 font-semibold text-white rounded-full transition-all duration-200 bg-white/10 hover:bg-secondary">
 							<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -16,7 +16,7 @@
 <section class="section-space">
 	<div class="container max-w-2xl">
 		{#if form && 'confirmed' in form}
-			<div class="p-10 bg-green-50 border border-green-200 rounded-2xl text-center">
+			<div class="p-10 bg-green-50 border border-green-200 rounded-lg text-center">
 				<h2 class="text-green-900 text-2xl font-bold mb-4">You are subscribed</h2>
 				<p class="text-green-800 text-lg m-0">
 					<strong>{form.email}</strong> will receive the IOEA and SIOE announcements. Every email has
@@ -38,7 +38,7 @@
 				</p>
 			</div>
 		{:else if data.valid}
-			<div class="p-10 bg-white border border-border rounded-2xl text-center shadow-sm">
+			<div class="p-10 bg-white border border-border rounded-lg text-center">
 				<h2 class="text-primary text-2xl font-bold mb-4">Confirm your subscription</h2>
 				<p class="text-lg mb-8">
 					Subscribe <strong>{data.email}</strong> to the mailing list shared by IOEA and SIOE

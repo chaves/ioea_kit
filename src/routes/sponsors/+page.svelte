@@ -29,15 +29,15 @@
 						return yearB - yearA;
 					}) as [year, sponsors]}
 						<div class="mb-16 last:mb-0">
-							<h2 class="text-primary text-2xl mb-8 pb-3 border-b-2 border-secondary font-bold">{year}</h2>
-							<div class="flex flex-wrap justify-center items-center gap-12 p-10 bg-white rounded-xl border border-border shadow-sm">
+							<h2 class="text-primary text-2xl mb-8 pb-3 border-b border-border font-bold">{year}</h2>
+							<div class="flex flex-wrap justify-center items-center gap-12 p-10 bg-white rounded-lg border border-border">
 								{#each sponsors as sponsor}
 									{#if sponsor.url && sponsor.url.trim() !== ''}
 										<a href={sponsor.url} target="_blank" rel="noopener" class="flex items-center justify-center no-underline text-text font-bold text-center cursor-pointer text-lg hover:text-primary transition-colors" title={sponsor.name}>
 											<img
 												src={sponsor.logo}
 												alt={sponsor.name}
-												class="max-h-24 max-w-[220px] w-auto grayscale-[20%] transition-all duration-300 hover:grayscale-0 hover:scale-110 sm:max-h-20 sm:max-w-[180px]"
+												class="max-h-24 max-w-[220px] w-auto grayscale-[20%] transition-all duration-300 hover:grayscale-0 sm:max-h-20 sm:max-w-[180px]"
 												onerror={(e) => {
 													const img = e.currentTarget as HTMLImageElement;
 													img.style.display = 'none';
@@ -51,7 +51,7 @@
 											<img
 												src={sponsor.logo}
 												alt={sponsor.name}
-												class="max-h-24 max-w-[220px] w-auto grayscale-[20%] transition-all duration-300 hover:grayscale-0 hover:scale-110 sm:max-h-20 sm:max-w-[180px]"
+												class="max-h-24 max-w-[220px] w-auto grayscale-[20%] transition-all duration-300 hover:grayscale-0 sm:max-h-20 sm:max-w-[180px]"
 												onerror={(e) => {
 													const img = e.currentTarget as HTMLImageElement;
 													img.style.display = 'none';

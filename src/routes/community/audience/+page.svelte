@@ -35,9 +35,9 @@
 						than the European continent; in 2017, this share became more than 60%.
 					</p>
 
-					<h2 class="text-primary mt-12 mb-6 pb-2 border-b-2 border-secondary text-2xl">An International Audience</h2>
+					<h2 class="text-primary mt-12 mb-6 pb-2 border-b border-border text-2xl">An International Audience</h2>
 
-					<div class="overflow-x-auto my-8 rounded-xl border border-border shadow-sm">
+					<div class="overflow-x-auto my-8 rounded-lg border border-border">
 						<table class="w-full border-collapse text-sm sm:text-base">
 							<thead>
 								<tr>
@@ -65,13 +65,13 @@
 						</table>
 					</div>
 
-					<h2 class="text-primary mt-12 mb-6 pb-2 border-b-2 border-secondary text-2xl">Evolution of Participation</h2>
+					<h2 class="text-primary mt-12 mb-6 pb-2 border-b border-border text-2xl">Evolution of Participation</h2>
 
 						<div class="my-10 text-center">
 							<img
 								src="/images/graphiques/participation.jpg"
 								alt="Evolution of participants' and Faculty's nationalities"
-								class="max-w-full rounded-xl shadow-lg border border-border"
+								class="max-w-full rounded-lg border border-border"
 								onerror={(e) => {
 									(e.currentTarget as HTMLImageElement).style.display = 'none';
 								}}
@@ -79,19 +79,19 @@
 						</div>
 
 					<div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12">
-						<div class="bg-white p-8 rounded-xl border border-border text-center shadow-sm">
+						<div class="bg-white p-8 rounded-lg border border-border text-center">
 							<span class="block text-4xl font-bold text-secondary mb-2">1135</span>
 							<span class="text-sm font-medium uppercase tracking-wider text-text-light">Total Scholars</span>
 						</div>
-						<div class="bg-white p-8 rounded-xl border border-border text-center shadow-sm">
+						<div class="bg-white p-8 rounded-lg border border-border text-center">
 							<span class="block text-4xl font-bold text-secondary mb-2">858</span>
 							<span class="text-sm font-medium uppercase tracking-wider text-text-light">Alumni</span>
 						</div>
-						<div class="bg-white p-8 rounded-xl border border-border text-center shadow-sm">
+						<div class="bg-white p-8 rounded-lg border border-border text-center">
 							<span class="block text-4xl font-bold text-secondary mb-2">277</span>
 							<span class="text-sm font-medium uppercase tracking-wider text-text-light">Invited Speakers</span>
 						</div>
-						<div class="bg-white p-8 rounded-xl border border-border text-center shadow-sm">
+						<div class="bg-white p-8 rounded-lg border border-border text-center">
 							<span class="block text-4xl font-bold text-secondary mb-2">70+</span>
 							<span class="text-sm font-medium uppercase tracking-wider text-text-light">Countries</span>
 						</div>

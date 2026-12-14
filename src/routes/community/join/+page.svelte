@@ -35,8 +35,8 @@
 			</p>
 
 			{#if form?.success}
-				<div class="p-10 bg-green-50 border border-green-200 rounded-2xl text-center shadow-lg">
-					<div class="w-20 h-20 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+				<div class="p-10 bg-green-50 border border-green-200 rounded-lg text-center">
+					<div class="w-20 h-20 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-6">
 						<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
 					</div>
 					<h3 class="text-green-900 text-2xl font-bold mb-4">Check your inbox</h3>
@@ -44,7 +44,7 @@
 				</div>
 			{:else}
 				{#if form?.error}
-					<div class="mb-8 p-6 bg-red-50 border-l-8 border-red-500 rounded-r-xl text-red-800 font-bold shadow-md">
+					<div class="mb-8 p-6 bg-red-50 border-l-8 border-red-500 rounded-r-xl text-red-800 font-bold">
 						<div class="flex items-center gap-4">
 							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
 							{form.error}
@@ -61,7 +61,7 @@
 							await update();
 						};
 					}}
-					class="bg-white p-10 max-sm:p-8 rounded-2xl border border-border shadow-xl max-w-[640px] mx-auto"
+					class="bg-white p-10 max-sm:p-8 rounded-lg border border-border max-w-[640px] mx-auto"
 				>
 					<!-- Anti-robot: a field people never see, and the time the form was shown -->
 					<div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
@@ -77,7 +77,7 @@
 								type="text"
 								id="first_name"
 								name="first_name"
-								class="w-full px-4 py-3 bg-bg-alt border border-border rounded-xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-base font-medium"
+								class="w-full px-4 py-3 bg-bg-alt border border-border rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-base font-medium"
 								placeholder="Your first name"
 							/>
 						</div>
@@ -87,7 +87,7 @@
 								type="text"
 								id="last_name"
 								name="last_name"
-								class="w-full px-4 py-3 bg-bg-alt border border-border rounded-xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-base font-medium"
+								class="w-full px-4 py-3 bg-bg-alt border border-border rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-base font-medium"
 								placeholder="Your last name"
 							/>
 						</div>
@@ -99,7 +99,7 @@
 							type="email"
 							id="email"
 							name="email"
-							class="w-full px-4 py-3 bg-bg-alt border border-border rounded-xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-base font-medium"
+							class="w-full px-4 py-3 bg-bg-alt border border-border rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-base font-medium"
 							placeholder="your.email@example.com"
 							required
 						/>
@@ -112,7 +112,7 @@
 						</label>
 					</div>
 
-					<button type="submit" class="w-full py-5 bg-primary text-white rounded-2xl font-bold text-xl shadow-lg hover:shadow-2xl hover:bg-primary-dark transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3" disabled={loading}>
+					<button type="submit" class="w-full py-5 bg-primary text-white rounded-lg font-bold text-xl hover:bg-primary-dark transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3" disabled={loading}>
 						{#if loading}
 							<span class="inline-block w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin"></span>
 							Subscribing...
@@ -123,7 +123,7 @@
 				</form>
 			{/if}
 
-			<div class="mt-12 p-8 bg-bg-alt rounded-2xl border border-border shadow-inner">
+			<div class="mt-12 p-8 bg-bg-alt rounded-lg border border-border">
 				<h3 class="text-lg font-bold text-primary mb-4 flex items-center gap-2">
 					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
 					Privacy Note

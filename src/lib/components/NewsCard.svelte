@@ -39,7 +39,7 @@
 	const sizes = $derived(featured ? '(min-width: 768px) 560px, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw');
 </script>
 
-<article class="group flex flex-col {featured ? 'md:flex-row' : ''} h-full overflow-hidden bg-white rounded-xl border border-border shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-shadow duration-200 hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
+<article class="group flex flex-col {featured ? 'md:flex-row' : ''} h-full overflow-hidden bg-white rounded-lg border border-border transition-shadow duration-200">
 	{#if hasImage}
 		<!-- A mouse shortcut only: the title and "Read more" already link to the
 		     article, so the image is kept out of the tab order and screen readers. -->
@@ -55,7 +55,7 @@
 							aria-hidden="true"
 							loading="lazy"
 							decoding="async"
-							class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45"
+							class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-45"
 							style={imagePosition}
 						/>
 					</picture>
@@ -81,7 +81,7 @@
 							loading={eager ? 'eager' : 'lazy'}
 							fetchpriority={eager ? 'high' : 'auto'}
 							decoding="async"
-							class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+							class="w-full h-full object-cover transition-transform duration-300"
 							style={imagePosition}
 						/>
 					</picture>

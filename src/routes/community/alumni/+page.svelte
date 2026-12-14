@@ -17,10 +17,10 @@
 		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
 			<div class="main-content">
 				<div>
-					<h2 class="text-primary mt-8 mb-6 pb-2 border-b-2 border-secondary text-2xl">What have they become?</h2>
+					<h2 class="text-primary mt-8 mb-6 pb-2 border-b border-border text-2xl">What have they become?</h2>
 					<h3 class="text-text font-semibold text-xl mb-6">Current professions of former students</h3>
 
-					<div class="overflow-x-auto my-8 rounded-xl border border-border shadow-sm">
+					<div class="overflow-x-auto my-8 rounded-lg border border-border">
 						<table class="w-full border-collapse text-sm sm:text-base">
 							<thead>
 								<tr>
@@ -54,7 +54,7 @@
 						we can highlight the following institutions where IOEA alumni currently hold positions:
 					</p>
 
-					<div class="bg-bg-alt p-8 rounded-xl text-base leading-loose text-text font-medium my-8 border border-border shadow-inner">
+					<div class="bg-bg-alt p-8 rounded-lg text-base leading-loose text-text font-medium my-8 border border-border">
 						Brazilian Regulatory Agency • Central Bank of Malaysia • Deutsche Bank • European Banking Authority •
 						European Central Bank • European Commission • European Court of Justice • European Investment Bank •
 						European Medicines Agency • European Regional Development Fund • French Agency for Development •
@@ -69,9 +69,9 @@
 						including: Capgemini, Crédit Suisse, Ernst and Young, McKinsey and even Facebook.
 					</p>
 
-					<h2 class="text-primary mt-12 mb-6 pb-2 border-b-2 border-secondary text-2xl">Most Representative Institutions of Alumni</h2>
+					<h2 class="text-primary mt-12 mb-6 pb-2 border-b border-border text-2xl">Most Representative Institutions of Alumni</h2>
 
-					<div class="overflow-x-auto my-8 rounded-xl border border-border shadow-sm">
+					<div class="overflow-x-auto my-8 rounded-lg border border-border">
 						<table class="w-full border-collapse text-sm sm:text-base">
 							<thead>
 								<tr>
@@ -90,7 +90,7 @@
 						</table>
 					</div>
 
-					<h2 class="text-primary mt-12 mb-6 pb-2 border-b-2 border-secondary text-2xl">Former Students Who Returned as Organizers</h2>
+					<h2 class="text-primary mt-12 mb-6 pb-2 border-b border-border text-2xl">Former Students Who Returned as Organizers</h2>
 
 					<p class="text-base sm:text-[1.05rem] leading-relaxed mb-6">
 						As an additional illustration of the attractiveness of IOEA, 18 former students came back
@@ -99,13 +99,13 @@
 
 					<div class="flex flex-wrap gap-3 my-8">
 						{#each returnedAsOrganizers as name}
-							<span class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm">{name}</span>
+							<span class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium">{name}</span>
 						{/each}
 					</div>
 
-					<h2 class="text-primary mt-12 mb-6 pb-2 border-b-2 border-secondary text-2xl">Number of Participations</h2>
+					<h2 class="text-primary mt-12 mb-6 pb-2 border-b border-border text-2xl">Number of Participations</h2>
 
-					<div class="overflow-x-auto my-8 rounded-xl border border-border shadow-sm">
+					<div class="overflow-x-auto my-8 rounded-lg border border-border">
 						<table class="w-full border-collapse text-sm sm:text-base">
 							<thead>
 								<tr>

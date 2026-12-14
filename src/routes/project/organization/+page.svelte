@@ -17,7 +17,7 @@
 			<div class="main-content">
 				<article>
 					<div class="mt-0 pt-0 border-t-0">
-						<h2 class="text-primary mb-6 pb-2 border-b-2 border-secondary text-2xl">Lectures</h2>
+						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Lectures</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-4 text-text">
 							Each morning features two lectures by internationally renowned researchers,
 							covering broad subjects within IOE. Lecturers provide summaries of existing
@@ -31,14 +31,14 @@
 					</div>
 
 					<div class="mt-12 pt-10 border-t border-border">
-						<h2 class="text-primary mb-6 pb-2 border-b-2 border-secondary text-2xl">Workshops</h2>
+						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Workshops</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-6 text-text">
 							Afternoon sessions consist of two parallel workshops, allowing participants
 							to choose based on their interests:
 						</p>
 
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
-							<div class="bg-bg-alt p-8 rounded-lg border-l-4 border-secondary shadow-sm">
+							<div class="bg-bg-alt p-8 rounded-lg border-l-4 border-secondary">
 								<h3 class="text-xl font-semibold text-primary mb-4">Thematic Workshops</h3>
 								<p class="text-base m-0 leading-relaxed">
 									Focus on specific research questions, presenting recent developments,
@@ -48,7 +48,7 @@
 								</p>
 							</div>
 
-							<div class="bg-bg-alt p-8 rounded-lg border-l-4 border-secondary shadow-sm">
+							<div class="bg-bg-alt p-8 rounded-lg border-l-4 border-secondary">
 								<h3 class="text-xl font-semibold text-primary mb-4">Methodology Workshops</h3>
 								<p class="text-base m-0 leading-relaxed">
 									Concentrate on particular techniques, aiming to familiarize students
@@ -61,7 +61,7 @@
 					</div>
 
 					<div class="mt-12 pt-10 border-t border-border">
-						<h2 class="text-primary mb-6 pb-2 border-b-2 border-secondary text-2xl">Thesis Seminars</h2>
+						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Thesis Seminars</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-0 text-text">
 							Evening sessions are dedicated to seminars where participants present their
 							research projects or working papers. These sessions foster collective discussions,
@@ -71,7 +71,7 @@
 					</div>
 
 					<div class="mt-12 pt-10 border-t border-border">
-						<h2 class="text-primary mb-6 pb-2 border-b-2 border-secondary text-2xl">Lunch Sessions</h2>
+						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Lunch Sessions</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-0 text-text">
 							Introduced in 2012, these short sessions from Tuesday to Friday address key
 							aspects of academic life, such as journal submission processes, job markets,
@@ -81,7 +81,7 @@
 					</div>
 
 					<div class="mt-12 pt-10 border-t border-border">
-						<h2 class="text-primary mb-6 pb-2 border-b-2 border-secondary text-2xl">Informal Interactions</h2>
+						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Informal Interactions</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-4 text-text">
 							Beyond formal sessions, IOEA emphasizes informal interactions between participants
 							and faculty. The academy organizes events to encourage networking, fostering

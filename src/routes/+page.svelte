@@ -110,28 +110,22 @@
 
 <SEO />
 
-<section class="relative text-white py-12 overflow-hidden bg-gradient-to-br from-primary to-primary-dark before:content-[''] before:absolute before:inset-0 before:opacity-20">
-	<div class="container">
-		<div class="relative z-10">
-			<h1 class="mb-4 text-4xl leading-tight text-white sm:text-3xl">Institutional and Organizational Economics<br />Academy</h1>
-			<p class="mb-6 text-xl font-medium leading-relaxed opacity-95 sm:text-lg">
-				<strong>The {sessionNumber}{sessionOrdinal} session of the Institutional and Organizational Economics Academy</strong>
-				<strong>{sessionOver ? 'was held' : 'will be held'} at the {appConfig.venue.name} ({appConfig.venue.country}) on {sessionDates}.</strong>
-			</p>
-			<div class="flex flex-wrap gap-4">
-				<a href="/{currentYear}" class="px-8 py-4 text-lg btn btn-primary">
-					IOEA {currentYear}
-				</a>
-				{#if appConfig.callIsOpen}
-					<a href="/call" class="px-8 py-4 text-lg btn btn-secondary">
-						Apply Now
-					</a>
-				{:else}
-					<a href="/community/join" class="px-8 py-4 text-lg btn btn-secondary">
-						Join our mailing list
-					</a>
-				{/if}
-			</div>
+<section class="home-hero text-white" style="--hero: url('/images/venue/{currentYear}/{appConfig.venue.heroImage}.webp')">
+	<div class="container py-14 sm:py-[4.5rem]">
+		<p class="m-0 mb-3 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-[#cfe8e9]">
+			{sessionNumber}<sup class="text-[0.7em]">{sessionOrdinal}</sup> session · {appConfig.session.dateRange} {currentYear}
+		</p>
+		<h1 class="m-0 mb-4 text-[2.1rem] sm:text-[2.4rem] leading-[1.12] font-semibold text-white lg:whitespace-nowrap">Institutional and Organizational Economics Academy</h1>
+		<p class="m-0 mb-7 max-w-[60ch] text-lg sm:text-[1.2rem] leading-relaxed text-[#ece6f3]">
+			IOEA {currentYear} {sessionOver ? 'was held' : 'takes place'} on {sessionDates} at the {appConfig.venue.name}, {appConfig.venue.country}.{appConfig.callIsOpen && appConfig.deadlines.application ? ` Applications are open until ${appConfig.deadlines.application}.` : ''}
+		</p>
+		<div class="flex flex-wrap gap-3">
+			{#if appConfig.callIsOpen}
+				<a href="/call" class="btn btn-secondary no-underline">Apply now</a>
+			{:else}
+				<a href="/community/join" class="btn btn-secondary no-underline">Join our mailing list</a>
+			{/if}
+			<a href="/{currentYear}" class="btn no-underline border-[1.5px] border-solid border-white text-white bg-transparent hover:bg-white hover:text-primary">Discover IOEA {currentYear}</a>
 		</div>
 	</div>
 </section>
@@ -139,24 +133,13 @@
 <!-- Latest News: full width right under the hero, like SIOE. The layout follows
      the number of articles so a single one never sits alone in an empty grid. -->
 {#if data.recentNews.length > 0}
-	<section class="py-12 bg-bg-alt border-b border-border" aria-labelledby="latest-news">
+	<section class="pt-12 pb-4" aria-labelledby="latest-news">
 		<div class="container">
-			<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 mb-8">
-				<h2 id="latest-news" class="mb-0">Latest News</h2>
-				<a href="/news" class="btn btn-primary text-sm">All news →</a>
+			<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-5">
+				<h2 id="latest-news" class="m-0">Latest news</h2>
+				<a href="/news" class="font-semibold">All news →</a>
 			</div>
-			{#if data.recentNews.length === 1}
-				<NewsCard article={data.recentNews[0]} headingLevel="h3" featured eager />
-			{:else}
-				<div class="grid grid-cols-1 sm:grid-cols-2 {data.recentNews.length > 2 ? 'lg:grid-cols-3' : ''} gap-6">
-					{#each data.recentNews as article, i (article.slug)}
-						<!-- Three cards: the third waits for the 3-column layout rather than orphaning on 2 columns -->
-						<div class={i === 2 ? 'sm:max-lg:hidden' : ''}>
-							<NewsCard {article} headingLevel="h3" eager={i === 0} />
-						</div>
-					{/each}
-				</div>
-			{/if}
+			<NewsCard article={data.recentNews[0]} headingLevel="h3" featured eager />
 		</div>
 	</section>
 {/if}
@@ -189,7 +172,7 @@
 				</ul>
 			</div>
 			<div>
-				<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.1)] bg-black">
+				<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg bg-black">
 					{#if mainVideoLoaded}
 						<iframe
 							width="560"
@@ -219,12 +202,9 @@
 									img.src = `https://img.youtube.com/vi/${mainVideoId}/hqdefault.jpg`;
 								}}
 							/>
-							<div class="relative z-10 w-[68px] h-12 transition-transform duration-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)] hover:scale-110" aria-hidden="true">
-								<svg xmlns="http://www.w3.org/2000/svg" width="68" height="48" viewBox="0 0 68 48">
-									<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.63-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"/>
-									<path d="M 45,24 27,14 27,34" fill="#fff"/>
-								</svg>
-							</div>
+							<span class="relative z-10 grid place-items-center w-14 h-14 rounded-full bg-white/95" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#5d4a78" /></svg>
+							</span>
 						</button>
 					{/if}
 				</div>
@@ -235,14 +215,14 @@
 
 <!-- Voices: full width, so the lower half of the page no longer leaves the
      sidebar column empty -->
-<section class="section-space bg-white border-t border-border">
+<section class="section-space border-t border-border">
 	<div class="container">
-		<h2 class="mb-6">Faculties and participants speak about it!</h2>
+		<h2 class="mb-6">Faculty and participants on the IOEA</h2>
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 			{#each combinedTestimonials as item}
 				{#if item.type === 'video'}
-					<div class="flex flex-col gap-6 bg-white p-6 rounded-lg border border-border shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
-						<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] bg-black">
+					<div class="flex flex-col gap-3">
+						<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg bg-black">
 							{#if loadedVideos.has(item.videoId)}
 								<iframe
 									src={`https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1`}
@@ -269,27 +249,24 @@
 											img.src = `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`;
 										}}
 									/>
-									<div class="relative z-10 w-[68px] h-12 transition-transform duration-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)] hover:scale-110" aria-hidden="true">
-										<svg xmlns="http://www.w3.org/2000/svg" width="68" height="48" viewBox="0 0 68 48">
-											<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.63-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"/>
-											<path d="M 45,24 27,14 27,34" fill="#fff"/>
-										</svg>
-									</div>
+									<span class="relative z-10 grid place-items-center w-14 h-14 rounded-full bg-white/95" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#5d4a78" /></svg>
+							</span>
 								</button>
 							{/if}
 						</div>
 						<div class="flex-1">
 							<div class="flex flex-col gap-1">
-								<strong class="font-semibold text-primary">{item.name}</strong>
-								<span class="text-xs text-text-light">{item.institution}</span>
+								<strong class="font-semibold text-text">{item.name}</strong>
+								<span class="text-[0.9375rem] text-text-light">{item.institution}</span>
 							</div>
 						</div>
 					</div>
 				{/if}
 			{/each}
 			{#each [{ id: 'aKZikF2fXxQ', year: 2026 }, { id: 'avcC11fXzlA', year: 2025 }] as vid}
-				<div class="flex flex-col gap-6 bg-white p-6 rounded-lg border border-border shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
-					<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.08)] bg-black">
+				<div class="flex flex-col gap-3">
+					<div class="relative pb-[56.25%] h-0 overflow-hidden rounded-lg bg-black">
 						{#if loadedVideos.has(vid.id)}
 							<iframe
 								src="https://www.youtube-nocookie.com/embed/{vid.id}?autoplay=1"
@@ -316,36 +293,31 @@
 										img.src = `https://img.youtube.com/vi/${vid.id}/hqdefault.jpg`;
 									}}
 								/>
-								<div class="relative z-10 w-[68px] h-12 transition-transform duration-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)] hover:scale-110" aria-hidden="true">
-									<svg xmlns="http://www.w3.org/2000/svg" width="68" height="48" viewBox="0 0 68 48">
-										<path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.63-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"/>
-										<path d="M 45,24 27,14 27,34" fill="#fff"/>
-									</svg>
-								</div>
+								<span class="relative z-10 grid place-items-center w-14 h-14 rounded-full bg-white/95" aria-hidden="true">
+								<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#5d4a78" /></svg>
+							</span>
 							</button>
 						{/if}
 					</div>
 					<div class="flex-1">
 						<div class="flex flex-col gap-1">
-							<strong class="font-semibold text-primary">Participants</strong>
-							<span class="text-xs text-text-light">IOEA {vid.year}</span>
+							<strong class="font-semibold text-text">Participants</strong>
+							<span class="text-[0.9375rem] text-text-light">IOEA {vid.year}</span>
 						</div>
 					</div>
 				</div>
 			{/each}
 		</div>
 		<div class="mt-8 text-center">
-			<a href="/videos" class="inline-flex gap-2 items-center px-6 py-3 text-base font-semibold text-white no-underline rounded-lg transition-all duration-200 bg-secondary hover:bg-secondary-dark hover:shadow-lg hover:-translate-y-0.5">
-				Watch more videos →
-			</a>
+			<a href="/videos" class="btn btn-outline no-underline">Watch more videos →</a>
 		</div>
 
-		<h2 class="mt-16 mb-6">What Alumni &amp; Faculty Say</h2>
+		<h2 class="mt-16 mb-6">What alumni and faculty say</h2>
 		<div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6 mb-6">
 			{#each combinedTestimonials as item, index}
 				{#if item.type === 'text'}
-					<div class="flex gap-6 bg-white p-6 rounded-lg border border-border shadow-[0_2px_8px_rgba(0,0,0,0.05)] flex-col text-center sm:flex-row sm:text-left">
-						<div class="overflow-hidden flex-shrink-0 mx-auto w-24 h-24 rounded-full sm:mx-0">
+					<figure class="flex gap-5 m-0 pt-6 border-t border-border">
+						<div class="overflow-hidden flex-shrink-0 w-16 h-16 rounded-full">
 							<img
 								src={item.photo}
 								alt={item.name}
@@ -357,20 +329,20 @@
 							/>
 						</div>
 						<div class="flex-1">
-							<blockquote class="italic text-text mb-2 m-0 p-0 text-[0.9rem] leading-relaxed">
-								"{getTruncatedQuote(item.quote, index)}"
+							<blockquote class="font-serif text-primary-dark mb-2 m-0 p-0 text-[1.15rem] leading-relaxed">
+								“{getTruncatedQuote(item.quote, index)}”
 							</blockquote>
 							{#if item.quote.length > maxQuoteLength}
 								<button
 									type="button"
-									class="p-0 mb-3 text-xs font-semibold underline bg-transparent border-0 transition-colors duration-200 cursor-pointer text-secondary hover:text-secondary-dark"
+									class="p-0 mb-3 text-sm font-semibold underline bg-transparent border-0 cursor-pointer text-primary hover:text-primary-dark"
 									onclick={() => toggleQuote(index)}
 								>
 									{expandedQuotes.has(index) ? 'Read less' : 'Read more'}
 								</button>
 							{/if}
 							<div class="flex flex-col gap-1">
-								<strong class="font-semibold text-primary">
+								<strong class="font-semibold text-text">
 									{#if item.website}
 										<a href={item.website} target="_blank" rel="noopener" class="font-semibold text-primary hover:text-secondary">
 											{item.name}
@@ -380,17 +352,31 @@
 									{/if}
 								</strong>
 								<span class="text-sm text-text-light">{item.position}</span>
-								<span class="text-xs text-text-light">{item.institution}</span>
+								<span class="text-sm text-text-light">{item.institution}</span>
 							</div>
 						</div>
-					</div>
+					</figure>
 				{/if}
 			{/each}
 		</div>
 		<div class="mt-8 text-center">
-			<a href="/community/testimonials" class="inline-flex gap-2 items-center px-6 py-3 text-base font-semibold text-white no-underline rounded-lg transition-all duration-200 bg-secondary hover:bg-secondary-dark hover:shadow-lg hover:-translate-y-0.5">
-				Read more testimonials →
-			</a>
+			<a href="/community/testimonials" class="btn btn-outline no-underline">Read more testimonials →</a>
 		</div>
 	</div>
 </section>
+
+<style>
+	.home-hero {
+		background-image:
+			linear-gradient(90deg, rgba(45, 34, 62, 0.92) 0%, rgba(45, 34, 62, 0.74) 50%, rgba(45, 34, 62, 0.25) 100%),
+			var(--hero);
+		background-color: #3f3352;
+		background-size: cover;
+		background-position: center 60%;
+	}
+	@media (max-width: 640px) {
+		.home-hero {
+			background-image: linear-gradient(rgba(45, 34, 62, 0.86), rgba(45, 34, 62, 0.86)), var(--hero);
+		}
+	}
+</style>

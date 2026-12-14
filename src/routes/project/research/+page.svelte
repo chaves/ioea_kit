@@ -47,11 +47,11 @@
 						a chance to benefit from top researchers' experience through lectures and interactions.
 					</p>
 
-					<h2 class="text-primary mt-12 mb-6 pb-2 border-b-2 border-secondary text-2xl">Main Research Fields</h2>
+					<h2 class="text-primary mt-12 mb-6 pb-2 border-b border-border text-2xl">Main Research Fields</h2>
 
 					<p class="text-base sm:text-[1.05rem] mb-6">Over the years, the main fields covered by the lectures and workshops have been:</p>
 
-					<ul class="bg-bg-alt py-8 px-8 pl-12 rounded-lg my-8 border-l-4 border-secondary shadow-sm">
+					<ul class="bg-bg-alt py-8 px-8 pl-12 rounded-lg my-8 border-l-4 border-secondary">
 						{#each researchAreas as area}
 							<li class="py-2.5 text-text font-medium text-[1.05rem]">{area}</li>
 						{/each}

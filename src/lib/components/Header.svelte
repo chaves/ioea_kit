@@ -116,7 +116,7 @@
 							>
 								<a
 									href={item.href}
-									class="flex items-center gap-1.5 px-3.5 py-2.5 font-medium text-[0.9375rem] rounded-md transition-all duration-200 no-underline {isActive(item.href) ? 'bg-primary text-white' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
+									class="flex items-center gap-1.5 px-3 py-2.5 font-semibold text-[0.9375rem] transition-colors duration-200 no-underline {isActive(item.href) ? 'text-primary shadow-[inset_0_-2px_0_var(--color-primary)]' : 'text-text hover:text-primary'}"
 									title={item.title}
 									aria-haspopup={hasSubmenu(item.href) ? 'true' : undefined}
 									aria-expanded={hasSubmenu(item.href) ? activeDropdown === item.href : undefined}
@@ -134,7 +134,7 @@
 											<li>
 												<a
 													href={subItem.href}
-													class="block px-3.5 py-2.5 text-sm rounded-md transition-all duration-150 no-underline {isActive(subItem.href, true) ? 'bg-primary text-white' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
+													class="block px-3.5 py-2.5 text-sm rounded-md transition-all duration-150 no-underline {isActive(subItem.href, true) ? 'text-primary font-semibold bg-primary-faded' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
 													title={subItem.title}
 												>
 													{subItem.label}
@@ -160,7 +160,7 @@
 						<div class="flex items-center justify-between">
 							<a
 								href={item.href}
-								class="flex-1 block px-4 py-3.5 font-medium rounded-md no-underline {isActive(item.href) ? 'bg-primary text-white' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
+								class="flex-1 block px-4 py-3.5 font-medium rounded-md no-underline {isActive(item.href) ? 'text-primary font-semibold bg-primary-faded' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
 								onclick={() => {
 									if (!hasSubmenu(item.href)) {
 										mobileMenuOpen = false;

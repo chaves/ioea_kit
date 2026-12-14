@@ -13,6 +13,11 @@
 	import Footer from '#lib/components/Footer.svelte';
 
 	let { children } = $props();
+
+	// The back-to-top button appears once the reader is two screens down
+	let scrollY = $state(0);
+	let innerHeight = $state(800);
+	const showTop = $derived(scrollY > innerHeight * 2);
 </script>
 
 <svelte:head>
@@ -31,13 +36,17 @@
 	<Footer />
 </div>
 
+<svelte:window bind:scrollY bind:innerHeight />
+
 <!-- Scroll to top button -->
 <button
 	class="scroll-top"
+	class:visible={showTop}
+	tabindex={showTop ? 0 : -1}
 	onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
 	aria-label="Scroll to top"
 >
-	<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+	<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 		<polyline points="18 15 12 9 6 15"></polyline>
 	</svg>
 </button>
@@ -55,27 +64,30 @@
 
 	.scroll-top {
 		position: fixed;
-		bottom: 2rem;
-		right: 2rem;
-		width: 48px;
-		height: 48px;
-		background-color: var(--color-primary);
-		color: white;
-		border: none;
+		bottom: 1.5rem;
+		right: 1.5rem;
+		width: 40px;
+		height: 40px;
+		background-color: white;
+		color: var(--color-primary);
+		border: 1px solid var(--color-border);
 		border-radius: 50%;
 		cursor: pointer;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		opacity: 0.9;
-		transition: all 0.2s ease;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s ease, border-color 0.2s ease;
 		z-index: 50;
 	}
 
-	.scroll-top:hover {
+	.scroll-top.visible {
 		opacity: 1;
-		transform: translateY(-2px);
-		box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+		pointer-events: auto;
+	}
+
+	.scroll-top:hover {
+		border-color: var(--color-primary);
 	}
 </style>

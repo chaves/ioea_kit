@@ -32,7 +32,7 @@
 					<p class="text-base sm:text-[1.05rem] leading-relaxed mb-6 text-text">IOE is characterized by two strong traditions:</p>
 
 					<div class="flex flex-col gap-6 my-8">
-						<div class="p-8 rounded-lg border-l-4 shadow-sm bg-bg-alt border-secondary">
+						<div class="p-8 rounded-lg border-l-4 bg-bg-alt border-secondary">
 							<h3 class="mb-4 text-xl font-semibold text-secondary-dark">Operationalization</h3>
 							<p class="mb-4 text-base leading-relaxed">
 								Its constant attention to operationalization. This research program aims at
@@ -46,7 +46,7 @@
 							</p>
 						</div>
 
-						<div class="p-8 rounded-lg border-l-4 shadow-sm bg-bg-alt border-secondary">
+						<div class="p-8 rounded-lg border-l-4 bg-bg-alt border-secondary">
 							<h3 class="mb-4 text-xl font-semibold text-secondary-dark">Interdisciplinary Approach</h3>
 							<p class="mb-0 text-base leading-relaxed">
 								The research community in IOE has always been aware of the importance of developing

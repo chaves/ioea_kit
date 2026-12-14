@@ -37,13 +37,13 @@
 				{#if data.lecturers.length > 0}
 					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
 						{#each data.lecturers as lecturer}
-							<div class="bg-white rounded-xl overflow-hidden border border-border shadow-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 group">
+							<div class="bg-white rounded-lg overflow-hidden border border-border transition-all duration-300 group">
 								<div class="aspect-square overflow-hidden bg-bg-alt relative">
 										{#if lecturer.photo}
 											<img
 												src={`/images/lec/${lecturer.photo}`}
 												alt="{lecturer.firstName} {lecturer.lastName}"
-												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+												class="w-full h-full object-cover transition-transform duration-500"
 												onerror={(e) => {
 													(e.currentTarget as HTMLImageElement).src = '/images/placeholder-person.jpg';
 												}}
@@ -73,7 +73,7 @@
 						{/each}
 					</div>
 				{:else}
-					<div class="text-center py-20 bg-bg-alt rounded-2xl border-2 border-dashed border-border">
+					<div class="text-center py-20 bg-bg-alt rounded-lg border-2 border-dashed border-border">
 						<p class="text-text-light text-lg italic m-0">No lecturer photos available.</p>
 					</div>
 				{/if}
