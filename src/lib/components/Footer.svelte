@@ -9,7 +9,7 @@
 	<!-- Sponsors Strip -->
 	<div class="py-8 text-center border-t border-border">
 		<div class="container">
-			<h3 class="mb-6 text-base font-semibold tracking-wider uppercase text-text-light">Our Sponsors</h3>
+			<h3 class="mb-6 text-base font-semibold tracking-wider uppercase text-text-light"><a href="/sponsors" class="text-text-light no-underline hover:text-primary hover:underline" title="All our sponsors since 2002">Our Sponsors</a></h3>
 			<div class="flex flex-wrap gap-12 justify-center items-center">
 				{#each footerSponsors as sponsor}
 					{#if sponsor.url && sponsor.url.trim() !== ''}
