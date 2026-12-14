@@ -12,15 +12,41 @@
 		link?: string | null;
 		/** One block (photo, name, institution, title): for lists such as the edition overview */
 		compact?: boolean;
+		/** Centred card with a large photo: for the edition overview grid */
+		portrait?: boolean;
 	}
 
-	let { href, firstName, lastName, institution, photo, title, abstract, link, compact = false }: Props = $props();
+	let { href, firstName, lastName, institution, photo, title, abstract, link, compact = false, portrait = false }: Props = $props();
 
 	const PLACEHOLDER = '/images/placeholder-person.jpg';
 	const name = $derived(`${firstName} ${lastName}`.trim());
 </script>
 
-{#if compact}
+{#if portrait}
+<a {href} class="no-underline text-inherit block group h-full">
+	<div class="bg-white rounded-xl border border-border text-center px-3 py-4 sm:px-4 sm:py-5 h-full shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_18px_rgba(0,0,0,0.1)] group-hover:border-primary">
+		<img
+			src={photo ? `/images/lec/${photo}` : PLACEHOLDER}
+			alt=""
+			loading="lazy"
+			class="block w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 rounded-full object-cover outline outline-[3px] outline-offset-2 outline-[#e9e4f0]"
+			onerror={(e) => {
+				const img = e.currentTarget as HTMLImageElement;
+				if (!img.src.endsWith(PLACEHOLDER)) img.src = PLACEHOLDER;
+			}}
+		/>
+		<h3 class="m-0 text-base sm:text-lg font-semibold leading-snug">{name}</h3>
+		{#if institution}
+			<p class="m-0 mt-0.5 text-[0.8rem] sm:text-sm text-text-light leading-snug">{institution}</p>
+		{/if}
+		{#if title}
+			<p class="m-0 mt-3 text-sm sm:text-[0.95rem] font-semibold leading-snug text-primary group-hover:text-secondary transition-colors">{title}</p>
+		{:else}
+			<p class="m-0 mt-3 text-sm sm:text-[0.95rem] italic text-text-muted">Title to be announced</p>
+		{/if}
+	</div>
+</a>
+{:else if compact}
 <a {href} class="no-underline text-inherit block group h-full">
 	<div class="bg-white rounded-xl border border-border flex gap-4 items-start p-4 h-full shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_18px_rgba(0,0,0,0.1)] group-hover:border-primary">
 		<img

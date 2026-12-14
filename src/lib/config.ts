@@ -31,6 +31,9 @@ export const config = {
     place: "Gerzensee",
     country: "Switzerland",
     countryCode: "CH",
+    // Photos of the venue (static/images/venue/<year>/<name>.webp|.jpg), used by the edition overview
+    heroImage: "gerzensee-2",
+    aboutImage: "gerzensee-1",
   },
 
   // Emails
