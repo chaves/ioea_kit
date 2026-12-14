@@ -1,4 +1,5 @@
 	<script lang="ts">
+	import { tidySummary } from '#lib/utils/tidyPaste.js';
 		import { enhance } from '$app/forms';
 		import { goto } from '$app/navigation';
 		import type { PageData } from './$types';
@@ -99,7 +100,7 @@
 
 						<div class="detail-section">
 							<h4>Research Summary</h4>
-							<p class="summary">{proposal.phdSummary ?? 'Not provided'}</p>
+							<p class="summary">{proposal.phdSummary ? tidySummary(proposal.phdSummary) : 'Not provided'}</p>
 						</div>
 
 						<div class="detail-section">

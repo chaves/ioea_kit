@@ -1,3 +1,4 @@
+import { tidySummary } from '#lib/utils/tidyPaste.js';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { prisma } from '#lib/server/db.js';
@@ -62,7 +63,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			'PhD Advisor': s.phd_ad_name ?? '',
 			'PhD Advisor Email': s.phd_ad_mail ?? '',
 			'Title': s.title,
-			'Abstract': s.summary
+			'Abstract': tidySummary(s.summary)
 		};
 	});
 

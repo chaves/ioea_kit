@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { summaryParagraphs } from '#lib/utils/tidyPaste.js';
 	import { goto } from '$app/navigation';
 
 	interface Submission {
@@ -256,10 +257,8 @@
 				<!-- Collapsible summary -->
 				{#if expandedIds.has(sub.id)}
 					<div class="card-summary">
-						{#each sub.summary.split('\n') as line}
-							{#if line.trim()}
-								<p>{line}</p>
-							{/if}
+						{#each summaryParagraphs(sub.summary) as paragraph, i (i)}
+							<p>{paragraph}</p>
 						{/each}
 					</div>
 				{/if}
