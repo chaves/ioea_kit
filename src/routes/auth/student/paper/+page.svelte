@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { TIDY_NOTICE, tidyPaste } from '#lib/utils/tidyPaste.js';
 
 	let { data, form } = $props();
 
 	let loading = $state(false);
+	let tidied = $state(false);
 </script>
 
 <svelte:head>
@@ -49,7 +51,20 @@
 
 			<div class="form-group">
 				<label for="summary" class="form-label">Abstract</label>
-				<textarea id="summary" name="summary" class="form-input" rows="7" required>{data.paper.summary}</textarea>
+				<textarea
+					id="summary"
+					name="summary"
+					class="form-input"
+					rows="7"
+					required
+					oninput={() => (tidied = false)}
+					onpaste={(e) => {
+						if (tidyPaste(e)) tidied = true;
+					}}>{data.paper.summary}</textarea
+				>
+				{#if tidied}
+					<p class="hint tidied" role="status">{TIDY_NOTICE}</p>
+				{/if}
 			</div>
 
 			<div class="form-group">
@@ -193,6 +208,14 @@
 		font-size: 0.75rem;
 		color: var(--color-text-muted, #9ca3af);
 		margin: 0.35rem 0 0;
+	}
+
+	.hint.tidied {
+		color: #78350f;
+		background: #fffbeb;
+		border: 1px solid #fde68a;
+		border-radius: 0.375rem;
+		padding: 0.4rem 0.6rem;
 	}
 
 	.form-footer {

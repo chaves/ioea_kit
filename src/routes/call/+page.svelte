@@ -5,6 +5,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
+	import { TIDY_NOTICE, tidyPaste } from '#lib/utils/tidyPaste.js';
 	import { config, phdCompletionYears } from '#lib/config.js';
 	import {
 		CALL_FIELDS,
@@ -53,6 +54,7 @@
 	const showPhdFields = $derived(isPhDStudent || !mounted);
 
 	let summaryLength = $derived((form?.values?.phd_summary ?? '').length);
+	let summaryTidied = $state(false);
 
 	type FileField = 'cv' | 'paper';
 	const fileLabels: Record<FileField, string> = { cv: 'CV', paper: 'research paper' };
@@ -585,11 +587,22 @@
 								required
 								maxlength={SUMMARY_MAX}
 								defaultValue={form?.values?.phd_summary ?? ''}
-								oninput={(e) => (summaryLength = e.currentTarget.value.trim().length)}
+								oninput={(e) => {
+									summaryLength = e.currentTarget.value.trim().length;
+									summaryTidied = false;
+								}}
+								onpaste={(e) => {
+									if (tidyPaste(e)) summaryTidied = true;
+								}}
 								placeholder={isPhDStudent
 									? 'Describe your PhD research, methodology, and expected contributions...'
 									: 'Describe your research interests, current projects, and contributions...'}
 							></textarea>
+							{#if summaryTidied}
+								<p class="mt-2 mb-0 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
+									{TIDY_NOTICE}
+								</p>
+							{/if}
 							<div class="flex justify-between gap-4 mt-1 text-sm">
 								<div>{@render fieldError('phd_summary')}</div>
 								<p

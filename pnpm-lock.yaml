@@ -59,6 +59,9 @@ importers:
       sharp:
         specifier: ^0.34.5
         version: 0.34.5
+      tidy-abstract:
+        specifier: ^0.2.0
+        version: 0.2.0
       xlsx:
         specifier: ^0.18.5
         version: 0.18.5
@@ -1524,6 +1527,11 @@ packages:
   thenify@3.3.1:
     resolution: {integrity: sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==}
 
+  tidy-abstract@0.2.0:
+    resolution: {integrity: sha512-eZvakPSq4qdwYdnrLqM3blmjzO2wwsTBu2PJBjLCDykOmJql/i4M8EBg8EXMdGLNF03NrZYUAw5xSKMDr6xtag==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   tinyexec@1.3.1:
     resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
     engines: {node: '>=18'}
@@ -2899,6 +2907,8 @@ snapshots:
   thenify@3.3.1:
     dependencies:
       any-promise: 1.3.0
+
+  tidy-abstract@0.2.0: {}
 
   tinyexec@1.3.1: {}
 
