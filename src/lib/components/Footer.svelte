@@ -57,6 +57,7 @@
 						{/if}
 						<li class="mb-2"><a href="/community" class="text-sm no-underline transition-colors duration-200 text-white/80 hover:text-white">The Community</a></li>
 						<li class="mb-2"><a href="/archives" class="text-sm no-underline transition-colors duration-200 text-white/80 hover:text-white">Past Editions</a></li>
+						<li class="mb-2"><a href="/faq" class="text-sm no-underline transition-colors duration-200 text-white/80 hover:text-white">FAQ</a></li>
 					</ul>
 				</div>
 

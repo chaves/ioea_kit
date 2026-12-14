@@ -78,6 +78,7 @@
 					<p class="mt-8 text-base text-text-light">
 						Travel and accommodation details will be published on this page.
 						<a href="/community/join" class="text-link">Join our mailing list</a> to be notified.
+						Other questions: see the <a href="/faq" class="text-link">FAQ</a>.
 					</p>
 				</div>
 				<div class="mb-12">
