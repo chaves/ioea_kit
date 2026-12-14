@@ -73,19 +73,19 @@
 				<h2 class="m-0 mb-6 text-[1.75rem] italic font-normal text-text-muted">Title to be announced</h2>
 			{/if}
 
-			<div class="flex items-center gap-4 py-5 border-y border-border">
+			<div class="flex items-center gap-6 py-6 border-y border-border">
 				{#if data.presentation.author.photo}
 					<img
 						src={`/images/lec/${data.presentation.author.photo}`}
 						alt=""
-						class="w-20 h-20 rounded-full object-cover flex-shrink-0"
+						class="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover flex-shrink-0"
 						onerror={(e) => {
 							(e.currentTarget as HTMLImageElement).style.display = 'none';
 						}}
 					/>
 				{/if}
 				<div>
-					<p class="m-0 text-lg font-bold text-text">
+					<p class="m-0 font-serif text-[1.5rem] sm:text-[1.75rem] font-semibold leading-snug text-text">
 						{#if data.presentation.author.website}
 							<a href={data.presentation.author.website} target="_blank" rel="noopener" class="text-text hover:text-primary">{authorName}</a>
 						{:else}
@@ -93,7 +93,7 @@
 						{/if}
 					</p>
 					{#if data.presentation.author.institution}
-						<p class="m-0 text-text-light">{data.presentation.author.institution}</p>
+						<p class="m-0 mt-1 text-lg text-text-light">{data.presentation.author.institution}</p>
 					{/if}
 				</div>
 			</div>
@@ -113,7 +113,7 @@
 				</p>
 			{/if}
 
-			<nav aria-label="Other {data.presentation.type ?? 'talks'}" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-12 pt-6 border-t border-border">
+			<nav aria-label="Other {data.presentation.type ?? 'talks'}" class="grid grid-cols-1 sm:grid-cols-2 gap-4 {data.presentation.abstract || data.presentation.link ? 'mt-12 pt-6 border-t border-border' : 'pt-6'}">
 				<div>
 					{#if data.previous}
 						<a href="/{data.year}/presentation/{data.previous.id}" class="block no-underline group">
