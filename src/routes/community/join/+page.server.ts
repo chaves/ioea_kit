@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { sendConfirmationEmail } from '#lib/server/mailingList.js';
+import { requestSubscription } from '#lib/server/mailingList.js';
 import { config } from '#lib/config.js';
 import { checkSignup, releaseSignup } from '#lib/server/signupGuard.js';
 
@@ -59,7 +59,7 @@ export const actions: Actions = {
 
 		// Double opt-in: the address joins the Mailjet list only after the person confirms
 		try {
-			await sendConfirmationEmail(email, [firstName, lastName].filter(Boolean).join(' '));
+			await requestSubscription(email, [firstName, lastName].filter(Boolean).join(' '));
 		} catch (e) {
 			console.error('Mailing list: confirmation email failed', e);
 			releaseSignup(event, email, now);

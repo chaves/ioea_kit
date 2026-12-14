@@ -1,4 +1,6 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit/hooks';
+import { dev } from '$app/env';
+import { startQueue } from '#lib/server/mailingList.js';
 import { getSession } from '#lib/server/auth.js';
 
 // Prevent unhandled DB/async errors from crashing the Node.js process on AlwaysData
@@ -30,3 +32,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
+
+/** Mailing-list jobs left waiting for Mailjet before the restart are tried again. */
+export const init: ServerInit = () => {
+	if (!dev) startQueue();
+};

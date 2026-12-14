@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { checkConfirmation, subscribe } from '#lib/server/mailingList.js';
+import { checkConfirmation, confirmSubscription } from '#lib/server/mailingList.js';
 import { config } from '#lib/config.js';
 
 // Opening the link only shows a button: mail scanners open links, people press buttons
@@ -16,7 +16,7 @@ export const actions: Actions = {
 		const check = checkConfirmation(await request.formData());
 		if (!check.ok) return fail(400, { error: check.reason });
 		try {
-			await subscribe(check.email, check.name);
+			await confirmSubscription(check.email, check.name);
 		} catch (e) {
 			console.error('Mailing list: Mailjet subscription failed', e);
 			return fail(500, {

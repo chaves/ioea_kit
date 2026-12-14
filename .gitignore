@@ -36,3 +36,7 @@ shared
 logs
 # News PDFs uploaded at runtime (see src/lib/server/newsFiles.ts)
 static/files/news
+
+# Mailing list: jobs waiting for Mailjet (server only, holds addresses)
+/.mailing-queue.json
+/.mailing-queue.json.*.tmp
