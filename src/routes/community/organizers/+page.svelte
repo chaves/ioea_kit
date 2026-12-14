@@ -201,7 +201,7 @@
 									</div>
 									<div>
 										<strong class="block text-primary text-base font-bold transition-colors duration-200 group-hover:text-secondary-dark">{coord.name}</strong>
-										<span class="inline-block text-xs font-bold uppercase tracking-wider text-text-light mt-2 px-3 py-1 bg-bg-alt rounded-full border border-border">{coord.years}</span>
+										<span class="inline-block text-sm font-bold uppercase tracking-wider text-text-light mt-2 px-3 py-1 bg-bg-alt rounded-full border border-border">{coord.years}</span>
 								</div>
 							</div>
 						{/each}

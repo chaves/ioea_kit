@@ -27,7 +27,7 @@
 	/* Text - Warm charcoal tones */
 	--color-text: #3d3a42;
 	--color-text-light: #6b6773;
-	--color-text-muted: #9490a0;
+	--color-text-muted: #767180;
 
 	/* Backgrounds - Warm, subtle */
 	--color-bg: #faf9fb;
@@ -46,6 +46,11 @@
 }
 
 @layer base {
+	/* Public pages read at 18px: every rem-based size grows by one step */
+	html.site {
+		font-size: 112.5%;
+	}
+
 	body {
 		@apply font-sans text-text bg-bg leading-relaxed text-base antialiased;
 	}

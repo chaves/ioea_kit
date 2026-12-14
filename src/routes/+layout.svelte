@@ -11,6 +11,7 @@
 	import '../app.css';
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
+	import { page } from '$app/state';
 
 	let { children } = $props();
 
@@ -18,6 +19,12 @@
 	let scrollY = $state(0);
 	let innerHeight = $state(800);
 	const showTop = $derived(scrollY > innerHeight * 2);
+
+	// Same rule as hooks.server.ts, kept in step on client-side navigation
+	$effect(() => {
+		const isPublic = !/^\/(auth|students|program-admin)(\/|$)/.test(page.url.pathname);
+		document.documentElement.classList.toggle('site', isPublic);
+	});
 </script>
 
 <svelte:head>

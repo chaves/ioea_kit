@@ -96,7 +96,7 @@
 				<p class="m-0 mt-2.5 font-serif text-[1.15rem] italic text-text-muted">Title to be announced</p>
 			{/if}
 			{#if abstract}
-				<p class="m-0 mt-2 text-[0.9375rem] leading-relaxed text-text-light line-clamp-3">{@html abstract}</p>
+				<div class="m-0 mt-3 text-base leading-relaxed text-text line-clamp-5">{@html abstract}</div>
 			{/if}
 			{#if link}
 				<button

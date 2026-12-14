@@ -100,7 +100,7 @@
 								<polyline points="14 2 14 8 20 8"></polyline>
 							</svg>
 							<span class="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">{file.label || file.filename}</span>
-							<span class="ml-auto text-xs text-text-muted flex-shrink-0">PDF · {formatFileSize(file.size)}</span>
+							<span class="ml-auto text-sm text-text-muted flex-shrink-0">PDF · {formatFileSize(file.size)}</span>
 						</a>
 					{/each}
 				</div>

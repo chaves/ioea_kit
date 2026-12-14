@@ -91,7 +91,7 @@
 	{/if}
 
 	<div class="{featured ? 'p-6 md:p-8 md:justify-center' : 'p-6'} flex flex-col flex-1">
-		<div class="flex items-center gap-2 text-xs text-text-muted mb-3">
+		<div class="flex items-center gap-2 text-sm text-text-muted mb-3">
 			<time datetime={article.publishedAt?.toISOString()}>{formatDate(article.publishedAt)}</time>
 			{#if article.author}
 				<span>·</span>

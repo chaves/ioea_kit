@@ -49,7 +49,7 @@
 				>
 					<span>{link.label}</span>
 					{#if link.note}
-						<span class="text-xs font-semibold uppercase tracking-wider text-text-light">{link.note}</span>
+						<span class="text-sm font-semibold uppercase tracking-wider text-text-light">{link.note}</span>
 					{/if}
 				</a>
 			</li>

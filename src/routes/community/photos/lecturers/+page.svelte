@@ -66,7 +66,7 @@
 										{/if}
 									</h3>
 									{#if lecturer.institution}
-										<p class="text-xs font-medium text-text-light m-0 line-clamp-2">{lecturer.institution}</p>
+										<p class="text-sm font-medium text-text-light m-0 line-clamp-2">{lecturer.institution}</p>
 									{/if}
 								</div>
 							</div>

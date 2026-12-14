@@ -52,7 +52,7 @@
 					<div class="mt-8 p-4 bg-red-50 border border-red-200 rounded-lg text-left">
 						<p class="text-sm font-semibold text-red-800 mb-2">Development Error Details:</p>
 						<pre
-							class="text-xs text-red-700 whitespace-pre-wrap overflow-x-auto">{JSON.stringify(page.error, null, 2)}</pre>
+							class="text-sm text-red-700 whitespace-pre-wrap overflow-x-auto">{JSON.stringify(page.error, null, 2)}</pre>
 					</div>
 				{/if}
 

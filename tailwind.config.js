@@ -23,7 +23,7 @@ export default {
 				text: {
 					DEFAULT: '#3d3a42',
 					light: '#6b6773',
-					muted: '#9490a0'
+					muted: '#767180'
 				},
 				bg: {
 					DEFAULT: '#faf9fb',

@@ -63,7 +63,7 @@
 </script>
 
 <header class="bg-white sticky top-0 z-[100] shadow-[0_1px_3px_rgba(61,58,66,0.06)]">
-	<div class="py-3.5">
+	<div class="py-[14px]">
 		<div class="container">
 			<div class="flex items-center justify-between">
 				<!-- Logo -->
@@ -73,7 +73,7 @@
 
 				<!-- Mobile menu button -->
 				<button
-					class="block md:hidden bg-transparent border-0 cursor-pointer p-2"
+					class="block xl:hidden bg-transparent border-0 cursor-pointer p-2"
 					onclick={toggleMobileMenu}
 					aria-label="Toggle menu"
 				>
@@ -85,7 +85,7 @@
 				</button>
 
 				<!-- Desktop Navigation -->
-				<nav class="flex-1 flex justify-end hidden md:flex">
+				<nav class="flex-1 flex justify-end hidden xl:flex">
 					<ul class="flex gap-0.5 list-none m-0 p-0">
 						{#each menus.main as item}
 							<!-- The item only relays focus, hover and Escape from its links to open or close the submenu -->
@@ -153,7 +153,7 @@
 
 	<!-- Mobile Navigation -->
 	{#if mobileMenuOpen}
-		<nav class="bg-white border-t border-border-light p-3 md:hidden">
+		<nav class="bg-white border-t border-border-light p-3 xl:hidden">
 			<ul class="list-none m-0 p-0">
 				{#each menus.main as item}
 					<li class="border-b border-border-light last:border-b-0">

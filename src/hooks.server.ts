@@ -27,7 +27,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// Get session from cookies
 	event.locals.session = await getSession(event.cookies);
 
-	const response = await resolve(event);
+	// Public pages are set one step larger for reading (html.site in app.css);
+	// the admin, student and program-admin portals keep their denser scale
+	const isPublic = !/^\/(auth|students|program-admin)(\/|$)/.test(event.url.pathname);
+	const response = await resolve(event, {
+		transformPageChunk: ({ html }) => (isPublic ? html.replace('<html lang="en">', '<html lang="en" class="site">') : html)
+	});
 
 	return response;
 };

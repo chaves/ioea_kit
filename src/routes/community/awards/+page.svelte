@@ -40,7 +40,7 @@
 							<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 								{#each awardsByYear[year] as award}
 									<div class="bg-white rounded-lg border border-border p-6 transition-all duration-300">
-										<span class="inline-block bg-secondary/10 text-secondary-dark px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-4 border border-secondary/20">{award.award}</span>
+										<span class="inline-block bg-secondary/10 text-secondary-dark px-3 py-1 rounded-md text-sm font-bold uppercase tracking-wider mb-4 border border-secondary/20">{award.award}</span>
 										<div class="flex flex-col gap-1.5">
 											<strong class="text-primary text-lg font-bold">{award.name}</strong>
 											<span class="text-base text-text-light font-medium">{award.institution}</span>

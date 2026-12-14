@@ -69,7 +69,7 @@
 										{/if}
 									</h3>
 									{#if member.institution}
-										<p class="text-xs font-medium text-text-light m-0 leading-snug line-clamp-2">{member.institution}</p>
+										<p class="text-sm font-medium text-text-light m-0 leading-snug line-clamp-2">{member.institution}</p>
 									{/if}
 								</div>
 							</div>

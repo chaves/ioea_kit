@@ -115,7 +115,7 @@
 		<p class="m-0 mb-3 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-[#cfe8e9]">
 			{sessionNumber}<sup class="text-[0.7em]">{sessionOrdinal}</sup> session · {appConfig.session.dateRange} {currentYear}
 		</p>
-		<h1 class="m-0 mb-4 text-[2.1rem] sm:text-[2.4rem] leading-[1.12] font-semibold text-white lg:whitespace-nowrap">Institutional and Organizational Economics Academy</h1>
+		<h1 class="m-0 mb-4 text-[2.1rem] sm:text-[2.4rem] leading-[1.12] font-semibold text-white xl:whitespace-nowrap">Institutional and Organizational Economics Academy</h1>
 		<p class="m-0 mb-7 max-w-[60ch] text-lg sm:text-[1.2rem] leading-relaxed text-[#ece6f3]">
 			IOEA {currentYear} {sessionOver ? 'was held' : 'takes place'} on {sessionDates} at the {appConfig.venue.name}, {appConfig.venue.country}.{appConfig.callIsOpen && appConfig.deadlines.application ? ` Applications are open until ${appConfig.deadlines.application}.` : ''}
 		</p>
