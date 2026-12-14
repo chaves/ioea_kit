@@ -4,6 +4,7 @@
  */
 
 import { createServer } from 'http';
+import compression from 'compression';
 import { createReadStream, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, normalize, extname, sep } from 'node:path';
@@ -75,9 +76,34 @@ function serveUpload(req, res) {
 	return true;
 }
 
+// Pages, XML and JSON are generated per request: compress them (gzip/brotli).
+// Built assets already come precompressed and keep their own encoding.
+const compress = compression({ threshold: 1024 });
+
+// Site photos and PDFs keep their names when replaced: cache them a week, not forever.
+// Only for files that exist, so a 404 page is never cached.
+const WEEK_CACHED = ['/images/', '/pdf/'];
+function cacheStaticFiles(req, res) {
+	const pathname = (req.url || '/').split('?')[0];
+	if (!WEEK_CACHED.some((prefix) => pathname.startsWith(prefix))) return;
+	if (UPLOAD_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return;
+	try {
+		const abs = join(CLIENT_DIR, normalize(decodeURIComponent(pathname)));
+		if (abs.startsWith(CLIENT_DIR + sep) && statSync(abs).isFile()) {
+			res.setHeader('Cache-Control', 'public,max-age=604800');
+		}
+	} catch {
+		// missing or malformed path: leave the response as the handler makes it
+	}
+}
+
 // Create HTTP server
 const server = createServer((req, res) => {
-	if (!serveUpload(req, res)) handler(req, res);
+	// The site is only served over HTTPS (AlwaysData redirects plain HTTP)
+	res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+	if (serveUpload(req, res)) return;
+	cacheStaticFiles(req, res);
+	compress(req, res, () => handler(req, res));
 });
 
 // Track if server is shutting down

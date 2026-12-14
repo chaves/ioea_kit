@@ -47,7 +47,7 @@
 		{ href: '/community/faculty', label: 'The faculty' },
 		{ href: '/archives', label: 'Past editions' },
 		{ href: '/community/alumni', label: 'Alumni' },
-		{ href: 'https://learn.ioea.eu', label: 'Learning platform', external: true }
+		{ href: 'https://www.learnioe.org/', label: 'Learning platform', external: true }
 	];
 
 	const combinedTestimonials = $derived<TestimonialCard[]>([
