@@ -108,7 +108,10 @@
 	}
 </script>
 
-<SEO />
+<SEO
+	title="IOEA: Summer School in Institutional & Organizational Economics"
+	description="Summer school for Ph.D. students and young researchers in institutional and organizational economics. IOEA {currentYear}: {sessionDates}, {appConfig.venue.name}, {appConfig.venue.country}."
+/>
 
 <section class="home-hero relative text-white" style="--hero: url('/images/venue/{currentYear}/{appConfig.venue.heroImage}.webp')">
 	<div class="container py-14 sm:py-[4.5rem]">
@@ -117,7 +120,7 @@
 		</p>
 		<h1 class="m-0 mb-4 text-[2.1rem] sm:text-[2.4rem] leading-[1.12] font-semibold text-white xl:whitespace-nowrap">Institutional and Organizational Economics Academy</h1>
 		<p class="m-0 mb-7 max-w-[60ch] text-lg sm:text-[1.2rem] leading-relaxed text-[#ece6f3]">
-			IOEA {currentYear} {sessionOver ? 'was held' : 'takes place'} on {sessionDates} at the {appConfig.venue.name}, {appConfig.venue.country}.{appConfig.callIsOpen && appConfig.deadlines.application ? ` Applications are open until ${appConfig.deadlines.application}.` : ''}
+			A summer school for Ph.D. students and young researchers. IOEA {currentYear} {sessionOver ? 'was held' : 'takes place'} on {sessionDates} at the {appConfig.venue.name}, {appConfig.venue.country}.{appConfig.callIsOpen && appConfig.deadlines.application ? ` Applications are open until ${appConfig.deadlines.application}.` : ''}
 		</p>
 		<div class="flex flex-wrap gap-3">
 			{#if appConfig.callIsOpen}
@@ -156,7 +159,7 @@
 				<h2 class="mb-5">About the IOEA</h2>
 				<p class="mb-6 text-lg leading-relaxed">
 					In more than twenty years of existence, the <strong class="font-semibold text-primary">Institutional and Organizational Economics Academy</strong>
-					has become one of the most prominent events in research on institutions, organizations and contracts.
+					has become one of the most prominent summer schools in research on institutions, organizations and contracts.
 					Every year, internationally recognized scholars and young researchers meet
 					for a week of lectures, workshops and seminars.
 				</p>

@@ -4,6 +4,7 @@
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SpeakerCard from '#lib/components/SpeakerCard.svelte';
 	import { getConfig, staticConfig, isSessionOver, sessionIsoDate } from '#lib/config.js';
+	import { venuePlace, organizationRef } from '#lib/seo.js';
 
 	interface Speaker {
 		id: number;
@@ -76,27 +77,25 @@
 		'endDate': sessionIsoDate(appConfig.session.endDate),
 		'eventStatus': 'https://schema.org/EventScheduled',
 		'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-		'location': {
-			'@type': 'Place',
-			'name': venue.name,
-			'address': {
-				'@type': 'PostalAddress',
-				'addressLocality': venue.place,
-				'addressCountry': venue.countryCode
-			}
-		},
-		'organizer': {
-			'@type': 'EducationalOrganization',
-			'name': 'Institutional and Organizational Economics Academy',
-			'url': 'https://www.ioea.eu'
-		}
+		'location': venuePlace(year, venue),
+		'image': [`${page.url.origin}/og-image.jpg`],
+		'url': `${page.url.origin}/${year}`,
+		'organizer': organizationRef(page.url.origin),
+		'audience': { '@type': 'EducationalAudience', 'audienceType': 'Ph.D. students, post-docs and young researchers' },
+		'performer': [...data.lecturers, ...data.workshopOrganizers].map((s) => ({
+			'@type': 'Person',
+			'name': `${s.firstName} ${s.lastName}`,
+			...(s.institution ? { 'affiliation': { '@type': 'Organization', 'name': s.institution } } : {})
+		})),
+		...(appConfig.callIsOpen
+			? { 'offers': { '@type': 'Offer', 'url': `${page.url.origin}/call`, 'availability': 'https://schema.org/InStock', 'category': 'Application' } }
+			: {})
 	});
 </script>
 
 <SEO
-	title="IOEA {year} - {sessionNumber}{sessionOrdinal} session"
-	description="IOEA {year}, the {sessionNumber}{sessionOrdinal} session of the Institutional and Organizational Economics Academy, {appConfig.session.dateRange} {year} at the {venue.name}, {venue.country}."
-	ogType="event"
+	title="IOEA {year} Summer School, {appConfig.session.dateRange}, {venue.name}"
+	description="The {sessionNumber}{sessionOrdinal} IOEA summer school for Ph.D. students and young researchers in institutional and organizational economics: {appConfig.session.dateRange} {year}, {venue.name}, {venue.country}."
 	jsonLd={eventJsonLd}
 />
 
@@ -111,7 +110,7 @@
 			</p>
 			<h1 class="m-0 mb-4 font-serif text-[2.1rem] sm:text-[2.9rem] font-bold leading-[1.08] text-white">IOEA {year} at the {venue.name}</h1>
 			<p class="m-0 mb-7 text-lg sm:text-[1.2rem] leading-relaxed text-[#ece6f3]">
-				The Institutional and Organizational Economics Academy: lectures, workshops and seminars with leading scholars of the field, in {venue.place}, {venue.country}.
+				A summer school for Ph.D. students and young researchers: lectures, workshops and seminars with leading scholars of institutional and organizational economics, in {venue.place}, {venue.country}.
 			</p>
 			<div class="flex flex-wrap gap-3">
 				{#if appConfig.callIsOpen}

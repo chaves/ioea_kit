@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	// Light page header: an optional breadcrumb, the title in Lora and an optional lede.
 	// A title written "Lectures - IOEA 2027" becomes the crumb "IOEA 2027" and the title "Lectures".
 	interface Props {
@@ -14,7 +15,28 @@
 	const parts = $derived(title.match(/^(.*\S)\s+-\s+IOEA (\d{4})$/));
 	const heading = $derived(parts ? parts[1] : title);
 	const year = $derived(parts ? parts[2] : null);
+
+	// Same trail for search engines (BreadcrumbList)
+	const breadcrumbJsonLd = $derived(
+		year
+			? {
+					'@context': 'https://schema.org',
+					'@type': 'BreadcrumbList',
+					'itemListElement': [
+						{ '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${page.url.origin}/` },
+						{ '@type': 'ListItem', 'position': 2, 'name': `IOEA ${year}`, 'item': `${page.url.origin}/${year}` },
+						{ '@type': 'ListItem', 'position': 3, 'name': heading, 'item': `${page.url.origin}${page.url.pathname}` }
+					]
+				}
+			: null
+	);
 </script>
+
+<svelte:head>
+	{#if breadcrumbJsonLd}
+		{@html `<script type="application/ld+json">${JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c')}<\/script>`}
+	{/if}
+</svelte:head>
 
 <section class="bg-bg border-b border-border">
 	<div class="container pt-9 pb-7">

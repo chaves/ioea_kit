@@ -2,7 +2,9 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SEO from '#lib/components/SEO.svelte';
-	import { venueLabel } from '#lib/config.js';
+	import { page } from '$app/state';
+	import { venueLabel, getConfig } from '#lib/config.js';
+	import { clip, venuePhrase, venuePlace, organizationRef, isoDay } from '#lib/seo.js';
 	import { marked } from 'marked';
 
 	import type { PageData } from './$types';
@@ -29,7 +31,12 @@
 
 	const authorName = $derived(`${data.presentation.author.firstName} ${data.presentation.author.lastName}`);
 	// The year keeps titles unique when a lecture is given in several sessions
-	const seoTitle = $derived(data.presentation.title ? `${data.presentation.title} - ${authorName} (IOEA ${data.year})` : `${typeLabel} - IOEA ${data.year}`);
+	// and stays near 65 characters: the talk title is cut first
+	const seoTitle = $derived.by(() => {
+		const suffix = ` - ${authorName} (IOEA ${data.year})`;
+		if (!data.presentation.title) return `${typeLabel} by ${authorName} (IOEA ${data.year})`;
+		return `${clip(data.presentation.title, Math.max(30, 68 - suffix.length))}${suffix}`;
+	});
 
 	// Plain-text abstract for the meta description; placeholders ("&nbsp;", "will be added soon") fall back to a generic sentence
 	function plainAbstract(abstract: string | null): string {
@@ -46,15 +53,39 @@
 	}
 	const seoDescription = $derived(
 		plainAbstract(data.presentation.abstract) ||
-			`${typeLabel}${data.presentation.title ? ` "${data.presentation.title}"` : ''} by ${authorName} at the IOEA ${data.year} session in ${venueLabel(data.year)}.`
+			`${typeLabel}${data.presentation.title ? ` "${data.presentation.title}"` : ''} by ${authorName} at the IOEA ${data.year} summer school ${venuePhrase(venueLabel(data.year))}.`
 	);
+
+	// A lecture or workshop is a session of the year's summer school
+	const presentationJsonLd = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'EducationEvent',
+		'name': data.presentation.title || `${typeLabel} by ${authorName}`,
+		'url': `${page.url.origin}${page.url.pathname}`,
+		...(isoDay(data.presentation.date) ? { 'startDate': isoDay(data.presentation.date) } : {}),
+		...(seoDescription ? { 'description': seoDescription } : {}),
+		'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+		'eventStatus': 'https://schema.org/EventScheduled',
+		'location': venuePlace(data.year, getConfig().venue),
+		'organizer': organizationRef(page.url.origin),
+		'performer': {
+			'@type': 'Person',
+			'name': authorName,
+			...(data.presentation.author.institution ? { 'affiliation': { '@type': 'Organization', 'name': data.presentation.author.institution } } : {}),
+			...(data.presentation.author.website ? { 'url': data.presentation.author.website } : {}),
+			...(data.presentation.author.photo ? { 'image': `${page.url.origin}/images/lec/${data.presentation.author.photo}` } : {})
+		},
+		'superEvent': { '@type': 'Event', 'name': `IOEA ${data.year}`, 'url': `${page.url.origin}/${data.year}` }
+	});
 </script>
 
 <SEO
 	title={seoTitle}
 	description={seoDescription}
 	ogType="article"
-	ogImage={data.presentation.author.photo ? `/images/lec/${data.presentation.author.photo}` : '/site-logo.png'}
+	ogImage={data.presentation.author.photo ? `/images/lec/${data.presentation.author.photo}` : undefined}
+	twitterCard={data.presentation.author.photo ? 'summary' : 'summary_large_image'}
+	jsonLd={presentationJsonLd}
 />
 
 <PageHeader title="{typeLabel} - IOEA {data.year}" />

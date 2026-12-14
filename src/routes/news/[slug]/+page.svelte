@@ -49,7 +49,7 @@
 	title={data.article.title}
 	{description}
 	ogType="article"
-	ogImage={data.article.image ?? '/site-logo.png'}
+	ogImage={data.article.image ?? undefined}
 	ogImageAlt={data.article.title}
 	{jsonLd}
 />

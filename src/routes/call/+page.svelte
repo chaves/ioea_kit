@@ -168,8 +168,8 @@
 {/snippet}
 
 <SEO
-	title="Application form - IOEA {config.currentYear}"
-	description="Submit your application for the IOEA {config.currentYear} session."
+	title="Apply to IOEA {config.currentYear}, PhD Summer School"
+	description="Apply to the IOEA {config.currentYear} summer school ({config.session.fullDateRange}, {config.venue.name}). Open to Ph.D. students, post-docs and young researchers.{config.deadlines.application ? ` Deadline: ${config.deadlines.application}.` : ''}"
 />
 
 <PageHeader title="Application form - IOEA {config.currentYear}" />

@@ -4,17 +4,46 @@
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SpeakerCard from '#lib/components/SpeakerCard.svelte';
 
+	import { page } from '$app/state';
+	import { venueLabel } from '#lib/config.js';
+	import { nameList, venuePhrase } from '#lib/seo.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 
 	// One colour of the logo per day
 	const DAY_COLOURS = ['#C85399', '#7A6294', '#70BABE', '#4FB161', '#D5D945'];
+
+	// Search description: year, venue and as many speakers as fit
+	const seoIntro = $derived(`Lectures of the IOEA ${data.year} summer school ${venuePhrase(venueLabel(data.year))}`);
+	const seoSpeakers = $derived(
+		nameList(
+			data.themeGroups.flatMap((t) => t.lectures.map((l) => `${l.author.firstName} ${l.author.lastName}`)),
+			150 - seoIntro.length - 6
+		)
+	);
+
+	// The programme as a list of talks, each pointing to its own page
+	const listJsonLd = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		'name': `IOEA ${data.year} lectures`,
+		'itemListElement': data.themeGroups
+			.flatMap((t) => t.lectures)
+			.filter((l) => l.id)
+			.map((l, i) => ({
+				'@type': 'ListItem',
+				'position': i + 1,
+				'url': `${page.url.origin}/${data.year}/presentation/${l.id}`,
+				'name': `${l.title || 'Lecture'} (${l.author.firstName} ${l.author.lastName})`
+			}))
+	});
 </script>
 
 <SEO
-	title="Lectures - IOEA {data.year}"
-	description="Lectures of the IOEA {data.year} session: leading scholars present the state of the art in institutional and organizational economics."
+	title="IOEA {data.year} Lectures: Institutional and Organizational Economics"
+	description={seoSpeakers ? `${seoIntro}, by ${seoSpeakers}.` : `${seoIntro}: institutional and organizational economics.`}
+	jsonLd={listJsonLd}
 />
 
 <PageHeader title="Lectures - IOEA {data.year}" lede="Each morning, a leading scholar presents the state of the art on one applied or theoretical topic." />

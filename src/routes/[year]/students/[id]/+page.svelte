@@ -39,7 +39,8 @@
 	title="{fullName} - IOEA {data.year}"
 	description={seoDescription}
 	ogType="article"
-	ogImage={data.student.photo ? `/student-photos/${data.student.photo}` : '/site-logo.png'}
+	ogImage={data.student.photo ? `/student-photos/${data.student.photo}` : undefined}
+	twitterCard={data.student.photo ? 'summary' : 'summary_large_image'}
 />
 
 <PageHeader title={fullName} />
