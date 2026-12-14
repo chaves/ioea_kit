@@ -74,21 +74,21 @@
 </a>
 {:else}
 <a {href} class="no-underline text-inherit block group h-full">
-	<div class="bg-white rounded-lg border border-border flex gap-4 items-start px-5 py-[18px] h-full transition-colors duration-200 group-hover:border-primary-light">
+	<div class="bg-white rounded-lg border border-border flex gap-5 items-start px-5 py-5 h-full transition-colors duration-200 group-hover:border-primary-light">
 		<img
 			src={photo ? `/images/lec/${photo}` : PLACEHOLDER}
 			alt=""
 			loading="lazy"
-			class="w-16 h-16 rounded-full object-cover flex-shrink-0"
+			class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover flex-shrink-0"
 			onerror={(e) => {
 				const img = e.currentTarget as HTMLImageElement;
 				if (!img.src.endsWith(PLACEHOLDER)) img.src = PLACEHOLDER;
 			}}
 		/>
 		<div class="min-w-0 flex-1">
-			<h3 class="m-0 font-sans text-base font-bold text-text">{name}</h3>
+			<h3 class="m-0 font-serif text-[1.3rem] sm:text-[1.4rem] font-semibold leading-snug text-text">{name}</h3>
 			{#if institution}
-				<p class="m-0 text-[0.9375rem] text-text-light leading-snug">{institution}</p>
+				<p class="m-0 mt-0.5 text-base text-text-light leading-snug">{institution}</p>
 			{/if}
 			{#if title}
 				<p class="m-0 mt-2.5 font-serif text-[1.15rem] leading-snug text-primary group-hover:text-primary-dark group-hover:underline decoration-1 underline-offset-4">{title}</p>
