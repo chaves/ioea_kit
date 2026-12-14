@@ -12,7 +12,9 @@
 	let { year, current }: Props = $props();
 
 	const links = $derived(editionLinks(year, page.data.edition as EditionAvailability | undefined));
-	const showApply = $derived(year === config.currentYear && config.callIsOpen);
+	const isCurrentYear = $derived(year === config.currentYear);
+	const showApply = $derived(isCurrentYear && config.callIsOpen);
+	const showProgram = $derived(isCurrentYear && !!page.data.programPDFExists);
 
 	// Overview (/YYYY) is active only on itself; the other tabs also cover their sub-pages
 	function isActive(href: string): boolean {
@@ -33,14 +35,11 @@
 	});
 </script>
 
-<nav
-	class="bg-white border-b border-border-light lg:sticky lg:top-[127px] z-40 shadow-[0_1px_3px_rgba(61,58,66,0.06)]"
-	aria-label="IOEA {year} sections"
->
-	<div class="container flex items-center gap-3">
+<nav class="bg-white border-b border-border lg:sticky lg:top-[127px] z-40" aria-label="IOEA {year} sections">
+	<div class="container flex items-center gap-5">
 		<ul
 			bind:this={list}
-			class="flex flex-1 gap-1 list-none m-0 py-2.5 px-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			class="flex flex-1 gap-6 list-none m-0 p-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 		>
 			{#each links as link (link.href)}
 				<li>
@@ -48,19 +47,28 @@
 						href={link.href}
 						title={link.title}
 						aria-current={isActive(link.href) ? 'page' : undefined}
-						class="block px-3.5 py-2 text-[0.9375rem] font-medium rounded-md no-underline transition-colors duration-200 {isActive(link.href)
-							? 'bg-primary text-white'
-							: 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
+						class="block py-3.5 text-[0.9375rem] font-semibold no-underline transition-colors duration-200 {isActive(link.href)
+							? 'text-primary shadow-[inset_0_-2px_0_var(--color-primary)]'
+							: 'text-text-light hover:text-primary'}"
 					>
 						{link.label}
 					</a>
 				</li>
 			{/each}
 		</ul>
+		{#if showProgram}
+			<a
+				href={`/pdf/${config.program.pdfName}?v=${__BUILD_ID__}`}
+				target="_blank"
+				class="hidden md:inline text-[0.9375rem] font-semibold text-primary underline decoration-border underline-offset-4 whitespace-nowrap hover:decoration-primary hover:text-primary"
+			>
+				Programme (PDF)
+			</a>
+		{/if}
 		{#if showApply}
 			<a
 				href="/call"
-				class="hidden sm:inline-flex items-center px-4 py-2 rounded-md bg-secondary text-white text-[0.9375rem] font-semibold no-underline whitespace-nowrap transition-colors duration-200 hover:bg-secondary-dark hover:text-white"
+				class="hidden sm:inline-flex items-center min-h-[38px] px-4 rounded-lg bg-secondary text-white text-[0.9375rem] font-semibold no-underline whitespace-nowrap transition-colors duration-200 hover:bg-secondary-dark hover:text-white"
 			>
 				Apply now
 			</a>

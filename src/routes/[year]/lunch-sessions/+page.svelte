@@ -1,7 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
-	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 
 	interface Props {
@@ -55,48 +54,40 @@
 
 <section class="section-space">
 	<div class="container">
-		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
-			<div class="main-content">
+		<div>
+			<div class="main-content min-w-0 max-w-4xl">
 
-				<div class="bg-bg-alt p-6 rounded-xl border border-border mb-10">
-					<p class="text-base leading-relaxed text-text m-0">
+				<div class="mb-8 pl-5 border-l-2 border-primary-light">
+					<p class="text-[1.05rem] leading-relaxed text-text m-0 max-w-[68ch]">
 						<strong>Mission:</strong> The purpose of these short sessions is to focus on the practical aspects of the Ph.D. process and more broadly on the academic career. Unlike other sessions at IOEA (lectures, workshops and seminars), these sessions are much shorter and do not focus on research issues. Rather, they are devoted to discussing answers to questions that Ph.D. students and young scholars face all the time. Close interactions between participants and faculty are one of the characterizing features. Since the sessions aim to find answers to questions that participants most likely have, participant involvement is sought a week before IOEA starts.
 					</p>
 				</div>
 
-				<p class="text-base leading-relaxed text-text mb-10">
+				<p class="text-base leading-relaxed text-text mb-6 max-w-[68ch]">
 					The sessions address four main dimensions: (1) managing the dissertation; (2) the publication process; (3) the job market; and (4) careers for academics outside academia.
 				</p>
 
-				<div class="flex flex-col gap-6">
+				<div>
 					{#each sessions as session}
-						<div class="border border-border rounded-xl overflow-hidden">
-							<div class="bg-primary px-6 py-4 flex items-center gap-4">
-								<span class="text-white/60 text-sm font-bold uppercase tracking-widest">Session {session.number}</span>
-								<h2 class="text-white text-xl font-bold m-0">{session.title}</h2>
-							</div>
-							<div class="p-6">
-								<p class="text-base leading-relaxed text-text m-0 mb-0">{session.content}</p>
+						<section class="grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] gap-x-8 gap-y-1 py-7 border-t border-border">
+							<p class="m-0 sm:mt-2 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-secondary-dark">Session {session.number}</p>
+							<div>
+								<h2 class="m-0 mb-2 text-[1.6rem] font-semibold text-primary-dark">{session.title}</h2>
+								<p class="text-base leading-relaxed text-text m-0 max-w-[68ch]">{session.content}</p>
 								{#if session.items}
-									<ul class="mt-4 space-y-2 pl-0 list-none">
+									<ul class="mt-3 mb-0 pl-5 space-y-1.5 list-disc marker:text-primary-light">
 										{#each session.items as item}
-											<li class="flex items-start gap-2 text-base text-text leading-relaxed">
-												<span class="text-secondary font-bold flex-shrink-0 mt-0.5">→</span>
-												{item}
-											</li>
+											<li class="text-base text-text leading-relaxed">{item}</li>
 										{/each}
 									</ul>
 								{/if}
 							</div>
-						</div>
+						</section>
 					{/each}
 				</div>
 
 			</div>
 
-			<aside class="sticky top-[200px] self-start hidden lg:block">
-				<Sidebar />
-			</aside>
 		</div>
 	</div>
 </section>

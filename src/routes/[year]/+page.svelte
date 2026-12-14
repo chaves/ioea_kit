@@ -127,7 +127,7 @@
 <section class="section-space">
 	<div class="container max-w-6xl">
 		{#if sessionOver}
-			<div class="p-8 mb-12 bg-bg-alt rounded-xl border border-border">
+			<div class="p-8 mb-12 bg-bg-alt rounded-lg border border-border">
 				<p class="m-0 text-xl font-semibold text-text">IOEA {year} took place on {appConfig.session.fullDateRange} at the {venue.name}.</p>
 				<p class="m-0 mt-3 text-base text-text">
 					The call for applications for the next session will be announced on this website.
@@ -136,7 +136,7 @@
 			</div>
 		{:else}
 			{#if !appConfig.callIsOpen}
-				<div class="p-6 mb-6 bg-bg-alt rounded-xl border border-border">
+				<div class="p-6 mb-6 bg-bg-alt rounded-lg border border-border">
 					<p class="m-0 text-lg font-semibold text-text">The call for applications is currently closed.</p>
 					<p class="m-0 mt-2 text-base text-text"><a href="/community/join">Join our mailing list</a> to be notified when it opens.</p>
 				</div>
@@ -144,7 +144,7 @@
 			{#if keyDates.length}
 				<dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 m-0 mb-4">
 					{#each keyDates as d, i (d.label)}
-						<div class="bg-white rounded-xl border border-border border-t-4 {dateAccents[i]} px-5 py-4">
+						<div class="bg-white rounded-lg border border-border border-t-4 {dateAccents[i]} px-5 py-4">
 							<dt class="text-[0.8rem] font-bold uppercase tracking-wider text-text-light">{d.label}</dt>
 							<dd class="m-0 mt-1 font-serif text-2xl font-bold text-primary">{d.value}</dd>
 							{#if i === 0 && appConfig.callIsOpen}
@@ -160,7 +160,7 @@
 		{/if}
 
 		{#if data.lecturers.length}
-			<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mt-12 mb-6 border-b-2 border-secondary pb-2">
+			<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mt-12 mb-6 border-b border-border pb-2">
 				<h2 class="m-0 text-[1.9rem] font-bold text-primary">Lecturers</h2>
 				<a href="/{year}/lectures" class="text-[0.95rem] font-semibold text-primary no-underline hover:underline">Lectures by day →</a>
 			</div>
@@ -172,7 +172,7 @@
 		{/if}
 
 		{#if data.workshopOrganizers.length}
-			<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mt-14 mb-6 border-b-2 border-secondary pb-2">
+			<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mt-14 mb-6 border-b border-border pb-2">
 				<h2 class="m-0 text-[1.9rem] font-bold text-primary">Workshop organizers</h2>
 				<a href="/{year}/workshops" class="text-[0.95rem] font-semibold text-primary no-underline hover:underline">Workshops by day →</a>
 			</div>
@@ -193,7 +193,7 @@
 			</div>
 			<picture>
 				<source srcset="{venueImg(venue.aboutImage)}.webp" type="image/webp" />
-				<img src="{venueImg(venue.aboutImage)}.jpg" alt="The main building of the {venue.name}" loading="lazy" class="block w-full aspect-[4/3] object-cover rounded-2xl" />
+				<img src="{venueImg(venue.aboutImage)}.jpg" alt="The main building of the {venue.name}" loading="lazy" class="block w-full aspect-[4/3] object-cover rounded-lg" />
 			</picture>
 		</div>
 

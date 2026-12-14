@@ -74,11 +74,30 @@ export const load: PageServerLoad = async ({ params }) => {
   }
   // else: absolute path (starts with /) or external URL → use as-is
 
+  // Previous and next talk of the same kind (lectures or workshops) in the programme order
+  const series = p.lecwp
+    ? await prisma.$queryRaw<Array<{ id: number; titre: string | null; prenom: string | null; nom: string | null }>>`
+		SELECT e_presentation.id, e_presentation.titre, e_auteurs.prenom, e_auteurs.nom
+		FROM e_presentation
+		JOIN e_themes ON e_presentation.id_themes = e_themes.id
+		LEFT JOIN e_auteurs ON e_presentation.id_auteur = e_auteurs.id
+		WHERE e_themes.lecwp = ${p.lecwp} AND YEAR(e_themes.date_new) = ${year}
+		ORDER BY e_themes.date_new, e_themes.theme, e_presentation.rang, e_presentation.id
+	`.catch(() => [])
+    : [];
+  const at = series.findIndex((row) => Number(row.id) === Number(p.id));
+  const neighbour = (row: (typeof series)[number] | undefined) =>
+    row ? { id: Number(row.id), title: row.titre, speaker: `${row.prenom ?? ""} ${row.nom ?? ""}`.trim() } : null;
+  const previous = at > 0 ? neighbour(series[at - 1]) : null;
+  const next = at >= 0 ? neighbour(series[at + 1]) : null;
+
   // File size calculation removed since files are now external
   let fileSize: string | null = null;
 
   return {
     year,
+    previous,
+    next,
     presentation: {
       id: p.id,
       title: p.titre,

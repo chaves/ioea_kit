@@ -1,6 +1,5 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
-	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SpeakerCard from '#lib/components/SpeakerCard.svelte';
@@ -8,6 +7,9 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	// One colour of the logo per day
+	const DAY_COLOURS = ['#C85399', '#7A6294', '#70BABE', '#4FB161', '#D5D945'];
 </script>
 
 <SEO
@@ -15,25 +17,28 @@
 	description="Lectures of the IOEA {data.year} session: leading scholars present the state of the art in institutional and organizational economics."
 />
 
-<PageHeader title="Lectures - IOEA {data.year}" />
+<PageHeader title="Lectures - IOEA {data.year}" lede="Each morning, a leading scholar presents the state of the art on one applied or theoretical topic." />
 <EditionNav year={data.year} />
 
 <section class="section-space">
 	<div class="container">
-		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
-			<div class="main-content">
+		<div>
+			<div class="main-content min-w-0">
 				{#if data.themeGroups.length > 0}
 					<div class="flex flex-col gap-0">
 						{#each data.themeGroups as theme, index}
-							<section class="mb-12 relative {index < data.themeGroups.length - 1 ? `after:content-[''] after:absolute after:bottom-[-1.5rem] after:left-0 after:right-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-border after:to-transparent` : ''}">
-								<header class="bg-gradient-to-br from-primary-light via-primary to-secondary text-white px-8 py-6 rounded-[0.875rem] mb-6 shadow-[0_6px_20px_rgba(93,74,120,0.25),0_2px_8px_rgba(112,186,190,0.15)] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 relative overflow-hidden border-2 border-white/20 before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-br before:from-accent-pink/15 before:via-secondary-light/10 before:to-accent-lime/8 before:pointer-events-none after:content-[''] after:absolute after:top-[-50%] after:right-[-10%] after:w-[200px] after:h-[200px] after:bg-radial-gradient after:bg-[radial-gradient(circle,rgba(255,255,255,0.1)_0%,transparent_70%)] after:rounded-full after:pointer-events-none">
-									<h2 class="m-0 text-[1.35rem] font-bold text-white relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)] tracking-[0.02em] sm:text-xl">{theme.name}</h2>
-									{#if theme.dateFormatted}
-										<p class="text-white/95 font-semibold text-[0.95rem] relative z-10 whitespace-nowrap sm:text-sm">{theme.dateFormatted}</p>
-									{/if}
+							<section class="mb-12">
+								<header class="flex items-baseline gap-3.5 border-b border-border pb-2.5 mb-5">
+									<span aria-hidden="true" class="w-2.5 h-2.5 rounded-full flex-shrink-0 -translate-y-0.5" style="background: {DAY_COLOURS[index % DAY_COLOURS.length]}"></span>
+									<div>
+										{#if theme.dateFormatted}
+											<p class="m-0 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-secondary-dark">{theme.dateFormatted}</p>
+										{/if}
+										<h2 class="m-0 mt-0.5 text-[1.6rem] leading-snug font-semibold text-primary-dark">{theme.name}</h2>
+									</div>
 								</header>
 
-								<div class="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
+								<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 									{#each theme.lectures as lecture}
 										<SpeakerCard
 											href="/{data.year}/presentation/{lecture.id}"
@@ -57,9 +62,6 @@
 				{/if}
 			</div>
 
-			<aside class="sticky top-[200px] self-start hidden lg:block">
-				<Sidebar />
-			</aside>
 		</div>
 	</div>
 </section>

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
-	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { config } from '#lib/config.js';
 
@@ -38,10 +37,10 @@
 
 <section class="section-space">
 	<div class="container">
-		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
-			<div class="main-content">
+		<div>
+			<div class="main-content min-w-0 max-w-4xl">
 				<div class="mb-12">
-					<h2 class="mb-8 text-primary text-2xl font-bold border-b-2 border-secondary pb-2">Venue</h2>
+					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Venue</h2>
 					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
 						IOEA {data.year} will be held at the <strong class="font-bold">{config.venue.name}</strong>,
 						{config.venue.place} ({config.venue.country}), on {config.session.fullDateRange}.
@@ -64,7 +63,7 @@
 				</div>
 
 				<div class="mb-12">
-					<h2 class="mb-8 text-primary text-2xl font-bold border-b-2 border-secondary pb-2">Financial information</h2>
+					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Financial information</h2>
 					<ul class="list-none p-0 m-0 space-y-8">
 						{#each costs as cost (cost.label)}
 							<li class="leading-relaxed text-base sm:text-[1.05rem] text-text">
@@ -79,7 +78,7 @@
 					</p>
 				</div>
 				<div class="mb-12">
-					<h2 class="mb-8 text-primary text-2xl font-bold border-b-2 border-secondary pb-2">Contact Information</h2>
+					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Contact Information</h2>
 					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
 						<strong class="font-bold">Email</strong> : <a href="mailto:{config.emails.coordination}" class="text-link font-medium">{config.emails.coordination}</a>
 					</p>
@@ -97,9 +96,6 @@
 
 			</div>
 
-			<aside class="sticky top-[200px] self-start hidden lg:block">
-				<Sidebar />
-			</aside>
 		</div>
 	</div>
 </section>

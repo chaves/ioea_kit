@@ -11,7 +11,6 @@ declare global {
 		}
 		interface PageData {
 			session: Session | null;
-			randomPhoto: { year: number; filename: string } | null;
 		}
 		// interface PageState {}
 		// interface Platform {}

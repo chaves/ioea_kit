@@ -1,10 +1,7 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
-	import Sidebar from '#lib/components/Sidebar.svelte';
 	import SEO from '#lib/components/SEO.svelte';
-	import { page } from '$app/state';
-	import { pdfUrl } from '#lib/utils/files.js';
 	import { venueLabel } from '#lib/config.js';
 	import { marked } from 'marked';
 
@@ -65,106 +62,79 @@
 
 <section class="section-space">
 	<div class="container">
-		<div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
-			<div class="main-content">
-				<div class="mb-6">
-					<a href={backUrl} class="inline-flex gap-2 items-center font-medium no-underline transition-colors duration-200 text-primary hover:text-secondary">
-						← Back to {data.presentation.type === 'lectures' ? 'Lectures' : 'Workshops'}
-					</a>
+		<article class="max-w-3xl">
+			<p class="m-0 mb-3 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-secondary-dark">
+				{#if data.presentation.theme}{data.presentation.theme}{/if}{#if data.presentation.theme && data.presentation.date}<span aria-hidden="true">{' · '}</span>{/if}{#if data.presentation.date}{new Date(data.presentation.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{/if}
+			</p>
+
+			{#if data.presentation.title}
+				<h2 class="m-0 mb-6 text-[1.75rem] sm:text-[2.1rem] leading-[1.2] font-semibold text-primary-dark">{data.presentation.title}</h2>
+			{:else}
+				<h2 class="m-0 mb-6 text-[1.75rem] italic font-normal text-text-muted">Title to be announced</h2>
+			{/if}
+
+			<div class="flex items-center gap-4 py-5 border-y border-border">
+				{#if data.presentation.author.photo}
+					<img
+						src={`/images/lec/${data.presentation.author.photo}`}
+						alt=""
+						class="w-20 h-20 rounded-full object-cover flex-shrink-0"
+						onerror={(e) => {
+							(e.currentTarget as HTMLImageElement).style.display = 'none';
+						}}
+					/>
+				{/if}
+				<div>
+					<p class="m-0 text-lg font-bold text-text">
+						{#if data.presentation.author.website}
+							<a href={data.presentation.author.website} target="_blank" rel="noopener" class="text-text hover:text-primary">{authorName}</a>
+						{:else}
+							{authorName}
+						{/if}
+					</p>
+					{#if data.presentation.author.institution}
+						<p class="m-0 text-text-light">{data.presentation.author.institution}</p>
+					{/if}
 				</div>
-
-				<article class="bg-white rounded-xl border border-border p-8 shadow-[0_2px_8px_rgba(0,0,0,0.06)] sm:p-6">
-					<header class="flex flex-wrap gap-4 pb-6 mb-8 border-b border-border">
-						{#if data.presentation.theme}
-							<div class="px-4 py-2 text-sm font-semibold text-white bg-gradient-to-br rounded-lg from-primary to-primary-dark">
-								{data.presentation.theme}
-							</div>
-						{/if}
-						{#if data.presentation.date}
-							<div class="px-4 py-2 text-sm font-medium rounded-lg bg-bg-alt text-text">
-								{new Date(data.presentation.date).toLocaleDateString('en-US', {
-									weekday: 'long',
-									year: 'numeric',
-									month: 'long',
-									day: 'numeric'
-								})}
-							</div>
-						{/if}
-					</header>
-
-					<div class="flex flex-col-reverse gap-6 justify-between items-start items-center pb-6 mb-8 text-center border-b border-border sm:flex-row sm:items-start sm:text-left">
-						<div class="flex-1 w-full sm:w-auto">
-							<h2 class="mb-2 text-2xl">
-								{#if data.presentation.author.website}
-									<a href={data.presentation.author.website} target="_blank" rel="noopener" class="no-underline text-primary hover:text-secondary">
-										{data.presentation.author.firstName} {data.presentation.author.lastName}
-									</a>
-								{:else}
-									{data.presentation.author.firstName} {data.presentation.author.lastName}
-								{/if}
-							</h2>
-							{#if data.presentation.author.institution}
-								<p class="m-0 text-base text-text-light">{data.presentation.author.institution}</p>
-							{/if}
-						</div>
-						{#if data.presentation.author.photo}
-							<img
-								src={`/images/lec/${data.presentation.author.photo}`}
-								alt="{data.presentation.author.firstName} {data.presentation.author.lastName}"
-								class="max-w-[200px] w-auto h-auto rounded-full object-cover border-4 border-white shadow-[0_4px_12px_rgba(0,0,0,0.1)] flex-shrink-0"
-								onerror={(e) => {
-									const img = e.currentTarget as HTMLImageElement;
-									img.style.display = 'none';
-								}}
-							/>
-						{/if}
-					</div>
-
-					{#if data.presentation.title}
-						<h2 class="text-[1.75rem] text-primary mb-8 leading-snug sm:text-2xl">{data.presentation.title}</h2>
-					{/if}
-
-					{#if data.presentation.abstract}
-						<div class="mb-8 abstract-markdown">
-							<h3 class="mb-4 text-xl text-primary">Abstract</h3>
-							<div class="abstract-content text-text leading-relaxed text-[1.05rem]">{@html abstractHtml}</div>
-						</div>
-					{/if}
-
-					{#if data.presentation.link}
-						<div class="pt-6 border-t border-border">
-							<a href={data.presentation.link} target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-primary font-medium text-base px-5 py-3 bg-bg-alt rounded-lg border border-border transition-all duration-200 no-underline hover:bg-primary hover:text-white hover:border-primary hover:-translate-y-0.5 hover:shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
-								{#if fileExtension === 'pdf'}
-									<svg class="flex-shrink-0 w-6 h-6 text-[#dc2626] group-hover:text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-										<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-										<polyline points="14 2 14 8 20 8"></polyline>
-										<line x1="16" y1="13" x2="8" y2="13"></line>
-										<line x1="16" y1="17" x2="8" y2="17"></line>
-										<polyline points="10 9 9 9 8 9"></polyline>
-									</svg>
-									<span>Download the presentation{#if data.presentation.fileSize} - {data.presentation.fileSize}{/if}</span>
-								{:else if fileExtension === 'pptx'}
-									<svg class="flex-shrink-0 w-6 h-6 text-[#f59e0b] group-hover:text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-										<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-										<polyline points="14 2 14 8 20 8"></polyline>
-										<line x1="16" y1="13" x2="8" y2="13"></line>
-										<line x1="16" y1="17" x2="8" y2="17"></line>
-										<polyline points="10 9 9 9 8 9"></polyline>
-									</svg>
-									<span>Download the presentation{#if data.presentation.fileSize} - {data.presentation.fileSize}{/if}</span>
-								{:else}
-									<span>View Materials →</span>
-								{/if}
-							</a>
-						</div>
-					{/if}
-				</article>
 			</div>
 
-			<aside class="sticky top-[200px] self-start hidden lg:block">
-				<Sidebar />
-			</aside>
-		</div>
+			{#if data.presentation.abstract}
+				<div class="mt-8 abstract-markdown">
+					<h3 class="m-0 mb-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.09em] text-text-light">Abstract</h3>
+					<div class="abstract-content text-text leading-relaxed text-[1.05rem] max-w-[68ch]">{@html abstractHtml}</div>
+				</div>
+			{/if}
+
+			{#if data.presentation.link}
+				<p class="mt-8 mb-0">
+					<a href={data.presentation.link} target="_blank" rel="noopener" class="btn btn-outline no-underline">
+						{fileExtension ? 'Download the presentation' : 'View materials'}{#if data.presentation.fileSize} ({data.presentation.fileSize}){/if} →
+					</a>
+				</p>
+			{/if}
+
+			<nav aria-label="Other {data.presentation.type ?? 'talks'}" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-12 pt-6 border-t border-border">
+				<div>
+					{#if data.previous}
+						<a href="/{data.year}/presentation/{data.previous.id}" class="block no-underline group">
+							<span class="block text-sm text-text-light">← Previous</span>
+							<span class="block font-semibold text-primary group-hover:underline">{data.previous.speaker}</span>
+							{#if data.previous.title}<span class="block text-[0.9375rem] text-text-light">{data.previous.title}</span>{/if}
+						</a>
+					{/if}
+				</div>
+				<div class="sm:text-right">
+					{#if data.next}
+						<a href="/{data.year}/presentation/{data.next.id}" class="block no-underline group">
+							<span class="block text-sm text-text-light">Next →</span>
+							<span class="block font-semibold text-primary group-hover:underline">{data.next.speaker}</span>
+							{#if data.next.title}<span class="block text-[0.9375rem] text-text-light">{data.next.title}</span>{/if}
+						</a>
+					{/if}
+				</div>
+			</nav>
+			<p class="mt-6 mb-0"><a href={backUrl} class="font-semibold">← All {data.presentation.type === 'lectures' ? 'lectures' : 'workshops'}</a></p>
+		</article>
 	</div>
 </section>
 

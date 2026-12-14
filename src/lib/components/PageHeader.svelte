@@ -1,71 +1,33 @@
 <script lang="ts">
+	// Light page header: an optional breadcrumb, the title in Lora and an optional lede.
+	// A title written "Lectures - IOEA 2027" becomes the crumb "IOEA 2027" and the title "Lectures".
 	interface Props {
 		title: string;
+		/** One sentence under the title */
+		lede?: string;
+		/** Kept for existing callers: the mailing list link now lives in the footer */
 		showSubscribe?: boolean;
 	}
 
-	let { title, showSubscribe = true }: Props = $props();
+	let { title, lede }: Props = $props();
+
+	const parts = $derived(title.match(/^(.*\S)\s+-\s+IOEA (\d{4})$/));
+	const heading = $derived(parts ? parts[1] : title);
+	const year = $derived(parts ? parts[2] : null);
 </script>
 
-<section class="page-header">
-	<div class="container">
-		<div class="header-content">
-			<h1>{title}</h1>
-			{#if showSubscribe}
-				<a href="/community/join" class="subscribe-link">
-					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-						<circle cx="12" cy="12" r="4"></circle>
-						<path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
-					</svg>
-					subscribe
-				</a>
-			{/if}
-		</div>
+<section class="bg-bg border-b border-border">
+	<div class="container pt-9 pb-7">
+		{#if year}
+			<nav aria-label="Breadcrumb" class="mb-1.5 text-sm text-text-light">
+				<a href="/{year}" class="text-text-light no-underline hover:text-primary hover:underline">IOEA {year}</a>
+				<span aria-hidden="true" class="mx-1.5">/</span>
+				<span aria-current="page">{heading}</span>
+			</nav>
+		{/if}
+		<h1 class="m-0 text-[2rem] sm:text-[2.5rem] leading-[1.15] font-semibold text-primary-dark">{heading}</h1>
+		{#if lede}
+			<p class="m-0 mt-2 text-lg text-text-light max-w-[62ch]">{lede}</p>
+		{/if}
 	</div>
 </section>
-
-<style>
-	.page-header {
-		background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-		color: white;
-		padding: 2rem 0;
-	}
-
-	.header-content {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 1rem;
-		position: relative;
-		z-index: 1;
-	}
-
-	h1 {
-		color: white;
-		margin: 0;
-		font-size: 1.75rem;
-	}
-
-	.subscribe-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		color: rgba(255, 255, 255, 0.9);
-		font-size: 1.1rem;
-		transition: color 0.2s ease;
-		position: relative;
-		z-index: 2;
-	}
-
-	.subscribe-link:hover {
-		color: white;
-	}
-
-	@media (max-width: 767px) {
-		h1 {
-			font-size: 1.5rem;
-		}
-	}
-</style>
-
