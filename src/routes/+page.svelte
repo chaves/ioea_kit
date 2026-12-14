@@ -47,7 +47,7 @@
 		{ href: '/community/faculty', label: 'The faculty' },
 		{ href: '/archives', label: 'Past editions' },
 		{ href: '/community/alumni', label: 'Alumni' },
-		{ href: 'https://www.learnioe.org/', label: 'Learning platform', external: true }
+		{ href: 'https://www.learnioe.org/', label: 'Learn IOE video lectures', external: true }
 	];
 
 	const combinedTestimonials = $derived<TestimonialCard[]>([
@@ -71,6 +71,13 @@
 	// Track which videos have been loaded (iframe shown)
 	let loadedVideos = $state(new Set<string>());
 	let mainVideoLoaded = $state(false);
+	// Screenshots of www.learnioe.org (static/learnioe), each opening the page it shows
+	const learnShots = [
+		{ src: '/learnioe/learnioe-home.webp', href: 'https://www.learnioe.org/', alt: 'Learn IOE home page: free video lectures in institutional and organizational economics' },
+		{ src: '/learnioe/learnioe-topics.webp', href: 'https://www.learnioe.org/topics', alt: 'Learn IOE topics: governance regimes, organizations, institutions, political dynamics' },
+		{ src: '/learnioe/learnioe-video.webp', href: 'https://www.learnioe.org/videos', alt: 'A Learn IOE lecture page, with the video and the lecturer' }
+	];
+
 	const mainVideoId = 'igkwXFJLjWk';
 
 	// Track which testimonials are expanded
@@ -214,6 +221,45 @@
 						</button>
 					{/if}
 				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Learn IOE: the free video lectures of the IOE network, shown with its
+     own logo and screenshots of the site (captured December 2026) -->
+<section class="section-space bg-bg-alt border-t border-border" aria-labelledby="learn-ioe">
+	<div class="container">
+		<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 items-center">
+			<div>
+				<a href="https://www.learnioe.org/" target="_blank" rel="noopener" class="inline-block mb-6 no-underline">
+					<img src="/learnioe/logo.svg" alt="Learn IOE" width="438" height="81" class="block h-12 w-auto" />
+					<span class="sr-only"> (opens in a new tab)</span>
+				</a>
+				<p class="m-0 mb-2 text-[0.8rem] font-bold uppercase tracking-[0.09em] text-secondary-dark">Free video lectures</p>
+				<h2 id="learn-ioe" class="mb-4">Learn institutional and organizational economics online</h2>
+				<p class="mb-6 text-lg leading-relaxed">
+					Short lectures by leading scholars on how institutions, organizations and governance shape economic life,
+					grouped by topic and keyword so they can be watched in any order or used in class.
+					Learn IOE is coordinated by the Governance and Regulation Chair at Université Paris-Dauphine - PSL.
+				</p>
+				<div class="flex flex-wrap gap-3">
+					<a href="https://www.learnioe.org/videos" target="_blank" rel="noopener" class="btn btn-secondary no-underline">Browse the lectures<span class="sr-only"> (opens in a new tab)</span></a>
+					<a href="https://www.learnioe.org/topics" target="_blank" rel="noopener" class="btn btn-outline no-underline">Explore the topics<span class="sr-only"> (opens in a new tab)</span></a>
+				</div>
+			</div>
+			<div class="grid grid-cols-2 gap-4">
+				{#each learnShots as shot, i (shot.src)}
+					<a
+						href={shot.href}
+						target="_blank"
+						rel="noopener"
+						class="block overflow-hidden rounded-lg border border-border bg-white no-underline transition-colors hover:border-primary-light {i === 0 ? 'col-span-2' : ''}"
+					>
+						<img src={shot.src} alt={shot.alt} width="1280" height="720" loading="lazy" class="block w-full h-auto" />
+						<span class="sr-only"> (opens in a new tab)</span>
+					</a>
+				{/each}
 			</div>
 		</div>
 	</div>

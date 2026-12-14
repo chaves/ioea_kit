@@ -185,7 +185,9 @@ export const menus = {
     { href: "/archives", label: "Past editions", title: "Past editions" },
     { href: "/videos", label: "Videos", title: "Videos" },
     { href: "/sponsors", label: "Sponsors", title: "Sponsors" },
-  ],
+    // Sister site of the IOE network: free video lectures, opens in a new tab
+    { href: "https://www.learnioe.org/", label: "Learn IOE", title: "Learn IOE: free video lectures in institutional and organizational economics", external: true },
+  ] as Array<{ href: string; label: string; title: string; external?: boolean }>,
   // Pages of the current edition, in the header menu and the edition bar.
   // `requires`: shown only once that part has content (see src/lib/edition.ts).
   currentEdition: [

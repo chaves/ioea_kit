@@ -100,7 +100,7 @@
 						<strong class="text-primary block mb-3 text-lg font-bold">Discover our on-line learning platform on its dedicated website:</strong>
 					</p>
 					<a href="https://www.learnioe.org/" target="_blank" rel="noopener" class="inline-block my-6 transition-all duration-300 hover:opacity-90 no-underline">
-						<img src="/images/logo_learn.svg" alt="IOEA Learn" class="max-w-[200px] w-full h-auto drop-shadow-sm" />
+						<img src="/learnioe/logo.svg" alt="Learn IOE" class="max-w-[200px] w-full h-auto drop-shadow-sm" />
 					</a>
 					<p class="mt-6 mb-0 text-base text-text-light leading-relaxed font-medium italic">
 						Learn everything about institutional and organizational economics!

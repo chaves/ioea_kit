@@ -116,12 +116,14 @@
 							>
 								<a
 									href={item.href}
-									class="flex items-center gap-1.5 px-3 py-2.5 font-semibold text-[0.9375rem] transition-colors duration-200 no-underline {isActive(item.href) ? 'text-primary shadow-[inset_0_-2px_0_var(--color-primary)]' : 'text-text hover:text-primary'}"
+									class="flex items-center gap-1.5 px-2.5 py-2.5 whitespace-nowrap font-semibold text-[0.9375rem] transition-colors duration-200 no-underline {isActive(item.href) ? 'text-primary shadow-[inset_0_-2px_0_var(--color-primary)]' : 'text-text hover:text-primary'}"
 									title={item.title}
 									aria-haspopup={hasSubmenu(item.href) ? 'true' : undefined}
 									aria-expanded={hasSubmenu(item.href) ? activeDropdown === item.href : undefined}
+									{...item.external ? { target: '_blank', rel: 'noopener' } : {}}
 								>
 									{item.label}
+									{#if item.external}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="opacity-60"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span>{/if}
 									{#if hasSubmenu(item.href)}
 										<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 opacity-60 transition-all duration-200 hover:opacity-100 {activeDropdown === item.href ? 'rotate-180' : ''}">
 											<polyline points="6 9 12 15 18 9"></polyline>
@@ -161,6 +163,7 @@
 							<a
 								href={item.href}
 								class="flex-1 block px-4 py-3.5 font-medium rounded-md no-underline {isActive(item.href) ? 'text-primary font-semibold bg-primary-faded' : 'text-text hover:bg-primary-faded hover:text-primary-dark'}"
+								{...item.external ? { target: '_blank', rel: 'noopener' } : {}}
 								onclick={() => {
 									if (!hasSubmenu(item.href)) {
 										mobileMenuOpen = false;
@@ -168,6 +171,7 @@
 								}}
 							>
 								{item.label}
+								{#if item.external}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="opacity-60"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span>{/if}
 							</a>
 							{#if hasSubmenu(item.href)}
 								<button
