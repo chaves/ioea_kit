@@ -40,3 +40,4 @@ static/files/news
 # Mailing list: jobs waiting for Mailjet (server only, holds addresses)
 /.mailing-queue.json
 /.mailing-queue.json.*.tmp
+/.mailing-signups.jsonl

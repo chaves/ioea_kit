@@ -8,11 +8,12 @@
 //   3. the button adds the address to the Mailjet list.
 //
 // Environment: MAILJET_API_KEY, MAILJET_API_SECRET, MAILJET_LIST_ID (read when used);
-// MAILING_QUEUE_FILE (optional): where jobs wait when Mailjet cannot be reached.
+// MAILING_QUEUE_FILE (optional): where jobs wait when Mailjet cannot be reached;
+// MAILING_SIGNUPS_FILE (optional): log of every confirmed sign-up.
 // MAILJET_SANDBOX=1 (tests only): Mailjet checks the confirmation email but does not send it.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { request as httpsRequest } from 'node:https';
 
 export const SITE = {
@@ -43,10 +44,13 @@ function credentials() {
 // key exchange only, and the log says which way worked. If both fail, the caller queues the job
 // (see "Queue" below) instead of showing an error.
 
-/** A network failure (not an answer from Mailjet): worth trying again later. */
+/**
+ * Worth trying again later: a network failure, or an answer that says nothing about the address
+ * (account or key refused, rate limit, Mailjet down).
+ */
 export class MailjetNetworkError extends Error {
 	constructor(path: string, cause: unknown) {
-		super(`Mailjet ${path}: network error`, { cause });
+		super(`Mailjet ${path}: ${cause instanceof Error ? cause.message : 'network error'}`, { cause });
 		this.name = 'MailjetNetworkError';
 	}
 }
@@ -106,8 +110,12 @@ async function mailjet(path: string, payload: unknown): Promise<void> {
 			}
 		}
 	}
-	if (!answer || answer.status < 200 || answer.status >= 300)
-		throw new Error(`Mailjet ${path}: HTTP ${answer?.status} ${answer?.text.slice(0, 300)}`);
+	if (!answer || answer.status < 200 || answer.status >= 300) {
+		const error = new Error(`Mailjet ${path}: HTTP ${answer?.status} ${answer?.text.slice(0, 300)}`);
+		// 400: Mailjet refuses this address or message. Anything else is about Mailjet, not the address
+		if (answer?.status === 400) throw error;
+		throw new MailjetNetworkError(path, error);
+	}
 }
 
 // --- Signed confirmation links ---
@@ -200,14 +208,14 @@ export async function subscribe(email: string, name = ''): Promise<void> {
 //
 // When Mailjet cannot be reached, the visitor is not told to come back later: the job (send the
 // confirmation email, or add the confirmed address to the list) is written to a file and tried
-// again every 10 minutes for 3 days. The file sits next to the site (gitignored), so it survives
-// restarts and deploys; it only holds addresses waiting for Mailjet.
+// again every 10 minutes until it goes through: a sign-up is never dropped for a network problem
+// (only when Mailjet answers and refuses it). The file sits next to the site (gitignored), so it
+// survives restarts and deploys; it only holds addresses waiting for Mailjet.
 
 type Job = { kind: 'confirm' | 'subscribe'; email: string; name: string; queuedAt: number; tries: number };
 
 const QUEUE_FILE = process.env.MAILING_QUEUE_FILE ?? '.mailing-queue.json';
 const RETRY_EVERY_MS = 10 * 60_000;
-const GIVE_UP_AFTER_MS = 3 * 24 * 3600_000;
 
 function readQueue(): Job[] {
 	try {
@@ -238,7 +246,7 @@ const run = (job: Pick<Job, 'kind' | 'email' | 'name'>) =>
 let processing = false;
 
 /** Tries every queued job once. Returns how many are still waiting. */
-export async function processQueue(now = Date.now()): Promise<number> {
+export async function processQueue(): Promise<number> {
 	if (processing) return readQueue().length;
 	processing = true;
 	try {
@@ -254,10 +262,7 @@ export async function processQueue(now = Date.now()): Promise<number> {
 				job.tries++;
 				if (!(e instanceof MailjetNetworkError)) {
 					done.add(job); // Mailjet answered and refused: trying again will not help
-					console.error(`Mailing list: queued "${job.kind}" refused by Mailjet, dropped`, e);
-				} else if (now - job.queuedAt > GIVE_UP_AFTER_MS) {
-					done.add(job);
-					console.error(`Mailing list: queued "${job.kind}" for ${job.email} given up after 3 days`);
+					console.error(`Mailing list: queued "${job.kind}" for ${job.email} refused by Mailjet, dropped`, e);
 				}
 			}
 		}
@@ -299,8 +304,19 @@ export async function requestSubscription(email: string, name: string): Promise<
 	}
 }
 
+// Every confirmed sign-up, one JSON line each: the list can be rebuilt from it whatever happens to
+// Mailjet (and imported into another provider). Server only, gitignored.
+const SIGNUPS_FILE = process.env.MAILING_SIGNUPS_FILE ?? '.mailing-signups.jsonl';
+
 /** Adds the confirmed address to the list now, or queues it if Mailjet cannot be reached. */
 export async function confirmSubscription(email: string, name: string): Promise<'done' | 'queued'> {
+	try {
+		appendFileSync(SIGNUPS_FILE, JSON.stringify({ email, name, site: SITE.name, at: new Date().toISOString() }) + '\n', {
+			mode: 0o600
+		});
+	} catch (e) {
+		console.error('Mailing list: could not record the sign-up in', SIGNUPS_FILE, e);
+	}
 	try {
 		await subscribe(email, name);
 		return 'done';
