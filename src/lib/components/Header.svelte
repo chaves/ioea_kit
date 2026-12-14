@@ -67,8 +67,9 @@
 		<div class="container">
 			<div class="flex items-center justify-between">
 				<!-- Logo -->
-				<a href="/" class="block" title="Home Page">
-					<img src="/site-logo.png" alt="IOEA Logo" class="h-[90px] w-auto max-w-none" />
+				<!-- Vector logo, redrawn from the 2024 brochure; the box keeps the header at 127px -->
+				<a href="/" class="flex items-center h-[90px]" title="Home Page">
+					<img src="/ioea-logo.svg" alt="IOEA - Institutional and Organizational Economics Academy" width="306" height="90" class="h-[72px] w-auto max-w-none" />
 				</a>
 
 				<!-- Mobile menu button -->
