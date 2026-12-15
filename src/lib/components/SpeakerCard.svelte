@@ -10,15 +10,13 @@
 		title?: string | null;
 		abstract?: string | null;
 		link?: string | null;
-		/** Speaker's personal page, shown as a "Website" link (full card only) */
-		website?: string | null;
 		/** One block (photo, name, institution, title): for lists such as the edition overview */
 		compact?: boolean;
 		/** Centred card with a large photo: for the edition overview grid */
 		portrait?: boolean;
 	}
 
-	let { href, firstName, lastName, institution, photo, title, abstract, link, website, compact = false, portrait = false }: Props = $props();
+	let { href, firstName, lastName, institution, photo, title, abstract, link, compact = false, portrait = false }: Props = $props();
 
 	const PLACEHOLDER = '/images/placeholder-person.jpg';
 	const name = $derived(`${firstName} ${lastName}`.trim());
@@ -75,9 +73,7 @@
 	</div>
 </a>
 {:else}
-<!-- The title link is stretched over the whole card (after:inset-0); the Website and
-     materials links sit above it, so no link is nested in another -->
-<div class="relative group h-full">
+<a {href} class="no-underline text-inherit block group h-full">
 	<div class="bg-white rounded-lg border border-border flex gap-5 items-start px-5 py-5 h-full transition-colors duration-200 group-hover:border-primary-light">
 		<img
 			src={photo ? `/images/lec/${photo}` : PLACEHOLDER}
@@ -94,39 +90,28 @@
 			{#if institution}
 				<p class="m-0 mt-0.5 text-base text-text-light leading-snug">{institution}</p>
 			{/if}
-			{#if website}
-				<a
-					href={website}
-					target="_blank"
-					rel="noopener"
-					class="relative z-10 inline-flex items-center gap-1 mt-1 text-[0.9375rem] font-semibold text-secondary-dark no-underline hover:underline"
-				>
-					Website
-					<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
-					<span class="sr-only">of {name} (opens in a new tab)</span>
-				</a>
+			{#if title}
+				<p class="m-0 mt-2.5 font-serif text-[1.15rem] leading-snug text-primary group-hover:text-primary-dark group-hover:underline decoration-1 underline-offset-4">{title}</p>
+			{:else}
+				<p class="m-0 mt-2.5 font-serif text-[1.15rem] italic text-text-muted">Title to be announced</p>
 			{/if}
-			<a {href} class="block no-underline text-inherit after:absolute after:inset-0 after:content-[''] after:rounded-lg">
-				{#if title}
-					<p class="m-0 mt-2.5 font-serif text-[1.15rem] leading-snug text-primary group-hover:text-primary-dark group-hover:underline decoration-1 underline-offset-4">{title}</p>
-				{:else}
-					<p class="m-0 mt-2.5 font-serif text-[1.15rem] italic text-text-muted">Title to be announced</p>
-				{/if}
-			</a>
 			{#if abstract}
 				<div class="m-0 mt-3 text-base leading-relaxed text-text line-clamp-5">{@html abstract}</div>
 			{/if}
 			{#if link}
-				<a
-					href={link}
-					target="_blank"
-					rel="noopener"
-					class="relative z-10 inline-block mt-2 text-secondary-dark font-semibold text-[0.9375rem] no-underline hover:underline"
+				<button
+					type="button"
+					onclick={(e) => {
+						e.stopPropagation();
+						e.preventDefault();
+						if (link) window.open(link, '_blank', 'noopener');
+					}}
+					class="mt-2 bg-transparent border-0 p-0 text-secondary-dark font-semibold text-[0.9375rem] cursor-pointer font-inherit hover:underline"
 				>
 					View materials →
-				</a>
+				</button>
 			{/if}
 		</div>
 	</div>
-</div>
+</a>
 {/if}
