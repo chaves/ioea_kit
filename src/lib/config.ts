@@ -35,6 +35,10 @@ export const config = {
     heroImage: "gerzensee-2",
     aboutImage: "gerzensee-1",
     photoCredit: "Eric Brousseau",
+    // Venue websites, linked from the practical information page
+    website: "https://www.szgerzensee.ch/",
+    locationPage: "https://www.szgerzensee.ch/about/location",
+    hotelWebsite: "https://en.hotelschlossgerzensee.com/",
   },
 
   // Emails
@@ -122,12 +126,12 @@ export const config = {
     // Image filename (generated from PDF or manually created)
     imageName: `graphiques/IOEAProgramme2027.webp`,
   },
-  // Financial information for the current session. Free text shown as is
-  // (e.g. "600 €" or "CHF 600"); empty = not announced yet, shown as "To be announced".
+  // Financial information for the current session. Since 2027 a single all-inclusive
+  // registration fee (decided 15 Dec 2026). Free text shown as is; empty registration =
+  // not announced yet, shown as "To be announced".
   prices: {
-    registration: "",
-    accommodation: "",
-    meals: "",
+    registration: "1,200 €",
+    includes: "accommodation and all meals at the Study Center",
   },
 } as const;
 

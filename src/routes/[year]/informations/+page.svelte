@@ -19,12 +19,6 @@
 		{ file: 'gerzensee-4', alt: 'View over the Study Center grounds towards the Alps' }
 	];
 
-	// Free text from the config; an empty value is shown as "To be announced"
-	const costs: { label: string; value: string }[] = [
-		{ label: 'Registration fees', value: config.prices.registration },
-		{ label: 'Accommodation', value: config.prices.accommodation },
-		{ label: 'Meals', value: config.prices.meals }
-	];
 </script>
 
 <SEO
@@ -67,19 +61,38 @@
 
 				<div class="mb-12">
 					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Financial information</h2>
-					<ul class="list-none p-0 m-0 space-y-8">
-						{#each costs as cost (cost.label)}
-							<li class="leading-relaxed text-base sm:text-[1.05rem] text-text">
-								<strong class="text-lg font-bold text-primary block mb-2">{cost.label}</strong>
-								{cost.value || 'To be announced.'}
-							</li>
-						{/each}
-					</ul>
+					<p class="leading-relaxed mb-0 text-base sm:text-[1.05rem] text-text">
+						<strong class="text-lg font-bold text-primary block mb-2">Registration fee</strong>
+						{#if config.prices.registration}
+							<strong class="font-bold">{config.prices.registration}</strong>, everything included:
+							{config.prices.includes}.
+						{:else}
+							To be announced.
+						{/if}
+					</p>
 					<p class="mt-8 text-base text-text-light">
-						Travel and accommodation details will be published on this page.
-						<a href="/community/join" class="text-link">Join our mailing list</a> to be notified.
 						Other questions: see the <a href="/faq" class="text-link">FAQ</a>.
 					</p>
+				</div>
+
+				<div class="mb-12">
+					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Travel and accommodation</h2>
+					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
+						Participants stay and have their meals on site, at the {config.venue.name}.
+					</p>
+					<ul class="list-disc pl-6 m-0 space-y-3 text-base sm:text-[1.05rem] text-text">
+						<li>
+							<a href={config.venue.locationPage} target="_blank" rel="noopener noreferrer" class="text-link font-medium">How to get to the Study Center</a>
+							(airports, train, bus and car)
+						</li>
+						<li>
+							<a href={config.venue.website} target="_blank" rel="noopener noreferrer" class="text-link font-medium">Study Center Gerzensee website</a>
+						</li>
+						<li>
+							<a href={config.venue.hotelWebsite} target="_blank" rel="noopener noreferrer" class="text-link font-medium">Hotel Schloss Gerzensee</a>
+							(rooms and restaurant)
+						</li>
+					</ul>
 				</div>
 				<div class="mb-12">
 					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Contact Information</h2>

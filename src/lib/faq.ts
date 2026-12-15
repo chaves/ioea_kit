@@ -50,7 +50,7 @@ export function faqItems(origin = ''): FaqItem[] {
 		},
 		{
 			question: 'How much does it cost?',
-			answer: `Registration fees: ${tba(prices.registration)}. Accommodation: ${tba(prices.accommodation)}. Meals: ${tba(prices.meals)}. Details are published on the ${link(`/${y}/informations`, 'practical information')} page.`
+			answer: `Registration fee: ${prices.registration ? `${prices.registration}, everything included (${prices.includes})` : 'to be announced'}. Details are published on the ${link(`/${y}/informations`, 'practical information')} page.`
 		},
 		{
 			question: 'Where can I watch past lectures?',
