@@ -20,6 +20,13 @@
 	let innerHeight = $state(800);
 	const showTop = $derived(scrollY > innerHeight * 2);
 
+	// Admin and student portals have their own fixed sidebar: no public header/footer there
+	// (it hid the top of the sidebar). Standalone auth pages (login, passwords) keep them.
+	const standalonePaths = ['/auth/login', '/auth/forgot-password', '/auth/reset-password', '/auth/change-password', '/auth/verify-email'];
+	const isPortal = $derived(
+		/^\/(auth|students|program-admin)(\/|$)/.test(page.url.pathname) && !standalonePaths.includes(page.url.pathname)
+	);
+
 	// Same rule as hooks.server.ts, kept in step on client-side navigation
 	$effect(() => {
 		const isPublic = !/^\/(auth|students|program-admin)(\/|$)/.test(page.url.pathname);
@@ -35,13 +42,17 @@
 </svelte:head>
 
 <div class="app">
-	<Header />
+	{#if !isPortal}
+		<Header />
+	{/if}
 
 	<main>
 		{@render children()}
 	</main>
 
-	<Footer />
+	{#if !isPortal}
+		<Footer />
+	{/if}
 </div>
 
 <svelte:window bind:scrollY bind:innerHeight />

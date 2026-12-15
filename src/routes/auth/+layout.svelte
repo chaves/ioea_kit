@@ -59,10 +59,10 @@
 				<span class="bg-secondary px-3 py-1 rounded-full text-xs font-semibold uppercase">Auth</span>
 			</div>
 
-			<nav class="flex-1 pt-8 pb-6 overflow-visible">
+			<nav class="flex-1 min-h-0 pt-5 pb-4 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]">
 				{#if data.session?.roles?.includes('admin')}
 					<div class="px-6 pb-2 pt-1 text-xs uppercase tracking-wider text-white/40 font-semibold">Admin</div>
-					<a href="/auth/manager/users" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/manager/users' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/users" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/manager/users' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
 							<circle cx="9" cy="7" r="4"></circle>
@@ -71,7 +71,7 @@
 						</svg>
 						Users
 					</a>
-					<a href="/auth/manager/provision-students" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/manager/provision-students' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/provision-students" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/manager/provision-students' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
 							<circle cx="12" cy="7" r="4"></circle>
@@ -79,7 +79,7 @@
 						</svg>
 						Provision Students
 					</a>
-					<a href="/auth/manager/news" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/news') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/news" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/news') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
 							<path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"></path>
@@ -88,14 +88,14 @@
 					</a>
 				{/if}
 				{#if data.session?.roles?.includes('admin') || data.session?.roles?.includes('program-admin')}
-					<a href="/auth/submissions" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/submissions' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/submissions" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/submissions' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0">
 							<path d="M9 11l3 3L22 4"></path>
 							<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
 						</svg>
 						Submissions
 					</a>
-					<a href="/auth/students-validation" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/students-validation' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/students-validation" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/students-validation' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0">
 							<path d="M9 11l3 3L22 4"></path>
 							<circle cx="12" cy="7" r="4"></circle>
@@ -106,7 +106,7 @@
 				{/if}
 				{#if data.session?.roles?.includes('superadmin')}
 					<div class="px-6 pb-2 pt-6 text-xs uppercase tracking-wider text-white/40 font-semibold">Program</div>
-					<a href="/auth/manager/presentations" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/presentations') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/presentations" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/presentations') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<rect x="2" y="3" width="20" height="14" rx="2"></rect>
 							<line x1="8" y1="21" x2="16" y2="21"></line>
@@ -114,20 +114,20 @@
 						</svg>
 						Presentations
 					</a>
-					<a href="/auth/manager/authors" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/authors') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/authors" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/authors') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<circle cx="12" cy="8" r="4"></circle>
 							<path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
 						</svg>
 						Authors
 					</a>
-					<a href="/auth/manager/themes" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/themes') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/themes" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/themes') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="M4 6h16M4 12h16M4 18h10"></path>
 						</svg>
 						Themes
 					</a>
-					<a href="/auth/manager/chairs" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/chairs') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/manager/chairs" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname.startsWith('/auth/manager/chairs') ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
 							<circle cx="9" cy="7" r="4"></circle>
@@ -139,7 +139,7 @@
 				{/if}
 				{#if data.session?.roles?.includes('student') && !data.session?.roles?.includes('admin') && !data.session?.roles?.includes('program-admin')}
 					<div class="px-6 pb-2 pt-1 text-xs uppercase tracking-wider text-white/40 font-semibold">Student</div>
-					<a href="/auth/student" class="flex items-center gap-3 px-6 py-3.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/student' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
+					<a href="/auth/student" class="flex items-center gap-3 px-6 py-2.5 text-white/80 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white {page.url.pathname === '/auth/student' ? 'bg-white/15 text-white border-l-[3px] border-secondary' : ''}">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
 							<circle cx="12" cy="7" r="4"></circle>
