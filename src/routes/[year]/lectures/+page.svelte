@@ -78,6 +78,7 @@
 											title={lecture.title}
 											abstract={lecture.abstract}
 											link={lecture.link}
+											website={lecture.author.website}
 										/>
 									{/each}
 								</div>

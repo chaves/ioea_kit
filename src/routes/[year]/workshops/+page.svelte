@@ -78,6 +78,7 @@
 											title={workshop.title}
 											abstract={workshop.abstract}
 											link={workshop.link}
+											website={workshop.author.website}
 										/>
 									{/each}
 								</div>
