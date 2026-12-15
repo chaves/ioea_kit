@@ -41,8 +41,8 @@ export const coordinators: Coordinator[] = [
     photo: "/images/organizers/Justine.jpg",
   },
   {
-    name: "Bruno Chaves",
+    name: "Bruno Chaves Ferreira",
     years: "from 2002",
-    photo: "/images/organizers/bruno.jpg",
+    photo: "/images/organizers/bruno-chaves-ferreira.jpg",
   },
 ];
