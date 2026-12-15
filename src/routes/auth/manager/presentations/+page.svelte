@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
-	import { marked } from 'marked';
 	import { config } from '#lib/config.js';
+	import { page } from '$app/state';
+	import { fileName, lienType, resolvedLien as resolveLien, themeKind, themeTitle, themeYear } from '#lib/presentations.js';
 
 	interface Presentation {
 		id: number;
@@ -19,6 +20,7 @@
 		prenom: string;
 		nom: string;
 		instit: string;
+		home?: string | null;
 	}
 
 	interface Theme {
@@ -44,74 +46,19 @@
 
 	let { data, form }: Props = $props();
 
-	let showCreateForm = $state(false);
-	let editingId = $state<number | null>(null);
-	let editingData = $state<Presentation | null>(null);
-	let previewCreate = $state(false);
-	let createResume = $state('');
-	let previewEdit = $state(false);
 
 	// Upload state per presentation id
 	let uploading = $state<Record<number, boolean>>({});
 	let uploadError = $state<Record<number, string>>({});
-
-	function authorLabel(a: Author) {
-		return `${a.prenom} ${a.nom}${a.instit ? ` — ${a.instit}` : ''}`;
-	}
 
 	function authorName(id: number) {
 		const a = data.authors.find((a) => a.id === id);
 		return a ? `${a.prenom} ${a.nom}` : '—';
 	}
 
-	function startEdit(p: Presentation) {
-		editingId = p.id;
-		editingData = { ...p };
-	}
-
-	function cancelEdit() {
-		editingId = null;
-		editingData = null;
-	}
-
-	function themeYear(t: Theme | undefined): number {
-		if (!t?.date_new) return 0;
-		return new Date(t.date_new).getFullYear();
-	}
-
-	function lienType(lien: string): 'managed' | 'external' | 'legacy' | 'empty' {
-		if (!lien) return 'empty';
-		if (lien.startsWith('/slides/')) return 'managed';
-		if (lien.includes('http')) return 'external';
-		return 'legacy';
-	}
-
 	function resolvedLien(p: Presentation): string {
-		// Same logic as public site for legacy files (bare filename → /pdf/textes_{year}/filename)
-		if (!p.lien) return '';
-		if (p.lien.startsWith('/') || p.lien.includes('http')) return p.lien;
 		const themeById = new Map(data.themes.map((t) => [t.id, t]));
-		const year = themeYear(themeById.get(p.id_themes));
-		return `/pdf/textes_${year}/${p.lien}`;
-	}
-
-	function fileName(lien: string): string {
-		const last = lien.split('/').filter(Boolean).pop() ?? lien;
-		try {
-			return decodeURIComponent(last);
-		} catch {
-			return last;
-		}
-	}
-
-	// Workshop sessions were often stored without a name: show their type and date instead
-	function themeTitle(t: Theme | undefined): string {
-		if (t?.theme?.trim()) return t.theme;
-		if (!t) return 'No theme';
-		const date = t.date_new
-			? new Date(t.date_new).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-			: '';
-		return `Untitled ${t.lecwp === 'lectures' ? 'lecture' : 'workshop'} session${date ? ` — ${date}` : ''}`;
+		return resolveLien(p.lien, themeYear(themeById.get(p.id_themes)));
 	}
 
 	async function handleFileSelect(p: Presentation, input: HTMLInputElement) {
@@ -188,11 +135,12 @@
 <div class="admin-page">
 	<header class="auth-header">
 		<h1>Presentations</h1>
-		<button type="button" class="btn btn-primary" onclick={() => (showCreateForm = !showCreateForm)}>
-			{showCreateForm ? 'Cancel' : '+ New Presentation'}
-		</button>
+		<a href="/auth/manager/presentations/new" class="btn btn-primary">+ New presentation</a>
 	</header>
 
+	{#if page.url.searchParams.has('deleted')}
+		<div class="alert alert-success">Presentation deleted.</div>
+	{/if}
 	{#if form?.message}
 		<div class="alert {form.success ? 'alert-success' : 'alert-error'}">
 			{form.message}
@@ -218,81 +166,6 @@
 		</div>
 	</div>
 
-	<!-- Create form -->
-	{#if showCreateForm}
-		<div class="form-card">
-			<h2>New Presentation</h2>
-			<form
-				method="POST"
-				action="?/create"
-				use:enhance={() => {
-					return async ({ update }) => {
-						await update();
-						if (form?.success && form?.action === 'create') showCreateForm = false;
-					};
-				}}
-			>
-				<div class="form-row">
-					<div class="form-group">
-						<label for="c-titre" class="form-label">Title *</label>
-						<input id="c-titre" type="text" name="titre" class="form-input" required />
-					</div>
-					<div class="form-group">
-						<label for="c-lien" class="form-label">Link (URL)</label>
-						<input id="c-lien" type="text" name="lien" class="form-input" placeholder="https://..." />
-					</div>
-				</div>
-
-				<div class="form-row">
-					<div class="form-group">
-						<label for="c-auteur" class="form-label">Author</label>
-						<select id="c-auteur" name="id_auteur" class="form-input">
-							<option value="0">— No author —</option>
-							{#each data.authors as a}
-								<option value={a.id}>{authorLabel(a)}</option>
-							{/each}
-						</select>
-					</div>
-					<div class="form-group">
-						<label for="c-theme" class="form-label">Theme</label>
-						<select id="c-theme" name="id_themes" class="form-input">
-							<option value="0">— No theme —</option>
-							{#each data.themes as t}
-								<option value={t.id}>{t.theme}</option>
-							{/each}
-						</select>
-					</div>
-				</div>
-
-				<div class="form-group">
-					<label for="c-rang" class="form-label">Order (rang)</label>
-					<input id="c-rang" type="number" name="rang" class="form-input form-input-sm" value="1" min="1" />
-				</div>
-
-				<div class="form-group">
-					<div class="md-label-row">
-						<label for="c-resume" class="form-label">Abstract</label>
-						<button type="button" class="md-toggle" onclick={() => (previewCreate = !previewCreate)}>
-							{previewCreate ? 'Edit' : 'Preview'}
-						</button>
-					</div>
-					{#if previewCreate}
-						<div class="md-preview">{@html marked.parse(createResume)}</div>
-					{:else}
-						<textarea id="c-resume" name="resume" class="form-input" rows="5"
-							bind:value={createResume}></textarea>
-					{/if}
-					{#if previewCreate}
-						<!-- Keep the value in a hidden field when previewing -->
-						<input type="hidden" name="resume" value={createResume} />
-					{/if}
-				</div>
-
-				<button type="submit" class="btn btn-primary">Create</button>
-			</form>
-		</div>
-	{/if}
-
 	<!-- Presentations grouped by theme -->
 	{#if data.presentations.length === 0}
 		<p class="empty-state">No presentations yet.</p>
@@ -312,6 +185,9 @@
 								<span class="type-tag">{group.theme.lecwp === 'lectures' ? 'Lecture' : 'Workshop'}</span>
 							{/if}
 							{themeTitle(group.theme)}
+							{#if group.theme}
+								<a href="/auth/manager/presentations/new?theme={group.theme.id}" class="add-link">+ Add a presentation</a>
+							{/if}
 						</h3>
 
 				<div class="table-container">
@@ -338,120 +214,10 @@
 							{#each group.items as p}
 								{@const type = lienType(p.lien)}
 								{@const href = resolvedLien(p)}
-								{#if editingId === p.id && editingData}
-									<tr class="editing-row">
-										<td colspan="6">
-											<form
-												method="POST"
-												action="?/update"
-												use:enhance={() => {
-													return async ({ update }) => {
-														await update();
-														if (form?.success && form?.action === 'update') cancelEdit();
-													};
-												}}
-											>
-												<input type="hidden" name="id" value={p.id} />
-												<div class="edit-form">
-													<div class="form-row">
-														<div class="form-group">
-															<label for={`e-titre-${p.id}`} class="form-label">Title *</label>
-															<input
-																id={`e-titre-${p.id}`}
-																type="text"
-																name="titre"
-																class="form-input"
-																value={editingData.titre}
-																required
-															/>
-														</div>
-														<div class="form-group">
-															<label for={`e-lien-${p.id}`} class="form-label">Link</label>
-															<input
-																id={`e-lien-${p.id}`}
-																type="text"
-																name="lien"
-																class="form-input"
-																value={editingData.lien}
-															/>
-														</div>
-													</div>
-
-													<div class="form-row">
-														<div class="form-group">
-															<label for={`e-auteur-${p.id}`} class="form-label">Author</label>
-															<select id={`e-auteur-${p.id}`} name="id_auteur" class="form-input">
-																<option value="0">— No author —</option>
-																{#each data.authors as a}
-																	<option value={a.id} selected={a.id === editingData.id_auteur}
-																		>{authorLabel(a)}</option
-																	>
-																{/each}
-															</select>
-														</div>
-														<div class="form-group">
-															<label for={`e-theme-${p.id}`} class="form-label">Theme</label>
-															<select id={`e-theme-${p.id}`} name="id_themes" class="form-input">
-																<option value="0">— No theme —</option>
-																{#each data.themes as t}
-																	<option value={t.id} selected={t.id === editingData.id_themes}
-																		>{t.theme}</option
-																	>
-																{/each}
-															</select>
-														</div>
-													</div>
-
-													<div class="form-group">
-														<label for={`e-rang-${p.id}`} class="form-label">Order (rang)</label>
-														<input
-															id={`e-rang-${p.id}`}
-															type="number"
-															name="rang"
-															class="form-input form-input-sm"
-															value={editingData.rang}
-															min="1"
-														/>
-													</div>
-
-													<div class="form-group">
-														<div class="md-label-row">
-															<label for={`e-resume-${p.id}`} class="form-label">Abstract</label>
-															<button type="button" class="md-toggle" onclick={() => (previewEdit = !previewEdit)}>
-																{previewEdit ? 'Edit' : 'Preview'}
-															</button>
-														</div>
-														{#if previewEdit}
-															<div class="md-preview">{@html marked.parse(editingData.resume)}</div>
-															<input type="hidden" name="resume" value={editingData.resume} />
-														{:else}
-															<textarea
-																id={`e-resume-${p.id}`}
-																name="resume"
-																class="form-input"
-																rows="5"
-																bind:value={editingData.resume}
-															></textarea>
-														{/if}
-													</div>
-
-													<div class="edit-actions">
-														<button type="submit" class="btn btn-primary btn-sm">Save</button>
-														<button
-															type="button"
-															class="btn btn-secondary btn-sm"
-															onclick={cancelEdit}>Cancel</button
-														>
-													</div>
-												</div>
-											</form>
-										</td>
-									</tr>
-								{:else}
 									<tr>
 										<td class="text-muted">{p.id}</td>
 										<td class="font-medium">
-											{#if p.titre?.trim()}{p.titre}{:else}<span class="text-muted untitled">Untitled</span>{/if}
+											<a href="/auth/manager/presentations/{p.id}" class="title-link">{#if p.titre?.trim()}{p.titre}{:else}<span class="text-muted untitled">Untitled</span>{/if}</a>
 										</td>
 										<td>{authorName(p.id_auteur)}</td>
 										<td>{p.rang}</td>
@@ -498,11 +264,7 @@
 										</td>
 										<td>
 											<div class="action-buttons">
-												<button
-													type="button"
-													class="btn btn-secondary btn-sm"
-													onclick={() => startEdit(p)}>Edit</button
-												>
+												<a href="/auth/manager/presentations/{p.id}" class="btn btn-secondary btn-sm">Edit</a>
 												<form
 													method="POST"
 													action="?/delete"
@@ -517,7 +279,6 @@
 											</div>
 										</td>
 									</tr>
-								{/if}
 							{/each}
 						</tbody>
 					</table>
@@ -571,33 +332,6 @@
 	.stat-label {
 		font-size: 0.85rem;
 		color: var(--color-text-light);
-	}
-
-	.form-card {
-		background: white;
-		border: 1px solid var(--color-border);
-		border-radius: 0.5rem;
-		padding: 1.5rem;
-		margin-bottom: 2rem;
-	}
-
-	.form-card h2 {
-		margin: 0 0 1.5rem;
-		font-size: 1.25rem;
-	}
-
-	.form-row {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1rem;
-	}
-
-	.form-group {
-		margin-bottom: 1rem;
-	}
-
-	.form-input-sm {
-		max-width: 120px;
 	}
 
 	.year-section {
@@ -718,6 +452,30 @@
 	.data-table td {
 		vertical-align: middle;
 		overflow-wrap: anywhere;
+	}
+
+	.title-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.title-link:hover {
+		color: var(--color-primary);
+		text-decoration: underline;
+	}
+
+	.add-link {
+		margin-left: 0.75rem;
+		font-family: 'Source Sans 3', system-ui, sans-serif;
+		font-style: normal;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--color-secondary, #5a9fa2);
+		text-decoration: none;
+	}
+
+	.add-link:hover {
+		text-decoration: underline;
 	}
 
 	.untitled {
@@ -861,63 +619,7 @@
 		background: #fecaca;
 	}
 
-	.editing-row {
-		background: #f8fafc;
-	}
 
-	.editing-row td {
-		padding: 1.5rem;
-	}
-
-	.edit-form {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
-
-	.edit-actions {
-		display: flex;
-		gap: 0.5rem;
-		margin-top: 0.5rem;
-	}
-
-	.md-label-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 0.25rem;
-	}
-
-	.md-toggle {
-		font-size: 0.75rem;
-		padding: 0.15rem 0.6rem;
-		background: var(--color-bg-alt);
-		border: 1px solid var(--color-border);
-		border-radius: 0.25rem;
-		cursor: pointer;
-		color: var(--color-primary);
-		transition: all 0.2s;
-	}
-
-	.md-toggle:hover { background: var(--color-border); }
-
-	.md-preview {
-		min-height: 120px;
-		padding: 0.75rem;
-		border: 1px solid var(--color-border);
-		border-radius: 0.375rem;
-		background: var(--color-bg-alt);
-		font-size: 0.9rem;
-		line-height: 1.6;
-	}
-
-	.md-preview :global(p) { margin: 0 0 0.75rem; }
-	.md-preview :global(p:last-child) { margin-bottom: 0; }
-	.md-preview :global(strong) { font-weight: 600; }
-	.md-preview :global(em) { font-style: italic; }
-	.md-preview :global(ul), .md-preview :global(ol) { padding-left: 1.5rem; margin: 0 0 0.75rem; }
-	.md-preview :global(li) { margin-bottom: 0.25rem; }
-	.md-preview :global(a) { color: var(--color-primary); }
 
 	.empty-state {
 		color: var(--color-text-light);
@@ -944,10 +646,6 @@
 	}
 
 	@media (max-width: 767px) {
-		.form-row {
-			grid-template-columns: 1fr;
-		}
-
 		.table-container {
 			overflow-x: auto;
 		}
