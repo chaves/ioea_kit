@@ -166,10 +166,8 @@
 							<td>
 								<div class="action-buttons">
 									<button type="button" class="btn btn-secondary btn-sm" onclick={() => startEdit(t)}>Edit</button>
-									<form method="POST" action="?/delete" use:enhance={() => {
-										return async ({ update }) => {
-											if (confirm(`Delete theme "${t.theme}"?`)) await update();
-										};
+									<form method="POST" action="?/delete" use:enhance={({ cancel }) => {
+										if (!confirm(`Delete theme "${t.theme}"?`)) cancel();
 									}} class="inline-form">
 										<input type="hidden" name="id" value={t.id} />
 										<button type="submit" class="btn btn-danger btn-sm" disabled={t.presentationCount > 0} title={t.presentationCount > 0 ? `${t.presentationCount} presentation(s) use this theme` : ''}>

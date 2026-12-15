@@ -24,6 +24,7 @@
 	interface Theme {
 		id: number;
 		theme: string;
+		lecwp?: string | null;
 		date_new: Date | string;
 	}
 
@@ -94,6 +95,25 @@
 		return `/pdf/textes_${year}/${p.lien}`;
 	}
 
+	function fileName(lien: string): string {
+		const last = lien.split('/').filter(Boolean).pop() ?? lien;
+		try {
+			return decodeURIComponent(last);
+		} catch {
+			return last;
+		}
+	}
+
+	// Workshop sessions were often stored without a name: show their type and date instead
+	function themeTitle(t: Theme | undefined): string {
+		if (t?.theme?.trim()) return t.theme;
+		if (!t) return 'No theme';
+		const date = t.date_new
+			? new Date(t.date_new).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+			: '';
+		return `Untitled ${t.lecwp === 'lectures' ? 'lecture' : 'workshop'} session${date ? ` — ${date}` : ''}`;
+	}
+
 	async function handleFileSelect(p: Presentation, input: HTMLInputElement) {
 		const file = input.files?.[0];
 		if (!file) return;
@@ -154,10 +174,10 @@
 
 		return [...yearMap.entries()]
 			.sort(([a], [b]) => b - a)
-			.map(([year, themeMap]) => ({
-				year,
-				themes: [...themeMap.values()].sort((a, b) => (a.theme?.id ?? 0) - (b.theme?.id ?? 0)),
-			}));
+			.map(([year, themeMap]) => {
+				const themes = [...themeMap.values()].sort((a, b) => (a.theme?.id ?? 0) - (b.theme?.id ?? 0));
+				return { year, themes, count: themes.reduce((n, g) => n + g.items.length, 0) };
+			});
 	});
 </script>
 
@@ -277,24 +297,41 @@
 	{#if data.presentations.length === 0}
 		<p class="empty-state">No presentations yet.</p>
 	{:else}
-		{#each byYear() as { year, themes }}
-			<section class="year-section">
-				<h2 class="year-heading">{year > 0 ? year : 'Unknown year'}</h2>
+		{#each byYear() as { year, themes, count }, yi (year)}
+			<details class="year-section" open={yi === 0}>
+				<summary class="year-heading">
+					<svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+					{year > 0 ? year : 'Unknown year'}
+					<span class="year-count">{count} presentation{count !== 1 ? 's' : ''}</span>
+				</summary>
 
 				{#each themes as group}
 					<div class="theme-block">
-						<h3 class="theme-heading">{group.theme?.theme ?? `Theme #${group.theme?.id}`}</h3>
+						<h3 class="theme-heading" class:untitled={!group.theme?.theme?.trim()}>
+							{#if group.theme?.lecwp}
+								<span class="type-tag">{group.theme.lecwp === 'lectures' ? 'Lecture' : 'Workshop'}</span>
+							{/if}
+							{themeTitle(group.theme)}
+						</h3>
 
 				<div class="table-container">
 					<table class="data-table">
+						<colgroup>
+							<col class="c-id" />
+							<col />
+							<col class="c-author" />
+							<col class="c-rang" />
+							<col class="c-file" />
+							<col class="c-actions" />
+						</colgroup>
 						<thead>
 							<tr>
 								<th>#</th>
 								<th>Title</th>
 								<th>Author</th>
-								<th>Rang</th>
-								<th>Link</th>
-								<th>Actions</th>
+								<th>Order</th>
+								<th>File</th>
+								<th><span class="sr-only">Actions</span></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -413,60 +450,50 @@
 								{:else}
 									<tr>
 										<td class="text-muted">{p.id}</td>
-										<td class="font-medium">{p.titre}</td>
+										<td class="font-medium">
+											{#if p.titre?.trim()}{p.titre}{:else}<span class="text-muted untitled">Untitled</span>{/if}
+										</td>
 										<td>{authorName(p.id_auteur)}</td>
 										<td>{p.rang}</td>
 										<td class="file-cell">
-											{#if type === 'managed'}
-												<span class="file-badge badge-managed">Managed</span>
-												<a href={href} target="_blank" rel="noopener noreferrer" class="link-sm">View</a>
-											{:else if type === 'external'}
-												<span class="file-badge badge-external">External URL</span>
-												<a href={href} target="_blank" rel="noopener noreferrer" class="link-sm">View</a>
-											{:else if type === 'legacy'}
-												<span class="file-badge badge-legacy">Legacy</span>
-												<a href={href} target="_blank" rel="noopener noreferrer" class="link-sm">View</a>
-											{:else}
-												<span class="text-muted">No file</span>
-											{/if}
-
+											<div class="file-line">
+												{#if href}
+													<a href={href} target="_blank" rel="noopener noreferrer" class="file-link" title={p.lien}>
+														<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+														<span class="file-name">{type === 'external' ? 'External link' : fileName(p.lien)}</span>
+													</a>
+												{:else}
+													<span class="text-muted">No file</span>
+												{/if}
+											</div>
+											<div class="file-actions">
+												<label class="link-btn" class:loading={uploading[p.id]}>
+													{uploading[p.id] ? 'Uploading…' : href ? 'Replace' : 'Upload'}
+													<input
+														type="file"
+														accept=".pdf,.ppt,.pptx"
+														class="hidden-input"
+														disabled={uploading[p.id]}
+														onchange={(e) => handleFileSelect(p, e.currentTarget as HTMLInputElement)}
+													/>
+												</label>
+												{#if type === 'managed'}
+													<form
+														method="POST"
+														action="?/deleteFile"
+														use:enhance={({ cancel }) => {
+															if (!confirm(`Remove the file of "${p.titre}"?`)) cancel();
+														}}
+														class="inline-form"
+													>
+														<input type="hidden" name="id" value={p.id} />
+														<input type="hidden" name="lien" value={p.lien} />
+														<button type="submit" class="link-btn link-danger">Remove</button>
+													</form>
+												{/if}
+											</div>
 											{#if uploadError[p.id]}
 												<span class="upload-error">{uploadError[p.id]}</span>
-											{/if}
-
-											<!-- Hidden file input -->
-											<label class="btn btn-upload btn-sm" class:loading={uploading[p.id]}>
-												{#if uploading[p.id]}
-													Uploading…
-												{:else if type === 'managed' || type === 'legacy' || type === 'external'}
-													Replace
-												{:else}
-													Upload
-												{/if}
-												<input
-													type="file"
-													accept=".pdf,.ppt,.pptx"
-													class="hidden-input"
-													disabled={uploading[p.id]}
-													onchange={(e) => handleFileSelect(p, e.currentTarget as HTMLInputElement)}
-												/>
-											</label>
-
-											{#if type === 'managed'}
-												<form
-													method="POST"
-													action="?/deleteFile"
-													use:enhance={() => {
-														return async ({ update }) => {
-															if (confirm('Remove this file?')) await update();
-														};
-													}}
-													class="inline-form"
-												>
-													<input type="hidden" name="id" value={p.id} />
-													<input type="hidden" name="lien" value={p.lien} />
-													<button type="submit" class="btn btn-danger btn-sm">Remove</button>
-												</form>
 											{/if}
 										</td>
 										<td>
@@ -479,10 +506,8 @@
 												<form
 													method="POST"
 													action="?/delete"
-													use:enhance={() => {
-														return async ({ update }) => {
-															if (confirm(`Delete "${p.titre}"?`)) await update();
-														};
+													use:enhance={({ cancel }) => {
+														if (!confirm(`Delete "${p.titre || 'this presentation'}"?`)) cancel();
 													}}
 													class="inline-form"
 												>
@@ -499,7 +524,7 @@
 				</div>
 					</div>
 				{/each}
-			</section>
+			</details>
 		{/each}
 	{/if}
 </div>
@@ -580,16 +605,58 @@
 	}
 
 	.year-heading {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
 		font-size: 1.5rem;
 		font-weight: 700;
 		color: var(--color-primary);
 		margin: 0 0 1.25rem;
 		padding-bottom: 0.5rem;
 		border-bottom: 3px solid var(--color-primary);
+		cursor: pointer;
+	}
+
+	.year-heading {
+		list-style: none;
+		align-items: center;
+	}
+
+	.year-heading::-webkit-details-marker {
+		display: none;
+	}
+
+	.chevron {
+		flex-shrink: 0;
+		transition: transform 0.15s;
+	}
+
+	.year-section[open] .chevron {
+		transform: rotate(90deg);
+	}
+
+	.year-section:not([open]) .year-heading {
+		margin-bottom: 0;
+		border-bottom-width: 1px;
+	}
+
+	.year-section:not([open]) {
+		margin-bottom: 1rem;
+	}
+
+	.year-count {
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--color-text-light);
 	}
 
 	.theme-block {
 		margin-bottom: 1.75rem;
+	}
+
+	.theme-heading.untitled {
+		font-style: italic;
+		font-weight: 400;
 	}
 
 	.theme-heading {
@@ -638,60 +705,82 @@
 		font-size: 0.9rem;
 	}
 
-	.link-sm {
+	.data-table {
+		table-layout: fixed;
+	}
+
+	.c-id { width: 4rem; }
+	.c-author { width: 13rem; }
+	.c-rang { width: 5rem; }
+	.c-file { width: 16rem; }
+	.c-actions { width: 9.5rem; }
+
+	.data-table td {
+		vertical-align: middle;
+		overflow-wrap: anywhere;
+	}
+
+	.untitled {
+		font-style: italic;
+	}
+
+	.file-line {
+		min-width: 0;
+	}
+
+	.file-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		max-width: 100%;
 		font-size: 0.85rem;
 		color: var(--color-primary);
-		display: block;
-		margin-bottom: 0.25rem;
+		text-decoration: none;
 	}
 
-	.file-cell {
-		min-width: 160px;
+	.file-link:hover .file-name {
+		text-decoration: underline;
 	}
 
-	.file-badge {
-		display: inline-block;
-		padding: 0.15rem 0.5rem;
-		border-radius: 9999px;
-		font-size: 0.7rem;
+	.file-link svg {
+		flex-shrink: 0;
+	}
+
+	.file-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.file-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		margin-top: 0.3rem;
+	}
+
+	.link-btn {
+		background: none;
+		border: none;
+		padding: 0;
+		font: inherit;
+		font-size: 0.8rem;
 		font-weight: 600;
-		margin-bottom: 0.25rem;
-	}
-
-	.badge-managed {
-		background: #d1fae5;
-		color: #065f46;
-	}
-
-	.badge-external {
-		background: #dbeafe;
-		color: #1e40af;
-	}
-
-	.badge-legacy {
-		background: #fef3c7;
-		color: #92400e;
-	}
-
-	.btn-upload {
-		display: inline-block;
-		background: var(--color-bg-alt);
-		color: var(--color-text);
-		border: 1px solid var(--color-border);
-		border-radius: 0.375rem;
+		color: var(--color-secondary, #5a9fa2);
 		cursor: pointer;
-		transition: all 0.2s;
-		margin-top: 0.25rem;
-		margin-right: 0.25rem;
 	}
 
-	.btn-upload:hover {
-		background: var(--color-border);
+	.link-btn:hover {
+		text-decoration: underline;
 	}
 
-	.btn-upload.loading {
+	.link-btn.loading {
 		opacity: 0.6;
-		cursor: not-allowed;
+		cursor: wait;
+	}
+
+	.link-danger {
+		color: #b91c1c;
 	}
 
 	.hidden-input {
@@ -703,6 +792,32 @@
 		font-size: 0.75rem;
 		color: #991b1b;
 		margin-top: 0.2rem;
+	}
+
+	.type-tag {
+		display: inline-block;
+		margin-right: 0.5rem;
+		padding: 0.1rem 0.5rem;
+		border-radius: 9999px;
+		background: var(--color-bg-alt);
+		border: 1px solid var(--color-border);
+		font-family: 'Source Sans 3', system-ui, sans-serif;
+		font-style: normal;
+		color: var(--color-text-light);
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		vertical-align: middle;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
 	}
 
 	.action-buttons {

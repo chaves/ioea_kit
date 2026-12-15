@@ -264,10 +264,8 @@
 							<td>
 								<div class="action-buttons">
 									<button type="button" class="btn btn-secondary btn-sm" onclick={() => startEdit(author)}>Edit</button>
-									<form method="POST" action="?/delete" use:enhance={() => {
-										return async ({ update }) => {
-											if (confirm(`Delete "${author.prenom} ${author.nom}"?`)) await update();
-										};
+									<form method="POST" action="?/delete" use:enhance={({ cancel }) => {
+										if (!confirm(`Delete "${author.prenom} ${author.nom}"?`)) cancel();
 									}} class="inline-form">
 										<input type="hidden" name="id" value={author.id} />
 										<button type="submit" class="btn btn-danger btn-sm">Delete</button>

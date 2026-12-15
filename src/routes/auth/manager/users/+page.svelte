@@ -252,12 +252,8 @@
 										<input type="hidden" name="userId" value={user.id} />
 										<button type="submit" class="btn btn-warning btn-sm">Reset Password</button>
 									</form>
-									<form method="POST" action="?/delete" use:enhance={() => {
-										return async ({ update }) => {
-											if (confirm(`Delete user "${user.name}"?`)) {
-												await update();
-											}
-										};
+									<form method="POST" action="?/delete" use:enhance={({ cancel }) => {
+										if (!confirm(`Delete user "${user.name}"?`)) cancel();
 									}} class="inline-form">
 										<input type="hidden" name="userId" value={user.id} />
 										<button type="submit" class="btn btn-danger btn-sm">Delete</button>
