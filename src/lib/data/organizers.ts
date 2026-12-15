@@ -2,6 +2,8 @@ export interface Coordinator {
   name: string;
   years: string;
   photo: string;
+  // Optional line under the years, with links
+  note?: { text: string; links: { label: string; href: string }[] };
 }
 
 export const coordinators: Coordinator[] = [
@@ -44,5 +46,13 @@ export const coordinators: Coordinator[] = [
     name: "Bruno Chaves Ferreira",
     years: "from 2002",
     photo: "/images/organizers/bruno-chaves-ferreira.jpg",
+    note: {
+      text: "Designed the technical platform of",
+      links: [
+        { label: "IOEA", href: "https://www.ioea.eu/" },
+        { label: "SIOE", href: "https://www.sioe.org/" },
+        { label: "Learn IOE", href: "https://www.learnioe.org/" },
+      ],
+    },
   },
 ];

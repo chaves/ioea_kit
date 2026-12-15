@@ -202,6 +202,12 @@
 									<div>
 										<strong class="block text-primary text-base font-bold transition-colors duration-200 group-hover:text-secondary-dark">{coord.name}</strong>
 										<span class="inline-block text-sm font-bold uppercase tracking-wider text-text-light mt-2 px-3 py-1 bg-bg-alt rounded-full border border-border">{coord.years}</span>
+										{#if coord.note}
+											<p class="m-0 mt-2 text-sm leading-snug text-text-light">
+												{coord.note.text}
+												{#each coord.note.links as l, i (l.href)}{#if i > 0}{i === coord.note.links.length - 1 ? ' and ' : ', '}{/if}<a href={l.href} target="_blank" rel="noopener" class="font-semibold">{l.label}</a>{/each}
+											</p>
+										{/if}
 								</div>
 							</div>
 						{/each}
