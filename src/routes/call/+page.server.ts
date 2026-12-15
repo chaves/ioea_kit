@@ -84,13 +84,13 @@ export const actions: Actions = {
 
 		const cvError = validateCallFile(cv, 'CV');
 		if (cvError) errors.cv = cvError;
-		const paperError = validateCallFile(paper, 'research paper');
+		const paperError = validateCallFile(paper, 'paper or research project');
 		if (paperError) errors.paper = paperError;
 
 		const cvBuffer = cv && !errors.cv ? Buffer.from(await cv.arrayBuffer()) : null;
 		const paperBuffer = paper && !errors.paper ? Buffer.from(await paper.arrayBuffer()) : null;
 		if (cvBuffer && !hasPdfSignature(cvBuffer)) errors.cv = NOT_A_PDF('CV');
-		if (paperBuffer && !hasPdfSignature(paperBuffer)) errors.paper = NOT_A_PDF('research paper');
+		if (paperBuffer && !hasPdfSignature(paperBuffer)) errors.paper = NOT_A_PDF('paper or research project');
 
 		// The selected countries must exist
 		if (!errors.nationality || !errors.country) {

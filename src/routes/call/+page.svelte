@@ -57,7 +57,7 @@
 	let summaryTidied = $state(false);
 
 	type FileField = 'cv' | 'paper';
-	const fileLabels: Record<FileField, string> = { cv: 'CV', paper: 'research paper' };
+	const fileLabels: Record<FileField, string> = { cv: 'CV', paper: 'paper or research project' };
 	let files = $state<Record<FileField, File | null>>({ cv: null, paper: null });
 	let fileInputs = $state<Record<FileField, HTMLInputElement | undefined>>({ cv: undefined, paper: undefined });
 
@@ -625,15 +625,15 @@
 						</div>
 
 						<p class="text-text-light mb-6">
-							Please upload your CV and a research paper or writing sample in PDF format.
-							Maximum file size: 5 MB per file.
+							Please upload your CV and, in PDF format, either a paper (a work in progress is fine)
+							or a presentation of your research project. Maximum file size: 5 MB per file.
 						</p>
 
 						{@render fileZone('cv', 'Curriculum Vitae (CV)', 'PDF format, max 5 MB.')}
 						{@render fileZone(
 							'paper',
-							'Research Paper / Writing Sample',
-							'PDF format, max 5 MB. This can be a work in progress.'
+							'Paper or research project',
+							'PDF format, max 5 MB. A paper, even a work in progress, or a presentation of your research project.'
 						)}
 
 						<div class="mt-6">
@@ -673,7 +673,7 @@
 			</div>
 
 			<aside class="sticky top-[100px] self-start hidden lg:block">
-				<Sidebar showBrochure={true} showPhotos={false} />
+				<Sidebar showBrochure={false} showPhotos={false} />
 
 				<div class="sidebar-widget bg-bg-alt rounded-lg p-6 mt-6">
 					<h3 class="mb-4 text-lg font-semibold text-primary">Important Dates</h3>

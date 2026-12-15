@@ -88,7 +88,7 @@
 
 						<ol class="mb-6 ml-6 space-y-4 list-decimal">
 							<li class="pl-2 text-base sm:text-[1.05rem] leading-relaxed">
-								A one-week <strong class="font-semibold text-primary">spring school</strong> which is held every year at the Institut d'Etudes Scientifiques de Cargèse in Corsica (France) and combines lectures given by internationally recognized scholars, and workshops and seminars coordinated by young scientists known for their expertise either on a research topic or on a methodology;
+								An intensive <strong class="font-semibold text-primary">summer school</strong>, held every year at the Institut d'Etudes Scientifiques de Cargèse in Corsica (France) until 2026 and, since 2027, alternately at the Study Center Gerzensee (Switzerland) and in Cargèse. It combines lectures by internationally recognized scholars, workshops led by researchers known for their expertise on a research topic or a methodology, and seminars where the participants present their own research;
 							</li>
 							<li class="pl-2 text-base sm:text-[1.05rem] leading-relaxed">
 								<strong class="font-semibold text-primary">Workshops</strong> focusing on a specific topic in the field

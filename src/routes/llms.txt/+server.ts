@@ -1,6 +1,6 @@
 // /llms.txt: a plain summary of the IOEA for AI assistants and answer engines
 // (https://llmstxt.org), generated from the configuration and the programme.
-import { config } from '#lib/config.js';
+import { config, feeIncludes } from '#lib/config.js';
 import { faqItems, ordinal, plainText } from '#lib/faq.js';
 import { speakers } from '#lib/server/speakers.js';
 
@@ -17,18 +17,18 @@ export async function GET({ url }) {
 	const body = [
 		'# Institutional and Organizational Economics Academy (IOEA)',
 		'',
-		`> The IOEA is a one-week intensive summer school for Ph.D. students, post-docs and young researchers in institutional and organizational economics, held annually (formerly ESNIE). IOEA ${y}, its ${ordinal(config.sessionNumber)} session, takes place on ${config.session.fullDateRange} at the ${config.venue.name}, ${config.venue.place}, ${config.venue.country}.`,
+		`> The IOEA is an intensive summer school for Ph.D. students, post-docs and young researchers in institutional and organizational economics, held annually (formerly ESNIE). IOEA ${y}, its ${ordinal(config.sessionNumber)} session, takes place over ${config.session.duration}, ${config.session.fullDateRange}, at the ${config.venue.name}, ${config.venue.place}, ${config.venue.country}.`,
 		'',
-		'Institutional and organizational economics studies institutions, organizations and contracts with theoretical and empirical methods. The academy is open to economists and to researchers in management, political science, sociology, law and other social sciences. Earlier editions (2002-2026) were held in Cargèse, Corsica.',
+		'Institutional and organizational economics studies institutions, organizations and contracts with theoretical and empirical methods. The academy is open to economists and to researchers in management, political science, sociology, law and other social sciences. Earlier editions (2002-2026) lasted one week and were held in Cargèse, Corsica; since 2027 the school alternates between the Study Center Gerzensee (odd years) and Cargèse (even years).',
 		'',
 		`## IOEA ${y}`,
 		'',
-		`- Dates: ${config.session.fullDateRange}`,
+		`- Dates: ${config.session.fullDateRange} (${config.session.duration}; ${config.session.firstSession})`,
 		`- Venue: ${config.venue.name}, ${config.venue.place}, ${config.venue.country}`,
 		`- Applications: ${config.callIsOpen ? `open, deadline ${config.deadlines.application || 'to be announced'}` : 'closed'}`,
 		...(config.deadlines.notification ? [`- Notification of acceptance: ${config.deadlines.notification}`] : []),
 		...(config.deadlines.registration ? [`- Registration and paper upload: ${config.deadlines.registration}`] : []),
-		`- Fees: ${config.prices.registration ? `${config.prices.registration}, everything included (${config.prices.includes})` : 'to be announced'}`,
+		`- Fees: ${config.prices.registration ? `${config.prices.registration}, everything included (${feeIncludes()})` : 'to be announced'}`,
 		`- Contact: ${config.emails.coordination}`,
 		'',
 		...(lecturers.length ? [`### Lecturers`, '', ...lecturers.map(line), ''] : []),

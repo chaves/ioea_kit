@@ -26,7 +26,7 @@
 		<div>
 			<div class="main-content min-w-0 max-w-4xl">
 				<p class="text-lg sm:text-xl font-medium text-text leading-relaxed mb-10">
-					Having world-class researchers and young scientists for a week in the same place allows multiple informal and bilateral meetings. IOEA allows networking and provide participants and lecturers with multiple occasions to launch co-operative projects.
+					Having world-class researchers and young scientists in the same place for several days allows multiple informal and bilateral meetings. IOEA allows networking and provide participants and lecturers with multiple occasions to launch co-operative projects.
 				</p>
 			</div>
 

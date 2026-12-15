@@ -33,8 +33,9 @@
 					<div class="mt-12 pt-10 border-t border-border">
 						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Workshops</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-6 text-text">
-							Afternoon sessions consist of two parallel workshops, allowing participants
-							to choose based on their interests:
+							Afternoon workshops are led by invited scholars, often two in parallel so that
+							participants can choose based on their interests. Unlike the seminars, they do not
+							discuss the participants' own work:
 						</p>
 
 						<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
@@ -61,19 +62,19 @@
 					</div>
 
 					<div class="mt-12 pt-10 border-t border-border">
-						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Thesis Seminars</h2>
+						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Research Seminars</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-0 text-text">
-							Evening sessions are dedicated to seminars where participants present their
-							research projects or working papers. These sessions foster collective discussions,
-							with feedback from peers and faculty members, enhancing the quality and direction
-							of individual research.
+							In the seminars, the participants themselves present their research projects or
+							working papers, in small groups led by seminar chairs. These sessions foster
+							collective discussions, with feedback from peers and faculty members, enhancing
+							the quality and direction of individual research.
 						</p>
 					</div>
 
 					<div class="mt-12 pt-10 border-t border-border">
 						<h2 class="text-primary mb-6 pb-2 border-b border-border text-2xl">Lunch Sessions</h2>
 						<p class="text-base sm:text-[1.05rem] leading-relaxed mb-0 text-text">
-							Introduced in 2012, these short sessions from Tuesday to Friday address key
+							Introduced in 2012, these short sessions address key
 							aspects of academic life, such as journal submission processes, job markets,
 							and non-academic careers. Participants engage in discussions with experienced
 							scholars, gaining valuable insights into professional development.

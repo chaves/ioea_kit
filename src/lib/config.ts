@@ -23,9 +23,14 @@ export const config = {
     month: "June",
     dateRange: "9-12 June",
     fullDateRange: "9-12 June 2027",
+    // Length of the session in words, for the texts (editions up to 2026 lasted one week)
+    duration: "four days",
+    // When the programme starts: participants arrive the day before
+    firstSession: "the first lecture starts on 9 June at 9 a.m.",
   },
 
-  // Venue of the current session (editions up to 2026 were held in Cargèse, Corsica)
+  // Venue of the current session: Cargèse (Corsica) up to 2026, then alternately Gerzensee (odd
+  // years) and Cargèse (even years), see heldInCargese()
   venue: {
     name: "Study Center Gerzensee",
     place: "Gerzensee",
@@ -132,8 +137,17 @@ export const config = {
   prices: {
     registration: "1,200 €",
     includes: "accommodation and all meals at the Study Center",
+    // Nights covered by the fee, e.g. "the nights from 8 to 12 June". Empty = not shown
+    // (to be confirmed by the organizers).
+    nights: "",
   },
 } as const;
+
+/** What the fee covers, e.g. "accommodation and all meals at the Study Center, for the nights from 8 to 12 June" */
+export function feeIncludes(): string {
+  const { includes, nights } = config.prices;
+  return nights ? `${includes}, for ${nights}` : includes;
+}
 
 // Export for backward compatibility
 export const staticConfig = {
@@ -170,10 +184,15 @@ export const phdCompletionYears = {
   max: config.currentYear + 8,
 } as const;
 
-// Where a given edition was held: every session up to 2026 took place in Cargèse.
+// Where a given edition was held: every session up to 2026 took place in Cargèse; since 2027
+// the school alternates, at the Study Center Gerzensee (Switzerland) in odd years and back in
+// Cargèse in even years. Remember to update config.venue (and session.duration) each year.
+export function heldInCargese(year: number): boolean {
+  return year <= 2026 || year % 2 === 0;
+}
+
 export function venueLabel(year: number): string {
-  if (year <= 2026) return "Cargèse, Corsica";
-  return `the ${config.venue.name}, ${config.venue.country}`;
+  return heldInCargese(year) ? "Cargèse, Corsica" : "the Study Center Gerzensee, Switzerland";
 }
 
 // Menu configuration

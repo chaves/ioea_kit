@@ -3,7 +3,7 @@
 	import SEO from '#lib/components/SEO.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SpeakerCard from '#lib/components/SpeakerCard.svelte';
-	import { getConfig, staticConfig, isSessionOver, sessionIsoDate } from '#lib/config.js';
+	import { getConfig, staticConfig, isSessionOver, sessionIsoDate, feeIncludes } from '#lib/config.js';
 	import { venuePlace, organizationRef } from '#lib/seo.js';
 
 	interface Speaker {
@@ -77,7 +77,7 @@
 		'endDate': sessionIsoDate(appConfig.session.endDate),
 		'eventStatus': 'https://schema.org/EventScheduled',
 		'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-		'location': venuePlace(year, venue),
+		'location': venuePlace(year),
 		'image': [`${page.url.origin}/og-image.jpg`],
 		'url': `${page.url.origin}/${year}`,
 		'organizer': organizationRef(page.url.origin),
@@ -159,6 +159,20 @@
 			{#if appConfig.callIsOpen && deadlines.assessment && deadlines.application}
 				<p class="m-0 text-sm font-semibold text-text-light">Applications are continuously assessed from {deadlines.assessment} until {deadlines.application}.</p>
 			{/if}
+			{#if year === appConfig.currentYear}
+				<div class="mt-6 px-5 py-4 bg-bg-alt rounded-lg border border-border text-base leading-relaxed">
+					<p class="m-0">
+						<strong class="text-primary">{appConfig.session.duration[0].toUpperCase() + appConfig.session.duration.slice(1)}, {appConfig.session.fullDateRange}</strong>:
+						{appConfig.session.firstSession}, so participants arrive the day before.
+					</p>
+					{#if appConfig.prices.registration}
+						<p class="m-0 mt-1">
+							<strong class="text-primary">Registration fee: {appConfig.prices.registration}</strong>, everything included:
+							{feeIncludes()}. <a href="/{year}/informations">Practical information</a>
+						</p>
+					{/if}
+				</div>
+			{/if}
 		{/if}
 
 		{#if data.lecturers.length}
@@ -215,7 +229,7 @@
 			</div>
 			<div>
 				<h3 class="mt-6 mb-3 text-xl font-bold text-primary">Program</h3>
-				<p class="m-0 text-base leading-relaxed text-text">Formal lectures are given every morning. Each lecture is dedicated to the extensive presentation of the state of the art of the discipline on a specific applied or theoretical topic. Afternoons are dedicated to workshops devoted either to research questions or methodologies. Seminars, held in the second part of the afternoon, allow the participants to have their work discussed by recognized scholars in the field.</p>
+				<p class="m-0 text-base leading-relaxed text-text">Formal lectures are given every morning. Each lecture is dedicated to the extensive presentation of the state of the art of the discipline on a specific applied or theoretical topic. In the afternoon, workshops led by invited scholars present either a research question or a methodology. The seminars are something else: there, in small groups, the participants present their own paper or research project and have it discussed by seminar chairs and recognized scholars in the field.</p>
 			</div>
 			<div>
 				<h3 class="mt-6 mb-3 text-xl font-bold text-primary">Public</h3>
@@ -224,7 +238,7 @@
 			{#if !sessionOver}
 				<div>
 					<h3 class="mt-6 mb-3 text-xl font-bold text-primary">Registrations</h3>
-					<p class="m-0 text-base leading-relaxed text-text">Attendants will be selected on the basis of their resume, and of a paper or of a presentation of their research program.</p>
+					<p class="m-0 text-base leading-relaxed text-text">Participants are selected on the basis of their CV and of a paper (even a work in progress) or a presentation of their research project.</p>
 				</div>
 			{/if}
 		</div>

@@ -45,7 +45,7 @@
 				session), current status, research domain, highest diploma, institution, department and
 				country, the title and summary of your project, and, for PhD students, the name and email
 				address of your supervisor and your expected year of completion. You also upload a CV and a
-				research paper.
+				paper or a presentation of your research project.
 			</p>
 			<ul>
 				<li>

@@ -2,7 +2,7 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SEO from '#lib/components/SEO.svelte';
-	import { config } from '#lib/config.js';
+	import { config, feeIncludes } from '#lib/config.js';
 
 	interface Props {
 		data: {
@@ -65,7 +65,7 @@
 						<strong class="text-lg font-bold text-primary block mb-2">Registration fee</strong>
 						{#if config.prices.registration}
 							<strong class="font-bold">{config.prices.registration}</strong>, everything included:
-							{config.prices.includes}.
+							{feeIncludes()}.
 						{:else}
 							To be announced.
 						{/if}
@@ -79,6 +79,8 @@
 					<h2 class="mb-8 text-primary-dark text-[1.6rem] font-semibold border-b border-border pb-2">Travel and accommodation</h2>
 					<p class="leading-relaxed mb-6 text-base sm:text-[1.1rem] text-text">
 						Participants stay and have their meals on site, at the {config.venue.name}.
+						{#if data.year === config.currentYear}The session lasts {config.session.duration}, {config.session.fullDateRange}:
+							{config.session.firstSession}, so plan to arrive the day before.{/if}
 					</p>
 					<ul class="list-disc pl-6 m-0 space-y-3 text-base sm:text-[1.05rem] text-text">
 						<li>

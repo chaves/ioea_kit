@@ -42,8 +42,8 @@
 				<div>
 					<h4 class="mb-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.09em] text-white/80">About IOEA</h4>
 					<p class="text-sm leading-relaxed text-white/80">
-						The Institutional and Organizational Economics Academy is a one-week
-						intensive school held annually.
+						The Institutional and Organizational Economics Academy is an intensive
+						summer school held annually.
 					</p>
 				</div>
 

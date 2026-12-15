@@ -1,3 +1,5 @@
+import { heldInCargese } from '#lib/config.js';
+
 // Helpers for search titles and descriptions: search engines cut titles
 // around 60 characters and descriptions around 160.
 
@@ -24,14 +26,14 @@ export function nameList(names: string[], max: number): string {
 	return `${kept.join(', ')} and others`;
 }
 
-/** "in Cargèse, Corsica" up to 2026, "at the Study Center Gerzensee, Switzerland" afterwards. */
+/** "in Cargèse, Corsica" or "at the Study Center Gerzensee, Switzerland", from venueLabel(). */
 export function venuePhrase(label: string): string {
 	return label.startsWith('the ') ? `at ${label}` : `in ${label}`;
 }
 
 /** Where a session took place, as a schema.org Place */
-export function venuePlace(year: number, current: { name: string; place: string; countryCode: string }) {
-	if (year <= 2026) {
+export function venuePlace(year: number) {
+	if (heldInCargese(year)) {
 		return {
 			'@type': 'Place',
 			'name': "Institut d'Études Scientifiques de Cargèse",
@@ -40,8 +42,8 @@ export function venuePlace(year: number, current: { name: string; place: string;
 	}
 	return {
 		'@type': 'Place',
-		'name': current.name,
-		'address': { '@type': 'PostalAddress', 'addressLocality': current.place, 'addressCountry': current.countryCode }
+		'name': 'Study Center Gerzensee',
+		'address': { '@type': 'PostalAddress', 'addressLocality': 'Gerzensee', 'addressCountry': 'CH' }
 	};
 }
 

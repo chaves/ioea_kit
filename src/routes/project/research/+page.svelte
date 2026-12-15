@@ -42,7 +42,7 @@
 					</p>
 
 					<p class="text-base sm:text-[1.05rem] leading-relaxed mb-6 text-text">
-						The ability to mobilize for one week international specialists of these themes
+						The ability to gather, for several days, international specialists of these themes
 						provides a unique opportunity to spread research works and to give the students
 						a chance to benefit from top researchers' experience through lectures and interactions.
 					</p>

@@ -168,7 +168,8 @@
 					In more than twenty years of existence, the <strong class="font-semibold text-primary">Institutional and Organizational Economics Academy</strong>
 					has become one of the most prominent summer schools in research on institutions, organizations and contracts.
 					Every year, internationally recognized scholars and young researchers meet
-					for a week of lectures, workshops and seminars.
+					for lectures, workshops on a research question or a method, and seminars where
+					participants present their own research.
 				</p>
 				<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 p-0 m-0 list-none">
 					{#each aboutLinks as link (link.href)}

@@ -3,7 +3,7 @@
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import { page } from '$app/state';
-	import { venueLabel, getConfig } from '#lib/config.js';
+	import { venueLabel } from '#lib/config.js';
 	import { clip, venuePhrase, venuePlace, organizationRef, isoDay } from '#lib/seo.js';
 	import { marked } from 'marked';
 
@@ -66,7 +66,7 @@
 		...(seoDescription ? { 'description': seoDescription } : {}),
 		'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
 		'eventStatus': 'https://schema.org/EventScheduled',
-		'location': venuePlace(data.year, getConfig().venue),
+		'location': venuePlace(data.year),
 		'organizer': organizationRef(page.url.origin),
 		'performer': {
 			'@type': 'Person',
