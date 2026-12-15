@@ -47,7 +47,7 @@ export const coordinators: Coordinator[] = [
     years: "from 2002",
     photo: "/images/organizers/bruno-chaves-ferreira.jpg",
     note: {
-      text: "Designed the technical platform of",
+      text: "Designed the technical platforms of",
       links: [
         { label: "IOEA", href: "https://www.ioea.eu/" },
         { label: "SIOE", href: "https://www.sioe.org/" },
