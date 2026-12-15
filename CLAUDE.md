@@ -28,14 +28,16 @@ This is an **IOEA (Institutional and Organizational Economics Academy)** website
 - `src/lib/data/` — Static data exports (testimonials, sponsors, alumni, etc.)
 - `src/lib/components/` — Shared components (Header, Footer, Sidebar, PageHeader, SEO)
 
-### Route Structure (4 independent portals)
+### Route Structure
 
 | Portal | Routes | Auth Guard | Roles |
 |--------|--------|-----------|-------|
 | Public site | `/`, `/[year]/*`, `/community/*`, `/news/*`, `/call/*` | None | — |
 | Admin/Reviewer | `/auth/*` | `+layout.server.ts` checks admin/reviewer | admin, reviewer |
 | Student | `/students/*` | `+layout.server.ts` checks student | student |
-| Program Admin | `/program-admin/*` | `+layout.server.ts` checks program-admin | program-admin |
+| Program (presentations, authors, themes, chairs) | `/auth/manager/{presentations,authors,themes,chairs}` | each load/action checks `superadmin` | superadmin |
+
+`/program-admin/*` (former portal behind a shared password) only redirects to `/auth/manager/presentations`. The `program-admin` role is still used, but for submissions and students validation, not for the programme.
 
 Public paths within `/auth/`: login, forgot-password, reset-password, change-password.
 
@@ -76,4 +78,4 @@ Tailwind CSS with custom CSS variables defined in `src/app.css`. Color palette: 
 
 ## Production (AlwaysData)
 
-`server.js` sets `BODY_SIZE_LIMIT=12582912`, `ORIGIN`, proxy headers before importing the SvelteKit handler. Graceful shutdown via `SIGUSR2`. Environment variables: `DATABASE_URL`, `SMTP_*`, `PROGRAM_ADMIN_PASSWORD`, `ORIGIN`.
+`server.js` sets `BODY_SIZE_LIMIT=12582912`, `ORIGIN`, proxy headers before importing the SvelteKit handler. Graceful shutdown via `SIGUSR2`. Environment variables: `DATABASE_URL`, `SMTP_*`, `ORIGIN`.

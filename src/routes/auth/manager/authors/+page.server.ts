@@ -6,7 +6,7 @@ import { unlink } from 'fs/promises';
 import { join } from 'path';
 
 export const load: PageServerLoad = async ({ locals }) => {
-	if (!locals.session || !hasRole(locals.session, 'admin')) {
+	if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 		throw redirect(303, '/auth');
 	}
 
@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 export const actions: Actions = {
 	create: async ({ request, locals }) => {
-		if (!locals.session || !hasRole(locals.session, 'admin')) {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 			return fail(403, { error: 'Forbidden' });
 		}
 
@@ -36,7 +36,7 @@ export const actions: Actions = {
 	},
 
 	update: async ({ request, locals }) => {
-		if (!locals.session || !hasRole(locals.session, 'admin')) {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 			return fail(403, { error: 'Forbidden' });
 		}
 
@@ -57,7 +57,7 @@ export const actions: Actions = {
 	},
 
 	delete: async ({ request, locals }) => {
-		if (!locals.session || !hasRole(locals.session, 'admin')) {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 			return fail(403, { error: 'Forbidden' });
 		}
 
@@ -82,7 +82,7 @@ export const actions: Actions = {
 	},
 
 	updatePhoto: async ({ request, locals }) => {
-		if (!locals.session || !hasRole(locals.session, 'admin')) {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 			return fail(403, { error: 'Forbidden' });
 		}
 

@@ -558,16 +558,6 @@ export function checkForgotPasswordRateLimit(ip: string): boolean {
 	return true; // allowed
 }
 
-// Validate program admin password
-export async function validateProgramAdminPassword(password: string): Promise<boolean> {
-	const adminPassword = process.env.PROGRAM_ADMIN_PASSWORD;
-	if (!adminPassword) {
-		console.error('PROGRAM_ADMIN_PASSWORD not set in environment');
-		return false;
-	}
-	return password === adminPassword;
-}
-
 // Role checking helpers
 export function hasRole(session: Session | null, role: string): boolean {
 	if (!session) return false;

@@ -25,7 +25,7 @@ function sanitizePart(s: string): string {
 }
 
 export const POST: RequestHandler = async ({ request, locals }) => {
-	if (!locals.session || !hasRole(locals.session, 'admin')) {
+	if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 		throw error(403, 'Forbidden');
 	}
 

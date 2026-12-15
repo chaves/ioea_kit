@@ -1,8 +1,13 @@
 import type { PageServerLoad, Actions } from './$types';
 import { prisma } from '#lib/server/db.js';
-import { fail } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
+import { hasRole } from '#lib/server/auth.js';
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
+	if (!locals.session || !hasRole(locals.session, 'superadmin')) {
+		throw redirect(303, '/auth');
+	}
+
 	const chairs = await prisma.chairs.findMany({
 		orderBy: [{ year: 'desc' }, { group_id: 'asc' }]
 	});
@@ -11,7 +16,10 @@ export const load: PageServerLoad = async () => {
 };
 
 export const actions: Actions = {
-	create: async ({ request }) => {
+	create: async ({ request, locals }) => {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
+			return fail(403, { error: 'Forbidden' });
+		}
 		const data = await request.formData();
 		const firstName = data.get('first_name') as string;
 		const lastName = data.get('last_name') as string;
@@ -47,7 +55,10 @@ export const actions: Actions = {
 		}
 	},
 
-	update: async ({ request }) => {
+	update: async ({ request, locals }) => {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
+			return fail(403, { error: 'Forbidden' });
+		}
 		const data = await request.formData();
 		const id = parseInt(data.get('id') as string);
 		const firstName = data.get('first_name') as string;
@@ -85,7 +96,10 @@ export const actions: Actions = {
 		}
 	},
 
-	delete: async ({ request }) => {
+	delete: async ({ request, locals }) => {
+		if (!locals.session || !hasRole(locals.session, 'superadmin')) {
+			return fail(403, { error: 'Forbidden' });
+		}
 		const data = await request.formData();
 		const id = parseInt(data.get('id') as string);
 

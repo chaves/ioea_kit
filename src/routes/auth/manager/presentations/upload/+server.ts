@@ -30,7 +30,7 @@ function buildFilename(lastName: string, firstName: string, year: number, ext: s
 }
 
 export const POST: RequestHandler = async ({ request, locals }) => {
-	if (!locals.session || !hasRole(locals.session, 'admin')) {
+	if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 		throw error(403, 'Forbidden');
 	}
 
@@ -70,7 +70,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 };
 
 export const DELETE: RequestHandler = async ({ url, locals }) => {
-	if (!locals.session || !hasRole(locals.session, 'admin')) {
+	if (!locals.session || !hasRole(locals.session, 'superadmin')) {
 		throw error(403, 'Forbidden');
 	}
 
