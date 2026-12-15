@@ -118,13 +118,25 @@
 				<div>
 					<p class="m-0 font-serif text-[1.5rem] sm:text-[1.75rem] font-semibold leading-snug text-text">
 						{#if data.presentation.author.website}
-							<a href={data.presentation.author.website} target="_blank" rel="noopener" class="text-text hover:text-primary">{authorName}</a>
+							<a href={data.presentation.author.website} target="_blank" rel="noopener" class="text-text underline decoration-1 decoration-border underline-offset-4 hover:text-primary hover:decoration-primary">{authorName}</a>
 						{:else}
 							{authorName}
 						{/if}
 					</p>
 					{#if data.presentation.author.institution}
 						<p class="m-0 mt-1 text-lg text-text-light">{data.presentation.author.institution}</p>
+					{/if}
+					{#if data.presentation.author.website}
+						<a
+							href={data.presentation.author.website}
+							target="_blank"
+							rel="noopener"
+							class="inline-flex items-center gap-1 mt-2 text-base font-semibold text-secondary-dark no-underline hover:underline"
+						>
+							Website
+							<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+							<span class="sr-only">of {authorName} (opens in a new tab)</span>
+						</a>
 					{/if}
 				</div>
 			</div>
