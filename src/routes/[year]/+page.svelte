@@ -205,7 +205,12 @@
 				<p class="m-0 mb-4 text-lg leading-relaxed text-text">
 					Using rigorous methodologies, Institutional and Organizational Economics focuses on the theoretical and empirical analysis of institutions, organizations and contracts, as well as on the conditions under which these arrangements emerge and evolve.
 				</p>
-				<p class="m-0 text-base text-text-light"><strong class="text-text">Director:</strong> Eric Brousseau (University Paris-Dauphine - PSL)</p>
+				{#if Number(year) >= 2027}
+					<!-- From 2027 IOEA is led by four co-directors, as on /community/organizers -->
+					<p class="m-0 text-base text-text-light"><strong class="text-text">Co-Directors:</strong> Eric Brousseau (University Paris-Dauphine - PSL), Simon Porcher (University Paris-Dauphine - PSL), Jens Prüfer (Tilburg University) and Giorgio Zanarone (HEC Lausanne, University of Lausanne)</p>
+				{:else}
+					<p class="m-0 text-base text-text-light"><strong class="text-text">Director:</strong> Eric Brousseau (University Paris-Dauphine - PSL)</p>
+				{/if}
 			</div>
 			<figure class="m-0">
 				<picture>
