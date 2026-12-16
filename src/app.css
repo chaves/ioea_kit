@@ -81,8 +81,10 @@
 
 	/* Links set in white sit on a dark or coloured background (active menu item,
 	   footer icons): the teal above would vanish there, so they stay white and
-	   the hover shows through their background instead */
-	a.text-white:hover {
+	   the hover shows through their background instead. Links with their own
+	   hover:text-* colour are left out: white outline buttons turn white on hover
+	   and need their text in purple ("Discover IOEA", "See the programme") */
+	a.text-white:not([class*="hover:text-"]):hover {
 		color: white;
 	}
 

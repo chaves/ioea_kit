@@ -138,9 +138,6 @@
 			<a href="/{currentYear}" class="btn no-underline border-[1.5px] border-solid border-white text-white bg-transparent hover:bg-white hover:text-primary">Discover IOEA {currentYear}</a>
 		</div>
 	</div>
-	{#if appConfig.venue.photoCredit}
-		<p class="absolute right-3 bottom-2 m-0 px-2 py-0.5 rounded bg-black/45 text-[0.8rem] text-white">Photo: {appConfig.venue.photoCredit}</p>
-	{/if}
 </section>
 
 <!-- Latest News: full width right under the hero, like SIOE. The layout follows
