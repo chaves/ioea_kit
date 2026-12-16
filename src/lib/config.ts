@@ -134,19 +134,19 @@ export const config = {
   // Financial information for the current session. Since 2027 a single all-inclusive
   // registration fee (decided 15 Dec 2026). Free text shown as is; empty registration =
   // not announced yet, shown as "To be announced".
+  // The organizers do not want the fee broken down (in fact it covers the organization,
+  // accommodation and meals): the pages say "all inclusive" and give only the stay.
   prices: {
     registration: "1,200 €",
-    includes: "accommodation and all meals at the Study Center",
-    // Nights covered by the fee, e.g. "the nights from 8 to 12 June". Empty = not shown
-    // (to be confirmed by the organizers).
-    nights: "",
+    // Stay covered by the fee (Study Center: Tuesday evening to Sunday morning). Empty = not shown
+    nights: "5 nights, from Tuesday 8 June (evening) to Sunday 13 June (morning)",
   },
 } as const;
 
-/** What the fee covers, e.g. "accommodation and all meals at the Study Center, for the nights from 8 to 12 June" */
+/** "all inclusive", followed by the stay covered when it is set, e.g. "all inclusive, 5 nights, from…" */
 export function feeIncludes(): string {
-  const { includes, nights } = config.prices;
-  return nights ? `${includes}, for ${nights}` : includes;
+  const { nights } = config.prices;
+  return nights ? `all inclusive, ${nights}` : 'all inclusive';
 }
 
 // Export for backward compatibility

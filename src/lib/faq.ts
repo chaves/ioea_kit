@@ -50,7 +50,7 @@ export function faqItems(origin = ''): FaqItem[] {
 		},
 		{
 			question: 'How much does it cost?',
-			answer: `Registration fee: ${prices.registration ? `${prices.registration}, everything included (${feeIncludes()})` : 'to be announced'}. The session lasts ${session.duration} and ${session.firstSession}, so participants arrive the day before. Details are published on the ${link(`/${y}/informations`, 'practical information')} page.`
+			answer: `Registration fee: ${prices.registration ? `${prices.registration}, ${feeIncludes()}` : 'to be announced'}. The session lasts ${session.duration} and ${session.firstSession}, so participants arrive the day before. Details are published on the ${link(`/${y}/informations`, 'practical information')} page.`
 		},
 		{
 			question: 'Where can I watch past lectures?',

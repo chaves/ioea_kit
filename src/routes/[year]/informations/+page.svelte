@@ -64,7 +64,7 @@
 					<p class="leading-relaxed mb-0 text-base sm:text-[1.05rem] text-text">
 						<strong class="text-lg font-bold text-primary block mb-2">Registration fee</strong>
 						{#if config.prices.registration}
-							<strong class="font-bold">{config.prices.registration}</strong>, everything included:
+							<strong class="font-bold">{config.prices.registration}</strong>,
 							{feeIncludes()}.
 						{:else}
 							To be announced.

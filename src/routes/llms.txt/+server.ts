@@ -28,7 +28,7 @@ export async function GET({ url }) {
 		`- Applications: ${config.callIsOpen ? `open, deadline ${config.deadlines.application || 'to be announced'}` : 'closed'}`,
 		...(config.deadlines.notification ? [`- Notification of acceptance: ${config.deadlines.notification}`] : []),
 		...(config.deadlines.registration ? [`- Registration and paper upload: ${config.deadlines.registration}`] : []),
-		`- Fees: ${config.prices.registration ? `${config.prices.registration}, everything included (${feeIncludes()})` : 'to be announced'}`,
+		`- Fees: ${config.prices.registration ? `${config.prices.registration}, ${feeIncludes()}` : 'to be announced'}`,
 		`- Contact: ${config.emails.coordination}`,
 		'',
 		...(lecturers.length ? [`### Lecturers`, '', ...lecturers.map(line), ''] : []),

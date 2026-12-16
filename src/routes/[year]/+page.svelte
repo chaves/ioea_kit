@@ -167,7 +167,7 @@
 					</p>
 					{#if appConfig.prices.registration}
 						<p class="m-0 mt-1">
-							<strong class="text-primary">Registration fee: {appConfig.prices.registration}</strong>, everything included:
+							<strong class="text-primary">Registration fee: {appConfig.prices.registration}</strong>,
 							{feeIncludes()}. <a href="/{year}/informations">Practical information</a>
 						</p>
 					{/if}
