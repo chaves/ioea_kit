@@ -43,6 +43,11 @@ export const coordinators: Coordinator[] = [
     photo: "/images/organizers/Justine.jpg",
   },
   {
+    name: "Trycia Van Den Berg",
+    years: "from 2026",
+    photo: "/images/organizers/Trycia.jpg",
+  },
+  {
     name: "Bruno Chaves Ferreira",
     years: "from 2002",
     photo: "/images/organizers/bruno-chaves-ferreira.jpg",
