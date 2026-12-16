@@ -3,7 +3,7 @@
 	import SEO from '#lib/components/SEO.svelte';
 	import EditionNav from '#lib/components/EditionNav.svelte';
 	import SpeakerCard from '#lib/components/SpeakerCard.svelte';
-	import { getConfig, staticConfig, isSessionOver, sessionIsoDate, feeIncludes } from '#lib/config.js';
+	import { getConfig, staticConfig, isSessionOver, sessionIsoDate } from '#lib/config.js';
 	import { venuePlace, organizationRef } from '#lib/seo.js';
 
 	interface Speaker {
@@ -158,20 +158,6 @@
 			{/if}
 			{#if appConfig.callIsOpen && deadlines.assessment && deadlines.application}
 				<p class="m-0 text-sm font-semibold text-text-light">Applications are continuously assessed from {deadlines.assessment} until {deadlines.application}.</p>
-			{/if}
-			{#if year === appConfig.currentYear}
-				<div class="mt-6 px-5 py-4 bg-bg-alt rounded-lg border border-border text-base leading-relaxed">
-					<p class="m-0">
-						<strong class="text-primary">{appConfig.session.duration[0].toUpperCase() + appConfig.session.duration.slice(1)}, {appConfig.session.fullDateRange}</strong>:
-						{appConfig.session.firstSession}, so participants arrive the day before.
-					</p>
-					{#if appConfig.prices.registration}
-						<p class="m-0 mt-1">
-							<strong class="text-primary">Registration fee: {appConfig.prices.registration}</strong>,
-							{feeIncludes()}. <a href="/{year}/informations">Practical information</a>
-						</p>
-					{/if}
-				</div>
 			{/if}
 		{/if}
 
