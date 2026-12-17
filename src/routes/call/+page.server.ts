@@ -110,23 +110,13 @@ export const actions: Actions = {
 			return fail(400, { errors, values });
 		}
 
-		// === One application per email address and edition ===
 		// The edition applied to, not the clock: a call opened in December belongs to next year
 		const currentYear = config.currentYear;
-		const existing = await prisma.call_submissions.findFirst({
-			where: { email: values.email, call_year: currentYear }
-		});
-		if (existing) {
-			return fail(400, {
-				error: `An application with this email address has already been received for IOEA ${currentYear}. To change it, please write to ${config.emails.coordination}.`,
-				errors: { email: 'An application already exists for this email address.' },
-				values
-			});
-		}
 
 		// === Save files and create database entry ===
 		const isPhDStudent = isPhdStatus(values.status);
 		const written: string[] = [];
+		let replacedFiles: string[] = [];
 		try {
 			await mkdir(UPLOAD_DIR, { recursive: true });
 
@@ -144,31 +134,58 @@ export const actions: Actions = {
 				written.push(path);
 			}
 
-			await prisma.call_submissions.create({
-				data: {
-					call_year: currentYear,
-					first_name: values.first_name,
-					last_name: values.last_name,
-					email: values.email,
-					nationality: Number(values.nationality),
-					gender: values.gender,
-					age: ageAtSession(Number(values.birth_year)),
-					status: Number(values.status),
-					domain: values.domain,
-					diploma: values.diploma,
-					university: values.university,
-					department: values.department,
-					country: Number(values.country),
-					title: values.phd_title,
-					phd_ad_name: isPhDStudent ? values.phd_ad_name : null,
-					phd_ad_mail: isPhDStudent ? values.phd_ad_mail : null,
-					phd_year: isPhDStudent ? Number(values.phd_year) : null,
-					summary: values.phd_summary,
-					cv: cvFilename,
-					paper: paperFilename,
-					created_at: new Date(),
-					updated_at: new Date()
-				}
+			const fields = {
+				call_year: currentYear,
+				first_name: values.first_name,
+				last_name: values.last_name,
+				email: values.email,
+				nationality: Number(values.nationality),
+				gender: values.gender,
+				age: ageAtSession(Number(values.birth_year)),
+				status: Number(values.status),
+				domain: values.domain,
+				diploma: values.diploma,
+				university: values.university,
+				department: values.department,
+				country: Number(values.country),
+				title: values.phd_title,
+				phd_ad_name: isPhDStudent ? values.phd_ad_name : null,
+				phd_ad_mail: isPhDStudent ? values.phd_ad_mail : null,
+				phd_year: isPhDStudent ? Number(values.phd_year) : null,
+				summary: values.phd_summary,
+				cv: cvFilename,
+				paper: paperFilename,
+				created_at: new Date(),
+				updated_at: new Date()
+			};
+
+			// A new application with the same email for the same edition replaces the previous one:
+			// the latest counts. What admins and reviewers attached to the previous one moves to it.
+			replacedFiles = await prisma.$transaction(async (tx) => {
+				const previous = await tx.call_submissions.findMany({
+					where: { email: values.email, call_year: currentYear },
+					orderBy: { id: 'desc' }
+				});
+				const last = previous[0];
+				const created = await tx.call_submissions.create({
+					data: {
+						...(last && {
+							accepted: last.accepted,
+							waitlisted: last.waitlisted,
+							cancelled: last.cancelled,
+							call_group_id: last.call_group_id
+						}),
+						...fields
+					}
+				});
+				if (!previous.length) return [];
+				const ids = previous.map((p) => p.id);
+				const moved = { where: { call_submission_id: { in: ids } }, data: { call_submission_id: created.id } };
+				await tx.call_reviewer_call_submissions.updateMany(moved);
+				await tx.call_notes.updateMany(moved);
+				await tx.call_comments.updateMany(moved);
+				await tx.call_submissions.deleteMany({ where: { id: { in: ids } } });
+				return previous.flatMap((p) => [p.cv, p.paper]);
 			});
 		} catch (error) {
 			console.error('Application submission error:', error);
@@ -179,6 +196,9 @@ export const actions: Actions = {
 				values
 			});
 		}
+
+		// Files of the replaced application(s), once the new one is saved
+		await Promise.all(replacedFiles.map((name) => unlink(join(UPLOAD_DIR, name)).catch(() => {})));
 
 		// Confirmation email: a failure must not lose the application
 		try {
@@ -196,3 +216,4 @@ export const actions: Actions = {
 		throw redirect(303, '/call/success');
 	}
 };
+

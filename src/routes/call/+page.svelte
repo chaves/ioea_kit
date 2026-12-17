@@ -44,7 +44,7 @@
 	// Field errors: from the server (also without JavaScript), or from the check run in the
 	// browser before sending. Each one goes away as soon as the field is changed.
 	let errors = $derived<CallErrors>({ ...(form?.errors ?? {}) });
-	// A message about the whole application (duplicate, server error, call closed)
+	// A message about the whole application (server error, call closed)
 	let generalError = $derived(form?.error ?? '');
 	const errorList = $derived(CALL_FIELDS.filter((f) => errors[f]));
 
